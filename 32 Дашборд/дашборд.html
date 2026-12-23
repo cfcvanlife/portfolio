@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дашборд продаж фитнес-клуба — Looker Studio / Power BI / SQL — Pavel Andreev</title>
+<meta name="description" content="Живой дашборд продаж: выручка по дням, абонементы, тренеры, фильтры и SQL-запрос под каждым графиком.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#a3e635;--a2:#22d3ee;--c1:#0f172a;--c2:#1e293b;--c3:#0b1120}
+.db{background:#0f1422;border:1px solid #ffffff14;border-radius:26px;padding:18px;box-shadow:0 60px 120px -50px #000}
+.dbh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dbh b{font:800 18px var(--display)}
+.sg{display:flex;background:#ffffff0d;border-radius:11px;padding:3px;gap:2px}.sg button{border:0;background:none;color:#cbd5e1;font:700 13px var(--font);padding:7px 12px;border-radius:9px;cursor:pointer}.sg button.on{background:var(--a);color:#0b1120}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.k4 div{background:#161c2e;border-radius:18px;padding:14px 16px}.k4 small{color:#94a3b8;font-size:12.5px}.k4 b{display:block;font:800 26px var(--display);margin:4px 0 2px}
+.k4 em{font-style:normal;font-size:12px;font-weight:800}.up{color:#4ade80}.dn{color:#f87171}
+.g3{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+.pn{background:#161c2e;border-radius:18px;padding:14px 16px;position:relative;min-width:0}
+.pn h5{margin:0 0 10px;font:800 13px var(--font);color:#cbd5e1;display:flex;justify-content:space-between;align-items:center}
+.pn h5 button{border:1px solid #ffffff26;background:none;color:#94a3b8;border-radius:8px;font:700 11px ui-monospace,monospace;padding:3px 8px;cursor:pointer}
+.chart{width:100%;height:220px;display:block}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0b1120;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;box-shadow:0 10px 30px -8px #000;opacity:0;transition:opacity .15s;white-space:nowrap}
+.donut{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.lg2 div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px solid #ffffff0d}.lg2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.trs div{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font-size:13px;margin:9px 0}
+.trs i{display:block;height:12px;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .7s}
+.sql{display:none;position:absolute;inset:44px 12px 12px;background:#0b1120;border-radius:12px;padding:12px;font:12px/1.6 ui-monospace,Consolas,monospace;color:#c9d1d9;white-space:pre;overflow:auto;z-index:3}
+.sql.on{display:block}
+.sql .k{color:#ff7b72}.sql .s{color:#a5d6ff}
+@media (max-width:950px){.k4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:minmax(0,1fr)}.k4 b{font-size:20px}}
+@media (max-width:480px){.donut{grid-template-columns:1fr;justify-items:center}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Дашборд продаж фитнес-клуба — Looker Studio / Power BI / SQL — Pavel Andreev">
+<meta property="og:description" content="Живой дашборд продаж: выручка по дням, абонементы, тренеры, фильтры и SQL-запрос под каждым графиком.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body class="dark">
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📊 Дашборд · Looker Studio / Power BI / SQL</span><span class="chip">Пример 32 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Фитнес-клуб «Пульс» · демо-проект</span>
+    <h1 class="split">Владелец видит клуб целиком — на одном экране</h1>
+    <p class="lead reveal">Выручка по дням, какие абонементы продаются, какой тренер приносит больше, что изменилось за неделю. Данные подтягиваются сами из кассы или CRM — никто не собирает отчёт по пятницам.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>1</b><span>экран вместо 5 таблиц</span></div>
+      <div class="kpi"><b>Авто</b><span>обновление каждое утро</span></div>
+      <div class="kpi"><b>📱</b><span>открывается с телефона</span></div>
+      <div class="kpi"><b>SQL</b><span>под каждым графиком — проверяемый запрос</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=900&q=70" alt="Зал фитнес-клуба" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Живой дашборд</span><h2 class="split">Переключайте период и тренера</h2></div><p>Наведите на график. Нажмите «SQL», чтобы увидеть запрос, который считает цифры.</p></div>
+  <div class="db reveal">
+    <div class="dbh"><b>Пульс · продажи</b><div class="sg" id="per"><button data-v="7">7 дней</button><button class="on" data-v="30">30 дней</button></div><div class="sg" id="trn"><button class="on">Все</button><button>Дан</button><button>Ника</button><button>Влад</button></div></div>
+    <div class="k4" id="k4"></div>
+    <div class="g3">
+      <div class="pn"><h5>Выручка по дням, лей <button data-q="0">SQL</button></h5><svg class="chart" id="ch" viewBox="0 0 600 220" preserveAspectRatio="none"></svg><div class="tip" id="tip"></div><div class="sql" id="q0"></div></div>
+      <div class="pn"><h5>Абонементы <button data-q="1">SQL</button></h5><div class="donut"><svg viewBox="0 0 42 42" width="150" height="150" id="dn"></svg><div class="lg2" id="lg"></div></div><div class="sql" id="q1"></div></div>
+    </div>
+    <div class="g3"><div class="pn"><h5>Тренеры: выручка с их клиентов <button data-q="2">SQL</button></h5><div class="trs" id="tr"></div><div class="sql" id="q2"></div></div>
+      <div class="pn"><h5>Что важно на этой неделе</h5><div id="ins" style="font-size:13.5px;line-height:1.6;color:#cbd5e1"></div></div></div>
+  </div>
+  <p class="demo-note reveal" style="margin-top:10px">Данные сгенерированы для примера. В реальном проекте — подключение к вашей кассе, CRM или Google Таблице.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Источники</h3><p>Касса, CRM, Google Таблицы, реклама — собираю в одну базу.</p></div></div>
+    <div class="step card"><div><h3>Метрики</h3><p>Вместе решаем, какие 5–7 цифр важны именно вам. Без лишнего.</p></div></div>
+    <div class="step card"><div><h3>Дашборд</h3><p>Looker Studio (бесплатно), Power BI или своя веб-страница — как удобнее.</p></div></div>
+    <div class="step card"><div><h3>Автообновление</h3><p>Каждое утро — свежие цифры. По желанию — сводка в Telegram.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хотите видеть бизнес на одном экране?</h2><p>Дашборд: Looker Studio, Power BI, SQL — от $50 и от 4 дней.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const WD = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+const AB = [['Безлимит 1 мес', 900, '#a3e635'], ['8 занятий', 600, '#22d3ee'], ['Безлимит 3 мес', 2400, '#f472b6'], ['Разовое', 120, '#fbbf24']], TR = ['Дан', 'Ника', 'Влад'];
+const S = []; for (let d = 0; d < 60; d++) { const n = 3 + Math.floor(rnd() * 6) + (d % 7 === 5 ? 3 : 0); for (let i = 0; i < n; i++) { const r = rnd(), a = r < .38 ? 0 : r < .7 ? 1 : r < .82 ? 2 : 3; S.push({d, a, t: TR[Math.floor(rnd() * 3)], s: AB[a][1]}); } }
+let per = 30, tr = 'Все';
+const fmt = n => Math.round(n).toLocaleString('ru-RU');
+const sum = l => l.reduce((a, x) => a + x.s, 0);
+const pick = (from, to) => S.filter(x => x.d >= from && x.d < to && (tr === 'Все' || x.t === tr));
+const draw = () => {
+  const cur = pick(60 - per, 60), prev = pick(60 - per * 2, 60 - per), R = sum(cur), Rp = sum(prev) || 1;
+  const k = [['Выручка', fmt(R) + ' лей', R / Rp - 1], ['Продаж', cur.length, cur.length / (prev.length || 1) - 1], ['Средний чек', fmt(R / (cur.length || 1)) + ' лей', (R / (cur.length || 1)) / (Rp / (prev.length || 1)) - 1], ['Безлимит 3 мес', cur.filter(x => x.a === 2).length + ' шт', cur.filter(x => x.a === 2).length / (prev.filter(x => x.a === 2).length || 1) - 1]];
+  $('k4').innerHTML = k.map(([t, v, c]) => `<div><small>${t}</small><b>${v}</b><em class="${c >= 0 ? 'up' : 'dn'}">${c >= 0 ? '▲' : '▼'} ${Math.abs(c * 100).toFixed(0)}% к прошлым ${per} дн.</em></div>`).join('');
+  const days = Array.from({length: per}, (_, i) => sum(cur.filter(x => x.d === 60 - per + i))), mx = Math.max(...days) * 1.15, X = i => i / (per - 1) * 600, Y = v => 210 - v / mx * 195;
+  const pts = days.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  $('ch').innerHTML = `<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3e635" stop-opacity=".35"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></linearGradient></defs>${[0, 1, 2, 3].map(i => `<line x1="0" x2="600" y1="${15 + i * 65}" y2="${15 + i * 65}" stroke="#ffffff10"/>`).join('')}<polygon points="0,210 ${pts} 600,210" fill="url(#gf)"/><polyline points="${pts}" fill="none" stroke="#a3e635" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  $('ch').onmousemove = e => { const b = $('ch').getBoundingClientRect(), i = Math.round((e.clientX - b.left) / b.width * (per - 1)); if (i < 0 || i >= per) return;
+    const dt = new Date(2026, 11, 14 - per + i); $('tip').style.opacity = 1; $('tip').style.left = Math.min(b.width - 120, e.clientX - b.left + 10) + 'px'; $('tip').style.top = '50px'; $('tip').textContent = `${dt.getDate()}.${dt.getMonth() + 1}: ${fmt(days[i])} лей`; };
+  $('ch').onmouseleave = () => $('tip').style.opacity = 0;
+  const by = AB.map((_, a) => sum(cur.filter(x => x.a === a))); let off = 25;
+  $('dn').innerHTML = `<circle cx="21" cy="21" r="15.9" fill="none" stroke="#ffffff10" stroke-width="6"/>` + by.map((v, a) => { const p = v / (R || 1) * 100, s = `<circle cx="21" cy="21" r="15.9" fill="none" stroke="${AB[a][2]}" stroke-width="6" stroke-dasharray="${p} ${100 - p}" stroke-dashoffset="${off}"/>`; off -= p; return s; }).join('') + `<text x="21" y="22.5" text-anchor="middle" font-size="5" font-weight="800" fill="#fff">${fmt(R / 1000)}k</text>`;
+  $('lg').innerHTML = AB.map(([n, , c], a) => `<div><span><i style="background:${c}"></i>${n}</span><b>${Math.round(by[a] / (R || 1) * 100)}%</b></div>`).join('');
+  const all = S.filter(x => x.d >= 60 - per), bt = TR.map(t => sum(all.filter(x => x.t === t))), bm = Math.max(...bt);
+  $('tr').innerHTML = TR.map((t, i) => `<div style="opacity:${tr === 'Все' || tr === t ? 1 : .35}"><span>${t}</span><i style="width:${bt[i] / bm * 100}%"></i><b>${fmt(bt[i] / 1000)}k</b></div>`).join('');
+  const wd = [0, 0, 0, 0, 0, 0, 0]; cur.forEach(x => wd[new Date(2026, 9, 15 + x.d).getDay()] += x.s);
+  const best = TR[bt.indexOf(bm)], top = AB[by.indexOf(Math.max(...by))][0];
+  $('ins').innerHTML = `• Больше всего денег приносит <b>«${top}»</b>.<br>• Лучший тренер за период — <b>${best}</b>.<br>• Выручка ${R >= Rp ? 'выросла' : 'снизилась'} на <b>${Math.abs((R / Rp - 1) * 100).toFixed(0)}%</b> к прошлому периоду.<br>• Самый сильный день недели — <b>${WD[wd.indexOf(Math.max(...wd))]}</b>: туда стоит ставить акции.`;
+  const w = tr === 'Все' ? '' : `\n  <span class="k">AND</span> trainer = <span class="s">'${tr}'</span>`;
+  $('q0').innerHTML = `<span class="k">SELECT</span> date, <span class="k">SUM</span>(amount) <span class="k">AS</span> revenue\n<span class="k">FROM</span> sales\n<span class="k">WHERE</span> date &gt;= CURRENT_DATE - ${per}${w}\n<span class="k">GROUP BY</span> date <span class="k">ORDER BY</span> date;`;
+  $('q1').innerHTML = `<span class="k">SELECT</span> plan, <span class="k">SUM</span>(amount),\n  <span class="k">ROUND</span>(100.0 * <span class="k">SUM</span>(amount) / <span class="k">SUM</span>(<span class="k">SUM</span>(amount)) <span class="k">OVER</span> ()) <span class="k">AS</span> share\n<span class="k">FROM</span> sales <span class="k">WHERE</span> date &gt;= CURRENT_DATE - ${per}${w}\n<span class="k">GROUP BY</span> plan;`;
+  $('q2').innerHTML = `<span class="k">SELECT</span> trainer, <span class="k">SUM</span>(amount) <span class="k">AS</span> revenue\n<span class="k">FROM</span> sales <span class="k">WHERE</span> date &gt;= CURRENT_DATE - ${per}\n<span class="k">GROUP BY</span> trainer <span class="k">ORDER BY</span> revenue <span class="k">DESC</span>;`;
+};
+[['per', b => per = +b.dataset.v], ['trn', b => tr = b.textContent]].forEach(([id, set]) => $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); set(b); draw(); });
+document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const q = $('q' + b.dataset.q); q.classList.toggle('on'); b.textContent = q.classList.contains('on') ? 'График' : 'SQL'; });
+draw();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

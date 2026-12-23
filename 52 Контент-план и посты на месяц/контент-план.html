@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-план и посты на месяц — Pavel Andreev</title>
+<meta name="description" content="30 готовых публикаций для Instagram и TikTok на январь: темы, тексты, хэштеги, время. Живой календарь для кофейни.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#d6336c;--a2:#f59f00;--c1:#ffe3ec;--c2:#fff3bf;--c3:#f3f0ff}
+.cal-wrap{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}.cal-wrap>*{min-width:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .wd{font-size:12px;font-weight:800;opacity:.55;text-align:center;padding-bottom:4px}
+.day{min-height:92px;border-radius:14px;background:var(--card);border:1px solid var(--line);padding:7px 8px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px;transition:transform .2s,box-shadow .2s,opacity .3s;position:relative;overflow:hidden}
+.day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rc)}
+.day:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0006}
+.day.on{outline:2.5px solid var(--a);outline-offset:1px}
+.day.dim{opacity:.22}
+.day .n{display:flex;justify-content:space-between;font-weight:800;font-size:13px}
+.day .tp{font-size:11.5px;line-height:1.3;opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.day .f{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--rc)}
+.empty{background:none;border:0;cursor:default}.empty::before{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font:700 12.5px var(--font);cursor:pointer;color:inherit;display:flex;gap:6px;align-items:center}
+.legend button i{width:10px;height:10px;border-radius:50%;background:var(--rc)}
+.legend button[aria-pressed=true]{background:var(--rc);color:#fff;border-color:transparent}.legend button[aria-pressed=true] i{background:#fff}
+.phone{position:sticky;top:20px}
+.device{height:640px}
+.post{flex:1;overflow-y:auto;background:#fff}
+.cover{aspect-ratio:1/1;display:grid;place-items:center;text-align:center;padding:26px;color:#fff;position:relative;background:linear-gradient(135deg,var(--rc),color-mix(in srgb,var(--rc) 50%,#1b1b1b))}
+.cover b{font:800 24px/1.15 var(--display);text-wrap:balance}.cover span{font-size:58px;display:block;margin-bottom:8px}
+.cover small{position:absolute;bottom:12px;left:0;right:0;font-size:11px;font-weight:800;letter-spacing:.15em;opacity:.8}
+.post .txt{padding:12px 14px;font-size:13.5px;line-height:1.5;white-space:pre-line}
+.post .meta{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 14px}
+.tt{flex:1;background:#000;color:#fff;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.tt .cover{position:absolute;inset:0;aspect-ratio:auto}
+.tt .cap{position:relative;padding:14px 60px 22px 14px;font-size:13.5px;line-height:1.45;background:linear-gradient(transparent,#000c 40%)}
+.tt .side{position:absolute;right:10px;bottom:90px;display:grid;gap:16px;text-align:center;font-size:11px;font-weight:800}
+.tt .side i{display:block;font-style:normal;font-size:24px}
+.bars{display:grid;gap:10px}
+.bars .row span{font-size:14px;font-weight:700}
+.bar{height:10px;border-radius:99px;background:#0000000f;overflow:hidden}.bar>i{display:block;height:100%;border-radius:inherit;background:var(--rc,var(--a))}
+@media (max-width:1000px){.cal-wrap{grid-template-columns:minmax(0,1fr)}.phone{position:static}}
+@media (max-width:700px){.cal{grid-template-columns:minmax(0,1fr)}.cal .wd,.empty{display:none}.day{min-height:0;flex-direction:row;align-items:center;gap:10px}.day .n{flex-direction:column;min-width:34px}.day .tp{flex:1;-webkit-line-clamp:2}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Контент-план и посты на месяц — Pavel Andreev">
+<meta property="og:description" content="30 готовых публикаций для Instagram и TikTok на январь: темы, тексты, хэштеги, время. Живой календарь для кофейни.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📅 Контент-план</span><span class="chip">Пример 52 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кофейня «Зерно и Пар» · январь 2027</span>
+    <h1 class="split">Месяц постов — готов к публикации</h1>
+    <p class="lead reveal">Не «идеи для постов», а 30 готовых публикаций: тема, текст, хэштеги, формат и время выхода. Вам остаётся снять видео или поставить фото — и нажать «Опубликовать».</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b data-count="30">0</b><span>публикаций на месяц</span></div>
+      <div class="kpi"><b>2 сети</b><span>Instagram и TikTok</span></div>
+      <div class="kpi"><b data-count="8">0</b><span>рубрик без перекоса в рекламу</span></div>
+      <div class="kpi"><b>0</b><span>повторов тем</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=70" alt="Кофе в чашке" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Живой календарь</span><h2 class="split">Нажмите на любой день</h2></div><p>Справа — как пост будет выглядеть в телефоне. Фильтруйте по сети или рубрике: видно, что реклама не забивает ленту.</p></div>
+  <div class="filters reveal"><div class="tabs" role="tablist" id="nets"><button aria-selected="true">Все</button><button aria-selected="false">Instagram</button><button aria-selected="false">TikTok</button></div><div class="legend" id="legend"></div></div>
+  <div class="cal-wrap reveal">
+    <div class="cal" id="cal"></div>
+    <div class="phone"><div class="device"><div class="screen" id="scr"></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal"><span class="eyebrow">Баланс рубрик</span><h3 style="font:800 22px var(--font);letter-spacing:0">Польза и знакомство — больше, чем реклама</h3><p class="muted">Подписчики уходят от аккаунтов, где каждый пост — «купи». Поэтому акций в плане 2 из 30.</p><div class="bars" id="bars"></div></div>
+  <div class="card reveal"><span class="eyebrow">Что исправил</span><h3 style="font:800 22px var(--font);letter-spacing:0">Первая версия плана → эта</h3>
+    <ul class="incl" style="margin-top:14px">
+      <li>Убрал дубли: в старой таблице было 60 строк, дни 1–30 повторялись дважды</li>
+      <li>Темы не повторяются — танцы с бариста встречались 4 раза</li>
+      <li>Добавил дату, день недели, рубрику и время публикации</li>
+      <li>Привязал к январю: Новый год, Рождество, новинки февраля</li>
+      <li>Убрал выдуманные факты: «открылись в 2018» и «основали три друга»</li>
+    </ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы покупаете</span><h2 class="split">Три пакета</h2></div><p>Цена фиксируется до начала работы. Срок — от 2 дней.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>План</h3><div class="pr">$20</div><ul class="incl"><li>30 тем на месяц с рубриками и датами</li><li>Формат и сеть для каждой публикации</li><li>Таблица Excel / Google</li><li class="no">Тексты постов</li></ul></div>
+    <div class="tier best"><h3>План + тексты</h3><div class="pr">$60</div><ul class="incl"><li>Всё из «Плана»</li><li>Готовые тексты и хэштеги для 30 публикаций</li><li>Время выхода под вашу аудиторию</li><li>Сценарии для 10 коротких видео</li></ul></div>
+    <div class="tier"><h3>Под ключ</h3><div class="pr">$150</div><ul class="incl"><li>Всё из «Плана + тексты»</li><li>Обложки постов по вашему фирменному шаблону</li><li>Отложенная публикация в Meta Business Suite</li><li>Отчёт по охватам в конце месяца</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>4 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Разбор аккаунта</h3><p>Смотрю ваш профиль и 3 конкурентов: что заходит, чего не хватает.</p></div></div>
+      <div class="step"><div><h3>Рубрики и даты</h3><p>Согласуем рубрики, акции и важные даты месяца.</p></div></div>
+      <div class="step"><div><h3>30 публикаций</h3><p>Таблица: дата, сеть, формат, тема, текст, хэштеги, время.</p></div></div>
+      <div class="step"><div><h3>Правки и запуск</h3><p>Правлю по комментариям. На пакете «Под ключ» сам ставлю посты в отложенную публикацию.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>А фото и видео кто снимает?</summary><p>Съёмка на вашей стороне: для каждого видео даю короткий сценарий — что снять и сколько секунд. Монтаж роликов — услуга №36.</p></details>
+      <details><summary>Подходит для Telegram и Facebook?</summary><p>Да, тексты адаптирую под любую сеть. В примере — Instagram и TikTok, потому что кофейне они важнее.</p></details>
+      <details><summary>Можно на следующий месяц дешевле?</summary><p>При подписке от 3 месяцев — скидка 15%, и план учитывает, какие посты сработали лучше.</p></details>
+      <details><summary>Вы будете вести аккаунт?</summary><p>Ведение, ответы на комментарии и директ — отдельная услуга. План и тексты можно передать вашему SMM-специалисту.</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="Контент-план — январь.xlsx">контент-план на январь (Excel)</a> · <a href="старая версия/Контент-план.xlsx">первая версия</a></p>
+  <div class="cta reveal zoom"><div><h2>Нужен контент-план на месяц?</h2><p>От $20 и от 2 дней. Пришлите ссылку на аккаунт — первые 5 тем предложу бесплатно.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: кофейня, имена и отзывы вымышленные. © Pavel Andreev</footer>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const RUB = {'Праздник': ['#e03131', '🎉'], 'Закулисье': ['#7048e8', '🎬'], 'Вовлечение': ['#1c7ed6', '💬'], 'Продукт': ['#c2410c', '☕'], 'Польза': ['#2f9e44', '💡'], 'Знакомство': ['#d6336c', '👋'], 'Отзывы': ['#e8590c', '⭐'], 'Акция': ['#0c8599', '🏷️']};
+let net = 'Все', rub = null, cur = 1;
+const ok = p => (net === 'Все' || p.net === net) && (!rub || p.rub === rub);
+$('legend').innerHTML = Object.entries(RUB).map(([k, [c]]) => `<button style="--rc:${c}" aria-pressed="false" data-r="${k}"><i></i>${k}</button>`).join('');
+const cal = () => {
+  const first = (new Date(2027, 0, 1).getDay() + 6) % 7;
+  $('cal').innerHTML = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'].map(d => `<div class="wd">${d}</div>`).join('') + '<div class="day empty"></div>'.repeat(first) +
+    PLAN.map(p => `<button class="day${ok(p) ? '' : ' dim'}${p.d === cur ? ' on' : ''}" style="--rc:${RUB[p.rub][0]}" data-d="${p.d}" aria-label="${p.d} января: ${p.topic}"><span class="n"><span>${p.d}</span><span>${p.net === 'TikTok' ? '♪' : '◎'}</span></span><span class="f">${p.fmt} · ${p.wd}</span><span class="tp">${p.topic}</span></button>`).join('');
+};
+const show = d => {
+  cur = d; const p = PLAN.find(x => x.d === d), [c, e] = RUB[p.rub];
+  const cover = `<div class="cover" style="--rc:${c}"><div><span>${e}</span><b>${p.topic}</b></div><small>ЗЕРНО И ПАР · ${p.rub.toUpperCase()}</small></div>`;
+  $('scr').innerHTML = p.net === 'TikTok'
+    ? `<div class="tt fade-in">${cover}<div class="side"><div><i>❤️</i>1,2K</div><div><i>💬</i>84</div><div><i>↗</i>Поделиться</div></div><div class="cap"><b>@zerno_i_par</b> · ${p.d} янв ${p.time}<br>${p.text}</div></div>`
+    : `<div class="app-head"><div class="av" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">З</div><div><b>zerno_i_par</b><small>${p.d} января · ${p.time} · ${p.fmt}</small></div></div><div class="post fade-in">${cover}<div class="txt"><b>zerno_i_par</b> ${p.text}</div><div class="meta"><span class="pill info">${p.rub}</span><span class="pill ok">${p.wd}, ${p.time}</span></div></div>`;
+  cal();
+};
+$('cal').onclick = e => { const b = e.target.closest('.day[data-d]'); if (b) show(+b.dataset.d); };
+$('nets').onclick = e => { if (e.target.tagName !== 'BUTTON') return; net = e.target.textContent; [...$('nets').children].forEach(b => b.setAttribute('aria-selected', b === e.target)); cal(); };
+$('legend').onclick = e => { const b = e.target.closest('button'); if (!b) return; rub = rub === b.dataset.r ? null : b.dataset.r; [...$('legend').children].forEach(x => x.setAttribute('aria-pressed', x.dataset.r === rub)); cal(); };
+const cnt = {}; PLAN.forEach(p => cnt[p.rub] = (cnt[p.rub] || 0) + 1);
+$('bars').innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div style="--rc:${RUB[k][0]}"><div class="row"><span>${RUB[k][1]} ${k}</span><span>${n}</span></div><div class="bar"><i style="width:${Math.round(n / 7 * 100)}%"></i></div></div>`).join('');
+show(1);
+console.assert(PLAN.length === 30 && new Set(PLAN.map(p => p.d)).size === 30 && Object.keys(cnt).every(k => RUB[k]), 'план: 30 уникальных дней, все рубрики известны');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

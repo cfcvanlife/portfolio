@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мониторинг тендеров MTender — подходящие закупки каждое утро — Pavel Andreev</title>
+<meta name="description" content="Монитор государственных закупок Молдовы MTender: ваши ключевые слова, коды CPV и бюджет — подходящие тендеры приходят в Telegram каждое утро.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#1d4ed8;--a2:#eab308;--c1:#dbeafe;--c2:#fef9c3;--c3:#eff6ff}
+.mon{display:grid;grid-template-columns:290px 1fr 300px;gap:16px}
+.mon>*{min-width:0}
+.cfg{display:grid;gap:14px;align-content:start}
+.cfg h4{margin:0;font:800 12px var(--font);text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw button{border:1.5px solid var(--line);background:var(--card-solid,#fff);border-radius:99px;padding:6px 12px;font:700 13px var(--font);cursor:pointer;color:inherit}
+.kw button.on{background:var(--a);border-color:var(--a);color:#fff}
+.cfg input[type=range]{width:100%;accent-color:var(--a)}
+.feed{display:grid;gap:10px;align-content:start;max-height:620px;overflow:auto;padding-right:4px}
+.td{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:6px;transition:.3s;animation:bpop .35s}
+.td.off{opacity:.35;filter:grayscale(1)}
+.td .r1{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;opacity:.75;flex-wrap:wrap}
+.td b{font-size:15.5px;line-height:1.35}
+.td mark{background:#fde68a;border-radius:4px;padding:0 3px;color:inherit}
+.td .r2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.sc{font:800 12px var(--font);padding:3px 9px;border-radius:99px;background:#16a34a1f;color:#15803d}
+.tg3{background:#17212b;border-radius:22px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:10px;align-self:start}
+.tg3 .h{display:flex;gap:10px;align-items:center;font-weight:800;padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.tg3 .h i{width:34px;height:34px;border-radius:50%;background:#2aabee;display:grid;place-items:center;font-style:normal}
+.tg3 .m{background:#182533;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:13px;line-height:1.55;animation:bpop .4s}
+.tg3 .m small{display:block;text-align:right;color:#7f91a4;font-size:11px}
+.real{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.real .big{font:800 54px var(--display);color:var(--a)}
+@media (max-width:1100px){.mon{grid-template-columns:1fr 1fr}.tg3{grid-column:1/-1}}
+@media (max-width:720px){.mon{grid-template-columns:minmax(0,1fr)}.real{grid-template-columns:1fr}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Мониторинг тендеров MTender — подходящие закупки каждое утро — Pavel Andreev">
+<meta property="og:description" content="Монитор государственных закупок Молдовы MTender: ваши ключевые слова, коды CPV и бюджет — подходящие тендеры приходят в Telegram каждое утро.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🏛 Мониторинг MTender</span><span class="chip">Пример 35 · абонемент</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Государственные закупки Молдовы · MTender</span>
+    <h1 class="split">Подходящие тендеры — сами, каждое утро</h1>
+    <p class="lead reveal">Каждый день на MTender появляются десятки закупок. Читать всё — нереально, пропустить свою — обидно. Монитор проверяет новые тендеры по вашим словам, кодам CPV и бюджету и присылает в Telegram только подходящие — со сроком подачи.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>08:00</b><span>сводка каждое утро</span></div>
+      <div class="kpi"><b>0</b><span>мусора: только ваши тендеры</span></div>
+      <div class="kpi"><b>⏰</b><span>напомнит за 3 дня до срока</span></div>
+      <div class="kpi"><b>$30</b><span>в месяц — от</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&fit=crop&w=900&q=70" alt="Здание государственного учреждения" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Настройте под себя</span><h2 class="split">Выберите слова — лента отфильтруется</h2></div><p>Тендеры в ленте — примеры для демонстрации. В работе монитор берёт данные из открытого API MTender.</p></div>
+  <div class="mon reveal">
+    <div class="card cfg">
+      <h4>Ключевые слова</h4><div class="kw" id="kw"></div>
+      <h4>Коды CPV</h4><div class="kw" id="cpv"></div>
+      <h4>Бюджет от <b id="bv">20 000</b> лей</h4><input type="range" id="bd" min="0" max="200000" step="10000" value="20000">
+      <button class="btn" id="dg">✈️ Прислать сводку</button>
+    </div>
+    <div class="feed" id="feed"></div>
+    <div class="tg3"><div class="h"><i>✈</i><div>Тендеры · монитор<br><small style="color:#7f91a4;font-weight:600">ваш бот</small></div></div><div id="msgs"><div class="m">Нажмите «Прислать сводку» — так выглядит утреннее сообщение.<small>—</small></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="card reveal real"><div class="big">0</div><div><span class="eyebrow">Честный результат реального запуска · 14.12.2026</span><h3 style="font:800 20px var(--font);letter-spacing:0;margin:6px 0">За 2 дня подходящих тендеров по «IT и сайты» не было — и монитор так и написал</h3><p class="muted" style="margin:0">Хороший монитор не шлёт мусор ради активности. Пусто — значит пусто. Отчёт: <a href="тендеры 2026-12-14.md">тендеры 2026-12-14.md</a></p></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Ваш профиль</h3><p>Что вы делаете, коды CPV, регионы, минимальный бюджет. 20 минут разговора.</p></div></div>
+    <div class="step card"><div><h3>Запуск за 1 день</h3><p>Бот в Telegram или письмо — как удобнее. Первая сводка завтра утром.</p></div></div>
+    <div class="step card"><div><h3>Сроки под контролем</h3><p>Напоминание за 3 дня до конца подачи, изменения в условиях — сразу.</p></div></div>
+    <div class="step card"><div><h3>Подстройка</h3><p>Раз в месяц смотрим, что пришло лишнего или пропущено, и правим фильтры.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Не пропускайте свои тендеры</h2><p>Мониторинг MTender — от $30 до $100 в месяц, запуск за 1 день.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Тендеры в ленте — примеры для демонстрации, не реальные закупки. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const KW = ['сайт', 'веб', 'программное обеспечение', 'IT', 'хостинг', 'мебель', 'ремонт'], CPV = [['72000000', 'IT-услуги'], ['48000000', 'ПО'], ['45000000', 'строительство']];
+const T = [
+  {o: 'Примэрия с. Ватра (пример)', t: 'Разработка и поддержка официального сайта примэрии', c: '72000000', b: 85000, d: '22.12.2026'},
+  {o: 'Лицей «Пример» (пример)', t: 'Поставка программного обеспечения для учебных классов', c: '48000000', b: 140000, d: '28.12.2026'},
+  {o: 'Агентство (пример)', t: 'Услуги хостинга и технической поддержки веб-портала', c: '72000000', b: 36000, d: '19.12.2026'},
+  {o: 'Больница района (пример)', t: 'Ремонт кровли административного корпуса', c: '45000000', b: 420000, d: '30.12.2026'},
+  {o: 'Министерство (пример)', t: 'Модернизация IT-инфраструктуры и веб-сервисов', c: '72000000', b: 190000, d: '09.01.2027'},
+  {o: 'Детский сад (пример)', t: 'Поставка мебели для групп', c: '39000000', b: 54000, d: '21.12.2026'},
+  {o: 'Музей (пример)', t: 'Создание сайта-каталога экспонатов', c: '72000000', b: 12000, d: '24.12.2026'}];
+let kw = new Set(['сайт', 'веб', 'IT', 'хостинг']), cpv = new Set(['72000000', '48000000']);
+const chips = (id, list, set, label = x => x, val = x => x) => { $(id).innerHTML = list.map(x => `<button class="${set.has(val(x)) ? 'on' : ''}" data-v="${val(x)}">${label(x)}</button>`).join('');
+  $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v); b.classList.toggle('on'); feed(); }; };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const match = t => { const min = +$('bd').value; const hits = [...kw].filter(k => t.t.toLowerCase().includes(k.toLowerCase()));
+  const ok = (hits.length || cpv.has(t.c)) && t.b >= min; return {ok, hits, score: ok ? Math.min(99, 40 + hits.length * 20 + (cpv.has(t.c) ? 25 : 0)) : 0}; };
+const hl = (s, hits) => hits.reduce((a, k) => a.replace(new RegExp(`(${k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>'), esc(s));
+let found = [];
+const feed = () => { $('bv').textContent = (+$('bd').value).toLocaleString('ru-RU');
+  const L = T.map(t => ({t, ...match(t)})).sort((a, b) => b.score - a.score); found = L.filter(x => x.ok);
+  $('feed').innerHTML = L.map(({t, ok, hits, score}) => `<div class="td ${ok ? '' : 'off'}"><div class="r1"><span>${t.o}</span><span>до ${t.d}</span></div><b>${hl(t.t, hits)}</b><div class="r2"><span class="pill info">CPV ${t.c}</span><span>💰 ${t.b.toLocaleString('ru-RU')} лей</span>${ok ? `<span class="sc">совпадение ${score}%</span>` : '<span class="pill bad">не подходит</span>'}</div></div>`).join(''); };
+$('bd').oninput = feed;
+$('dg').onclick = () => { $('msgs').innerHTML = `<div class="m">☀️ <b>Тендеры на ${new Date().toLocaleDateString('ru-RU')}</b><br>${found.length ? found.map((x, i) => `${i + 1}. ${esc(x.t.t)}<br>   💰 ${x.t.b.toLocaleString('ru-RU')} лей · ⏰ до ${x.t.d}`).join('<br>') : 'Подходящих новых тендеров нет — ничего не пропускаете ✅'}<small>08:00 ✓✓</small></div>`;
+  toast(found.length ? `В сводке ${found.length} тендеров — только подходящие` : 'Пусто — монитор честно так и пишет'); };
+chips('kw', KW, kw); chips('cpv', CPV, cpv, x => `${x[0]} · ${x[1]}`, x => x[0]); feed();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

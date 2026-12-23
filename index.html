@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pavel Andreev — 21 услуга и 64 примера: сайты, боты, видео, тексты</title>
+<meta name="description" content="Один исполнитель вместо пяти фрилансеров: сайт, бот, ролики, тексты и таблицы. 64 живых примера с ценами и сроками. Образец — бесплатно, до предоплаты.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pavel Andreev — 64 примера работ">
+<meta property="og:description" content="Сайт, бот, ролики, тексты и таблицы — один исполнитель. Первый результат до оплаты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--m:#5eead4;--n:#0f1b2d;--ink:#e8eef6;--mut:#9fb0c3;--card:#ffffff0b;--line:#ffffff1c}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--n);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 35% at 80% 10%,#1f4d6b 0,transparent 70%),radial-gradient(35% 30% at 10% 60%,#173a4a 0,transparent 70%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-4%,3%) scale(1.06)}}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800}
+.brand i{width:36px;height:36px;border-radius:11px;background:var(--m);color:var(--n);display:grid;place-items:center;font-style:normal;font-family:Unbounded}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--m);color:var(--n);font-weight:800;padding:13px 20px;border-radius:14px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -12px var(--m)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff40}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center;padding:40px 0 30px}.hero>*{min-width:0}
+.eb{font:800 12px/1 Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+h1{font:800 clamp(32px,5vw,58px)/1.06 Unbounded,sans-serif;margin:14px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--m)}
+.lead{font-size:18px;color:#c3cfdd;max-width:640px;margin:0 0 24px}
+.ph{position:relative;aspect-ratio:1;border-radius:32px;overflow:hidden;border:2px solid #5eead466;box-shadow:0 40px 90px -40px #000}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{position:absolute;left:14px;bottom:14px;background:#0f1b2dd9;backdrop-filter:blur(6px);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700}
+.ph span b{color:var(--m)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 50px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.kp b{display:block;font:800 30px/1.1 Unbounded;color:#fff}.kp span{color:var(--mut);font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;position:sticky;top:0;z-index:5;padding:12px 0;background:linear-gradient(var(--n) 80%,transparent)}
+.bar button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:99px;font:700 14px Manrope;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--m);color:var(--n);border-color:var(--m)}
+.bar input{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);color:#fff;border-radius:99px;padding:10px 16px;font:15px Manrope}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.c:hover{transform:translateY(-5px);border-color:var(--m)}
+.c .im{aspect-ratio:16/9;background:linear-gradient(135deg,#1f4d6b,#0e2a3d);display:grid;place-items:center;font-size:46px;position:relative;overflow:hidden}
+.c .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.c:hover .im img{transform:scale(1.06)}
+.c .no{position:absolute;left:10px;top:10px;background:#0f1b2dd9;color:var(--m);font:800 12px Unbounded;padding:5px 9px;border-radius:9px}
+.c .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c h3{margin:0;font:800 19px/1.25 Manrope;color:#fff}
+.c p{margin:0;color:var(--mut);font-size:14px;flex:1}
+.c .pr{display:flex;justify-content:space-between;font-size:14px;font-weight:800;color:var(--m);margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.c .ex{display:grid;gap:6px;margin-top:4px}
+.c .ex a{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:#d5deea;padding:7px 10px;border-radius:10px;background:#ffffff08;border:1px solid transparent;transition:border-color .2s,background .2s}
+.c .ex a:hover{border-color:var(--m);background:#5eead414}
+.c .ex a b{color:var(--m);font:800 11.5px Unbounded;flex:none}
+.c .ex a span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.c .cnt{position:absolute;right:10px;top:10px;background:var(--m);color:var(--n);font:800 12px Manrope;padding:5px 9px;border-radius:9px}
+.empty{color:var(--mut);padding:30px 0;display:none}
+h2{font:800 clamp(26px,3.4vw,38px)/1.15 Unbounded;margin:8px 0 20px}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;counter-increment:s}
+.st div::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--m);color:var(--n);font:800 15px Unbounded;margin-bottom:10px}
+.st b{display:block;color:#fff;margin-bottom:4px}.st span{color:var(--mut);font-size:14.5px}
+.cta{margin:70px 0 30px;border-radius:28px;padding:34px;background:linear-gradient(135deg,#5eead4,#38bdf8);color:var(--n);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{margin:0 0 6px;color:var(--n)}.cta p{margin:0;font-weight:600}
+.cta .btn{background:var(--n);color:#fff}
+footer{color:var(--mut);font-size:13.5px;padding:10px 0 40px}
+@media (max-width:860px){.bar{position:static}#f{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;padding-bottom:4px}#f button{flex:none}.hero{grid-template-columns:minmax(0,1fr)}.ph{max-width:320px}.kp,.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a class="brand" href="#"><i>P</i>Pavel Andreev</a><a class="btn ghost" id="tg1" target="_blank" rel="noopener">✈️ Telegram</a></div>
+  <header class="hero">
+    <div>
+      <span class="eb">21 услуга · 64 живых примера</span>
+      <h1>Один исполнитель вместо <em>пяти фрилансеров</em></h1>
+      <p class="lead">Сайт, бот, ролики, тексты и таблицы — для малого бизнеса и ИП. Каждый пример ниже можно открыть и потрогать: там же цены, сроки и что входит. Образец показываю бесплатно, до предоплаты.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="tg2" target="_blank" rel="noopener">Обсудить задачу</a><a class="btn ghost" href="#works">Смотреть работы ↓</a></div>
+    </div>
+    <div class="ph"><img src="_общее/фото.jpg" alt="Pavel Andreev"><span>Удалённо из <b>Кишинёва</b></span></div>
+  </header>
+  <div class="kp">
+    <div><b>21</b><span>услуга — у каждой живые примеры</span></div>
+    <div><b>6</b><span>направлений в одних руках</span></div>
+    <div><b>бесплатно</b><span>показываю образец до предоплаты</span></div>
+    <div><b>от $5</b><span>за небольшую задачу</span></div>
+  </div>
+
+  <section id="works">
+    <span class="eb">Услуги</span><h2>Что я делаю</h2>
+    <div class="bar"><div id="f" style="display:flex;gap:8px;flex-wrap:wrap"></div><input id="q" type="search" placeholder="Поиск: бот, сайт, Reels, Excel, отзывы…" aria-label="Поиск по работам"></div>
+    <div class="grid" id="g"></div><p class="empty" id="e">Ничего не нашлось — напишите, что нужно, скорее всего я это делаю.</p>
+  </section>
+
+  <section style="margin-top:70px">
+    <span class="eb">Как работаем</span><h2>Четыре шага — без риска для вас</h2>
+    <div class="st">
+      <div><b>Пишете задачу</b><span>Пара предложений в Telegram — без брифов на 10 страниц.</span></div>
+      <div><b>Цена и срок</b><span>Называю точную сумму и дату сдачи до начала работы.</span></div>
+      <div><b>Образец до предоплаты</b><span>Бесплатно показываю небольшую часть результата, затем предоплата 50%.</span></div>
+      <div><b>Правки и сдача</b><span>1–3 круга правок по пакету, затем передаю готовое.</span></div>
+    </div>
+  </section>
+
+  <div class="cta"><div><h2>Есть задача?</h2><p>Напишите в двух словах — отвечу, сколько стоит и когда будет готово.</p></div><a class="btn" id="tg3" target="_blank" rel="noopener">✈️ Написать в Telegram</a></div>
+  <footer>© Pavel Andreev. Бизнесы в примерах вымышленные (демо-проекты), работа — настоящая; №19 — мой собственный проект. Фото в примерах — Unsplash.</footer>
+</div>
+<script src="_общее/data.js"></script>
+<script>
+const P = PA.pages, G = PA.groups, tg = 'https://t.me/' + PA.tg;
+['tg1', 'tg2', 'tg3'].forEach(id => document.getElementById(id).href = tg);
+const cats = [...new Set(G.map(g => g.cat))];
+let cat = '', q = '';
+const f = document.getElementById('f'), g = document.getElementById('g');
+f.innerHTML = ['Все', ...cats].map((c, i) => `<button aria-pressed="${i === 0}" data-c="${i ? c : ''}">${c}</button>`).join('');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const pg = n => P.find(p => p.n === n);
+const word = k => k % 10 === 1 && k % 100 !== 11 ? 'пример' : [2, 3, 4].includes(k % 10) && ![12, 13, 14].includes(k % 100) ? 'примера' : 'примеров';
+const draw = () => {
+  const L = G.filter(x => (!cat || x.cat === cat) && (!q || [x.name, x.desc, ...x.m.map(n => pg(n).svc + ' ' + pg(n).ex)].join(' ').toLowerCase().includes(q)));
+  g.innerHTML = L.map((x, i) => `<div class="c" style="animation-delay:${Math.min(i, 10) * 40}ms"><a class="im" href="${pg(x.m[0]).url}" aria-label="${esc(x.name)}"><span class="cnt">${x.m.length} ${word(x.m.length)}</span>${x.img ? `<img src="https://images.unsplash.com/${x.img}?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy">` : x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : pg(x.m[0]).emo}</a>
+    <div class="tx"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p>
+    <div class="ex">${x.m.map(n => `<a href="${pg(n).url}"><b>№${n}</b><span>${esc(pg(n).ex)}</span></a>`).join('')}</div>
+    <div class="pr"><span>от $${x.lo}${x.unit}</span><span>от ${x.days} дн.</span></div></div></div>`).join('');
+  document.getElementById('e').style.display = L.length ? 'none' : 'block';
+};
+f.onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; [...f.children].forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+draw();
+console.assert(P.length === 64 && G.length === 21 && G.reduce((a, x) => a + x.m.length, 0) === 64, '21 услуга, 64 примера');
+</script>
+</body>
+</html>

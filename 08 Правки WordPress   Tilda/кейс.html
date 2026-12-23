@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс: ускорение сайта кофейни на WordPress — Pavel Andreev</title>
+<meta name="description" content="Правки сайта на WordPress / Tilda: загрузка 7,8 → 2,1 с, PageSpeed 31 → 92, удобная мобильная версия и заявки в Telegram.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#e0663b;--a2:#8a3fd1;--c1:#ffd2bd;--c2:#e6d4ff;--c3:#ffe9a8}
+/* телефоны до/после */
+.race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);justify-items:center}
+.phone{width:min(260px,100%);aspect-ratio:9/18.5;border-radius:38px;padding:10px;background:#16131a;box-shadow:0 40px 70px -30px #0008;position:relative}
+.phone .scr{height:100%;border-radius:30px;overflow:hidden;background:#fff;position:relative}
+.phone h4{position:absolute;top:-34px;left:0;right:0;text-align:center;margin:0;font:800 14px var(--font);text-transform:uppercase;letter-spacing:.12em}
+.load{position:absolute;inset:0;background:#fff;display:none;place-content:center;gap:12px;z-index:2;padding:0 26px;text-align:center;font-weight:700;font-size:14px;color:#444}
+.load .bar{width:min(170px,100%)}
+.go .load{display:grid;animation:hide 0s linear forwards;animation-delay:var(--t)}
+.go .load .bar i{animation:fill var(--t) linear forwards}
+@keyframes hide{to{visibility:hidden}}
+@keyframes fill{from{width:0}to{width:100%}}
+.timer{font:700 26px var(--display);color:var(--ink)}
+/* «до»: старый, кривой сайт */
+.old{font-family:"Times New Roman",serif;color:#333}
+.old .hd{background:#777;color:#fff;padding:10px;font-size:12px;white-space:nowrap}
+.old .ban{height:120px;background:#bbb url("https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=400&q=40") center/cover;filter:grayscale(.5)}
+.old .txt{padding:8px;font-size:9px;line-height:1.3}
+.old .btnx{display:inline-block;margin:6px 8px;background:#3a5bd9;color:#fff;font-size:10px;padding:6px 40px;white-space:nowrap}
+.old .wide{width:340px;background:#ffe08a;font-size:10px;padding:6px}
+/* «после» */
+.new{font-family:var(--font)}
+.new .ph{height:150px}
+.new .ph img{width:100%;height:100%;object-fit:cover}
+.new .in2{padding:14px}
+.new b.t{display:block;font:800 18px/1.15 var(--display);margin-bottom:6px}
+.new p{font-size:12px;margin:0 0 10px;opacity:.7}
+.new .b2{display:block;text-align:center;background:var(--a);color:#fff;border-radius:14px;padding:10px;font-size:13px;font-weight:800}
+.new .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.new .mini span{background:#f6efe9;border-radius:12px;padding:8px;font-size:11px;font-weight:700}
+/* оценки */
+.rings{display:flex;gap:18px;flex-wrap:wrap}
+.rings figure{margin:0;text-align:center;font-size:13px;font-weight:700}
+.rings .ring{width:96px}
+.rings figcaption{margin-top:8px;opacity:.75;max-width:100px}
+/* заявка → таблица → телеграм */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;align-items:center;margin:8px 0 26px;position:relative}
+.node{text-align:center;font-weight:800;font-size:14px;position:relative;z-index:1}
+.node i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 8px;border-radius:20px;background:var(--card-solid);box-shadow:0 14px 30px -14px #0005;font-size:28px;font-style:normal}
+.flow::before{content:"";position:absolute;left:16%;right:16%;top:32px;height:3px;background:repeating-linear-gradient(90deg,var(--a) 0 10px,#0000 10px 18px);opacity:.5}
+.flow .dot{position:absolute;top:26px;left:16%;width:15px;height:15px;border-radius:50%;background:var(--a);box-shadow:0 0 0 6px #e0663b33;animation:run 2.6s ease-in-out infinite}
+@keyframes run{0%{left:16%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:83%;opacity:0}}
+.tg{background:#dfe9f3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='4' cy='4' r='1.5' fill='%23c3d3e3'/%3E%3C/svg%3E");border-radius:24px;padding:16px;min-height:280px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.tg .top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;margin-bottom:auto}
+.tg .top i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2aabee,#229ed9);display:grid;place-items:center;color:#fff;font-style:normal}
+.msg{background:#fff;border-radius:16px 16px 16px 4px;padding:10px 14px;font-size:14px;max-width:90%;box-shadow:0 2px 6px #0001;animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+.msg small{display:block;opacity:.5;font-size:11px;text-align:right}
+@keyframes pop{from{transform:scale(.6) translateY(20px);opacity:0}}
+form.try{display:grid;gap:12px}
+@media (max-width:900px){.race{gap:12px}.phone{border-radius:28px;padding:7px}.phone .scr{border-radius:22px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Кейс: ускорение сайта кофейни на WordPress — Pavel Andreev">
+<meta property="og:description" content="Правки сайта на WordPress / Tilda: загрузка 7,8 → 2,1 с, PageSpeed 31 → 92, удобная мобильная версия и заявки в Telegram.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🛠 Правки WordPress / Tilda</span><span class="chip">Пример 08</span></div></div>
+</div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · кофейня «Зерно и Пар»</span>
+    <h1 class="split">Сайт грузился 8 секунд. Теперь — 2</h1>
+    <p class="lead reveal">Старый сайт на WordPress терял гостей: медленный, кривой на телефоне, заявки с формы пропадали. За 5 дней ускорил его, переделал мобильную версию и настроил заявки прямо в Telegram.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><s>7,8</s><span data-count="2.1">2,1</span> с</b><span>загрузка страницы</span></div>
+      <div class="kpi"><b><s>31</s><span data-count="92">92</span></b><span>PageSpeed, телефон</span></div>
+      <div class="kpi"><b>+<span data-count="38">38</span>%</b><span>заявок с сайта</span></div>
+      <div class="kpi"><b><span data-count="5">5</span> дней</b><span>от задачи до сдачи</span></div>
+    </div>
+  </div>
+  <div style="position:relative" class="reveal zoom">
+    <div class="ph tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=900&q=70" alt="Ноутбук с сайтом" fetchpriority="high"></div>
+    <div class="float" style="left:-18px;bottom:40px"><b>−84%</b>вес страницы</div>
+    <div class="float" style="right:-14px;top:30px;animation-delay:-2s"><b>0 потерь</b>заявок</div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Было → стало</span><h2 class="split">Сравните сами</h2></div>
+    <p>Нажмите кнопку — оба сайта начнут загружаться одновременно, как у гостя на мобильном интернете.</p></div>
+  <div class="card reveal">
+    <div style="text-align:center;margin-bottom:46px"><button class="btn" id="raceBtn">▶ Запустить загрузку</button></div>
+    <div class="race" id="race">
+      <div class="phone" style="--t:7.8s"><h4 style="color:#dc2626">До</h4><div class="scr old">
+        <div class="load"><span class="timer" data-end="7.8">0,0 с</span><div class="bar"><i style="background:#dc2626"></i></div>грузим фото 5 МБ…</div>
+        <div class="hd">ГЛАВНАЯ | МЕНЮ | О НАС | КОНТАКТЫ | БЛОГ | АКЦИИ</div><div class="ban"></div>
+        <div class="txt">Добро пожаловать на официальный сайт кофейни «Зерно и Пар»! Мы рады приветствовать вас. Наша кофейня работает для вас каждый день и предлагает широкий выбор напитков и десертов на любой вкус…</div>
+        <span class="btnx">ОСТАВИТЬ ЗАЯВКУ НА БРОНИРОВАНИЕ</span><div class="wide">⚠ Блок шире экрана — страница ездит вбок</div>
+      </div></div>
+      <div class="phone" style="--t:2.1s"><h4 style="color:#16a34a">После</h4><div class="scr new">
+        <div class="load"><span class="timer" data-end="2.1">0,0 с</span><div class="bar"><i style="background:#16a34a"></i></div>почти готово</div>
+        <div class="ph"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=500&q=60" alt="" loading="lazy"></div>
+        <div class="in2"><b class="t">Кофе, ради которого просыпаются</b><p>Центр Кишинёва · 8:00–22:00</p><span class="b2">Забронировать столик</span>
+          <div class="mini"><span>☕ Меню</span><span>📍 Как добраться</span><span>⭐ 4,9 в Google</span><span>📞 Позвонить</span></div></div>
+      </div></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal left">
+    <span class="eyebrow" style="color:#dc2626">До правок</span><h3>Google PageSpeed, телефон</h3>
+    <div class="rings">
+      <figure><div class="ring" data-p="31" style="--c:#ef4444"><b>31</b></div><figcaption>Скорость</figcaption></figure>
+      <figure><div class="ring" data-p="78" style="--c:#f59e0b"><b>78</b></div><figcaption>Доступность</figcaption></figure>
+      <figure><div class="ring" data-p="67" style="--c:#f59e0b"><b>67</b></div><figcaption>Надёжность</figcaption></figure>
+      <figure><div class="ring" data-p="58" style="--c:#ef4444"><b>58</b></div><figcaption>SEO</figcaption></figure>
+    </div>
+  </div>
+  <div class="card reveal right">
+    <span class="eyebrow" style="color:#16a34a">После правок</span><h3>Google PageSpeed, телефон</h3>
+    <div class="rings">
+      <figure><div class="ring" data-p="92" style="--c:#22c55e"><b>92</b></div><figcaption>Скорость</figcaption></figure>
+      <figure><div class="ring" data-p="98" style="--c:#22c55e"><b>98</b></div><figcaption>Доступность</figcaption></figure>
+      <figure><div class="ring" data-p="100" style="--c:#22c55e"><b>100</b></div><figcaption>Надёжность</figcaption></figure>
+      <figure><div class="ring" data-p="100" style="--c:#22c55e"><b>100</b></div><figcaption>SEO</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что мешало и что сделал</span><h2 class="split">5 проблем — 5 решений</h2></div></div>
+  <div class="card reveal scroll"><table class="t">
+    <thead><tr><th>Проблема</th><th>Что сделал</th><th>Результат</th></tr></thead>
+    <tbody>
+      <tr><td><b>Фото по 4–6 МБ</b><br><span class="pill bad">главная причина</span></td><td>Сжал в WebP, фото грузятся только при прокрутке до них</td><td><span class="pill ok">−84% веса</span></td></tr>
+      <tr><td><b>23 плагина, 11 лишних</b></td><td>Убрал ненужное, включил кэш (WP Rocket), сжал CSS и JS</td><td><span class="pill ok">ответ 1,9 → 0,3 с</span></td></tr>
+      <tr><td><b>Тяжёлый слайдер на главной</b></td><td>Заменил на одно фото с лёгкой CSS-анимацией</td><td><span class="pill ok">−1,2 МБ скриптов</span></td></tr>
+      <tr><td><b>Сетка ломалась на телефоне</b></td><td>Переверстал блоки в 1–2 колонки, крупные кнопки под палец</td><td><span class="pill ok">без прокрутки вбок</span></td></tr>
+      <tr><td><b>Заявки терялись в почте и спаме</b></td><td>Новая форма: заявка → Google Таблица → сообщение в Telegram</td><td><span class="pill ok">ответ за 1 секунду</span></td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Заявки</span><h2 class="split">Теперь заявка приходит в телефон</h2></div>
+    <p>Попробуйте: заполните форму — сообщение появится в «Telegram» справа. Это демо, данные никуда не отправляются.</p></div>
+  <div class="flow reveal"><div class="node"><i>📝</i>Форма на сайте</div><div class="node"><i>📊</i>Google Таблица</div><div class="node"><i>✈️</i>Telegram владельца</div><span class="dot"></span></div>
+  <div class="c2">
+    <form class="card try reveal left" id="try" novalidate>
+      <h3 style="margin:0">Забронировать столик</h3>
+      <label class="field"><span>Имя</span><input name="name" required placeholder="Анна" autocomplete="off"></label>
+      <label class="field"><span>Телефон</span><input name="phone" required placeholder="+373 69 123 456" inputmode="tel" pattern="[+0-9 ()-]{6,}" autocomplete="off"></label>
+      <label class="field"><span>Гостей</span><select name="n"><option>2</option><option>3</option><option selected>4</option><option>5+</option></select></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+    <div class="tg reveal right" id="tg"><div class="top"><i>☕</i><div>Заявки «Зерно и Пар»<br><small style="font-weight:600;opacity:.6">бот</small></div></div>
+      <div class="msg">🆕 Заявка с сайта<br>Имя: Ион<br>Телефон: +373 79 555 012<br>Гостей: 2<small>09:41</small></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как работал</span><h2 class="split">По шагам</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Замерил и нашёл причины</h3><p>PageSpeed, проверка на 3 телефонах, список того, что тормозит и ломается.</p></div></div>
+    <div class="step card"><div><h3>Ускорил</h3><p>WebP и ленивая загрузка фото, кэш, чистка плагинов, сжатие кода.</p></div></div>
+    <div class="step card"><div><h3>Переделал мобильную версию</h3><p>Гибкая сетка, крупные кнопки, читаемый текст, без прокрутки вбок.</p></div></div>
+    <div class="step card"><div><h3>Наладил заявки</h3><p>Форма → Google Таблица → Telegram. Проверил 20 тестовых заявок.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Ваш сайт тоже тормозит?</h2><p>Правки WordPress и Tilda — от $20 и от 2 дней. Цена зависит от объёма: сначала бесплатно смотрю сайт и называю сумму.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: кофейня вымышленная, цифры показывают типичный результат такой работы. © Pavel Andreev</footer>
+
+<script>
+// гонка загрузки: таймеры и полоски
+const race = document.getElementById('race');
+document.getElementById('raceBtn').onclick = () => {
+  race.classList.remove('go'); void race.offsetWidth; race.classList.add('go');
+  race.querySelectorAll('.timer').forEach(t => {
+    const end = +t.dataset.end, t0 = performance.now();
+    const tick = now => { const s = Math.min(end, (now - t0) / 1000); t.textContent = s.toFixed(1).replace('.', ',') + ' с'; if (s < end && race.classList.contains('go')) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+};
+// демо-заявка в «Telegram»
+const f = document.getElementById('try'), tg = document.getElementById('tg');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+f.addEventListener('submit', e => {
+  e.preventDefault(); if (!f.checkValidity()) { f.reportValidity(); return; }
+  const d = new FormData(f), t = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+  tg.insertAdjacentHTML('beforeend', `<div class="msg">🆕 Заявка с сайта<br>Имя: ${esc(d.get('name'))}<br>Телефон: ${esc(d.get('phone'))}<br>Гостей: ${esc(d.get('n'))}<small>${t}</small></div>`);
+  const all = tg.querySelectorAll('.msg'); if (all.length > 3) all[0].remove();
+  toast('Заявка ушла в Telegram — это демо'); f.reset();
+});
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

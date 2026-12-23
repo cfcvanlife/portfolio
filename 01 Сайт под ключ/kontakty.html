@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контакты — стоматология «Белая улыбка»</title><meta name="description" content="Стоматология «Белая улыбка»: ул. Пушкина 24, Кишинёв. Запись онлайн, телефон, часы работы, карта.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css"></head><body><div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+<div id="progress"></div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i>✦</i>Белая улыбка</a>
+  <div class="links"><a href="index.html">Главная</a><a href="uslugi.html">Услуги и цены</a><a href="vrachi.html">Врачи</a><a class="on" href="kontakty.html">Контакты</a><a class="btn" href="#book" data-magnet>Записаться</a></div>
+  <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+
+<header class="page-hero"><div class="blobs"><span></span><span></span><span></span></div><div class="wrap">
+  <span class="eyebrow reveal">Мы рядом</span>
+  <h1 class="split">Контакты и запись</h1>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="grid contact">
+    <div class="grid" data-stagger style="gap:14px;align-content:start">
+      <a class="info-card" href="tel:+37322000000"><big>☎</big><span><b>+373 22 000 000</b><br><small class="muted">звонок или Viber</small></span></a>
+      <a class="info-card" href="https://t.me/" target="_blank" rel="noopener"><big>✈</big><span><b>Telegram</b><br><small class="muted">ответим за 10 минут</small></span></a>
+      <div class="info-card"><big>📍</big><span><b>ул. Пушкина 24, Кишинёв</b><br><small class="muted">2 этаж, парковка во дворе</small></span></div>
+      <div class="info-card"><big>🕘</big><span><b>Пн–Сб 9:00–20:00</b><br><small class="muted">Вс — дежурный врач</small></span></div>
+    </div>
+    <iframe class="map reveal zoom" title="Карта: стоматология Белая улыбка" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=28.8270%2C47.0160%2C28.8410%2C47.0260&layer=mapnik&marker=47.0210%2C28.8340"></iframe>
+  </div>
+</div></section>
+
+<section id="book" style="padding-top:0"><div class="wrap">
+  <div class="book reveal zoom">
+    <div><span class="eyebrow" style="color:#9ff0e6">Онлайн-запись</span><h2>Выберите удобное время</h2><p style="opacity:.85">Подтвердим запись в Telegram или по телефону. Осмотр и план лечения — бесплатно.</p></div>
+    <form data-demo="Запись принята! Подтвердим в течение 10 минут ✓">
+      <label class="field">Имя<input required name="name" autocomplete="name"></label>
+      <label class="field">Телефон<input required name="phone" type="tel" autocomplete="tel" pattern="[\d\s+()-]{8,}" placeholder="+373 ..."></label>
+      <label class="field">Врач<select name="doctor"><option>Любой свободный</option><option>Мария Чобану — терапевт</option><option>Андрей Русу — имплантолог</option><option>Елена Морару — ортодонт</option><option>Игорь Лунгу — эстетика</option></select></label>
+      <label class="field">Дата<input required name="date" type="date" id="date"></label>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div><b>Белая улыбка</b><br>ул. Пушкина 24, Кишинёв · <a href="tel:+37322000000">+373 22 000 000</a></div><div>© 2026 · демо-проект D.A.R.</div></div></footer>
+<script src="kit.js"></script>
+<script>const d=document.getElementById('date');d.min=new Date().toISOString().slice(0,10);</script>
+</body></html>

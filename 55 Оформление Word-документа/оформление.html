@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Оформление Word-документа — Pavel Andreev</title>
+<meta name="description" content="Было → стало: стили заголовков, навигация, таблица, выноска. Документ, который приятно открыть и легко править. Живое сравнение до и после.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#2b579a;--a2:#c8a27a;--c1:#dbe7f7;--c2:#f6ead9;--c3:#eef3fb}
+.word{display:grid;grid-template-columns:220px 1fr;background:#f3f2f1;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -40px #0008;color:#222}
+.word .rib{grid-column:1/-1;background:#2b579a;color:#fff;display:flex;gap:16px;align-items:center;padding:10px 16px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.word .rib b{font-size:15px}.word .rib span{opacity:.75}
+.word .rib .seg{margin-left:auto;display:flex;background:#ffffff26;border-radius:99px;padding:3px}
+.word .rib .seg button{border:0;background:none;color:#fff;font:800 12.5px var(--font);padding:6px 12px;border-radius:99px;cursor:pointer}
+.word .rib .seg button[aria-pressed=true]{background:#fff;color:#2b579a}
+.navp{background:#fff;border-right:1px solid #e1dfdd;padding:14px;font-size:13px;overflow:auto;max-height:640px}
+.navp b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:8px}
+.navp a{display:block;padding:5px 8px;border-radius:6px;text-decoration:none;color:#222;cursor:pointer}.navp a:hover{background:#e8eef8}
+.navp a.h2{padding-left:20px;font-size:12.5px;color:#555}
+.navp .none{color:#a4262c;background:#fde7e9;border-radius:8px;padding:10px;font-size:12.5px;line-height:1.45}
+.pagewrap{padding:24px;overflow:auto;max-height:640px;position:relative}
+.page{background:#fff;max-width:640px;margin:auto;padding:56px 62px;box-shadow:0 2px 10px #0002;font:14.5px/1.6 "PT Serif",Georgia,serif;text-align:justify;position:relative;min-height:760px}
+.page.before{font:15px/1.35 "Times New Roman",serif;text-align:left;padding:30px 24px}
+.page.before p{margin:0}
+.page h1{font:700 27px/1.2 "PT Serif",Georgia,serif;color:#6b3e26;margin:0 0 4px;text-align:left}
+.page .sub{font-style:italic;color:#7a6a5e;border-bottom:2px solid #c8a27a;padding-bottom:12px;margin:0 0 20px;text-align:left}
+.page h2{font:700 18px "PT Serif",Georgia,serif;color:#6b3e26;margin:22px 0 8px;text-align:left}
+.page h3{font:700 15.5px "PT Serif",Georgia,serif;color:#3a2a20;margin:16px 0 4px;text-align:left}
+.page p{margin:0 0 9px}
+.page table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 16px;text-align:left}
+.page th{background:#6b3e26;color:#fff;padding:6px 8px}.page td{padding:6px 8px;border:1px solid #d9cfc7}.page tr:nth-child(odd) td{background:#f7f1ec}
+.page .call{background:#f7f1ec;border-left:5px solid #c8a27a;padding:12px 16px;margin:16px 0}
+.styles [data-s]{position:relative}
+.styles [data-s]::after{content:attr(data-s);position:absolute;left:-58px;top:2px;font:700 9.5px var(--font);color:#2b579a;background:#e8eef8;border-radius:4px;padding:1px 4px;width:46px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnum{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:12px var(--font);color:#999}
+.pnum.hide{display:none}
+@media (max-width:860px){.word{grid-template-columns:minmax(0,1fr)}.navp{max-height:none;border-right:0;border-bottom:1px solid #e1dfdd}.page{padding:34px 26px;min-height:0}.styles [data-s]::after{display:none}.pagewrap{padding:12px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Оформление Word-документа — Pavel Andreev">
+<meta property="og:description" content="Было → стало: стили заголовков, навигация, таблица, выноска. Документ, который приятно открыть и легко править. Живое сравнение до и после.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📝 Оформление Word</span><span class="chip">Пример 55 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Статья «ИИ для малого бизнеса» · Word</span>
+    <h1 class="split">Документ, который не стыдно отправить</h1>
+    <p class="lead reveal">Сплошной текст с разорванными строками превращаю в аккуратный документ: настоящие стили заголовков, навигация, таблица, выноски, единые отступы. Не только красиво — дальше его легко править любому сотруднику.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>6</b><span>стилей вместо ручного жирного</span></div>
+      <div class="kpi"><b>0</b><span>разрывов строк посреди фразы</span></div>
+      <div class="kpi"><b>1 клик</b><span>до любого раздела</span></div>
+      <div class="kpi"><b>1 день</b><span>срок от заявки</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=70" alt="Документы на столе" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Сравните</span><h2 class="split">Тот же текст — до и после</h2></div><p>Переключайте «Было / Стало». Слева — панель навигации Word: у оформленного документа по ней можно прыгать между разделами. Включите «Стили», чтобы увидеть, какой стиль у каждого абзаца.</p></div>
+  <div class="word reveal">
+    <div class="rib"><b>W</b> Пять способов, как ИИ экономит время малому бизнесу.docx <span id="info"></span>
+      <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="st"> Стили</label>
+      <div class="seg" id="seg"><button aria-pressed="false">Было</button><button aria-pressed="true">Стало</button></div></div>
+    <div class="navp" id="navp"></div>
+    <div class="pagewrap" id="pw"><div class="page" id="page"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c3" data-stagger>
+    <div class="card"><div class="ico">🧭</div><h3 style="font:800 18px var(--font);letter-spacing:0">Стили, а не «жирный 16»</h3><p class="muted" style="margin:0">Заголовки размечены стилями Word — работают навигация, оглавление и единый вид всего документа.</p></div>
+    <div class="card"><div class="ico">🧹</div><h3 style="font:800 18px var(--font);letter-spacing:0">Чистка мусора</h3><p class="muted" style="margin:0">Убираю разрывы строк посреди фраз, двойные пробелы, пустые абзацы и отступы пробелами.</p></div>
+    <div class="card"><div class="ico">📐</div><h3 style="font:800 18px var(--font);letter-spacing:0">Ваши требования</h3><p class="muted" style="margin:0">Фирменный стиль, требования вуза или тендера: поля, шрифт, интервал, нумерация, колонтитулы.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы покупаете</span><h2 class="split">Три пакета</h2></div><p>Цена фиксируется до начала работы. Срок — от 1 дня.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>Чистка</h3><div class="pr">$10</div><ul class="incl"><li>До 10 страниц</li><li>Стили заголовков и текста</li><li>Убираю лишние пробелы, разрывы, пустые строки</li><li class="no">Оглавление и колонтитулы</li></ul></div>
+    <div class="tier best"><h3>Оформление</h3><div class="pr">$35</div><ul class="incl"><li>До 30 страниц</li><li>Автоматическое оглавление и нумерация страниц</li><li>Таблицы, подписи рисунков, колонтитулы</li><li>Word + PDF</li></ul></div>
+    <div class="tier"><h3>Шаблон компании</h3><div class="pr">$80</div><ul class="incl"><li>Фирменный шаблон Word с логотипом и стилями</li><li>Оформление вашего документа в нём</li><li>Бланк письма, коммерческого предложения или договора</li><li>Короткая инструкция для сотрудников</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>3 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Ваш файл и требования</h3><p>Документ Word, PDF или Google Документ. Требования — если есть: методичка, брендбук, образец.</p></div></div>
+      <div class="step"><div><h3>Оформление</h3><p>Текст не переписываю — меняю только вид. Если вижу опечатку, помечаю примечанием.</p></div></div>
+      <div class="step"><div><h3>Готовый документ</h3><p>Word и PDF. Правки — по вашим комментариям.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>Оформите курсовую или диплом по ГОСТу?</summary><p>Да: поля, шрифт, интервал, нумерация, оглавление и список литературы по методичке вашего вуза.</p></details>
+      <details><summary>Можно из PDF или скана?</summary><p>Да. Сначала переведу в редактируемый Word, сверю текст, потом оформлю.</p></details>
+      <details><summary>Вы меняете текст?</summary><p>Нет, только оформление. Редактура и рерайт — услуга №51 «Тексты».</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="Пять способов, как ИИ экономит время малому бизнесу.docx">оформленный документ (Word)</a> · <a href="старая версия/Пять способов, как ИИ экономит время малому бизнесу.docx">первая версия</a> · <a href="исходные данные/статья — ИИ для малого бизнеса.txt">исходный текст</a></p>
+  <div class="cta reveal zoom"><div><h2>Нужно привести документ в порядок?</h2><p>От $10 и от 1 дня. Пришлите файл — назову цену и срок за 15 минут.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект. © Pavel Andreev</footer>
+
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const WAYS = [['Ответы клиентам 24/7', 'ИИ-администратор в Telegram или Instagram отвечает на вопросы о ценах и часах работы и записывает клиента — даже ночью.', 'Проверить сложные вопросы', 'Telegram, Instagram'],
+  ['Посты и контент-план', 'За полчаса ИИ готовит план публикаций на месяц и черновики постов в стиле вашего бизнеса.', 'Утвердить посты', 'Instagram, TikTok, Telegram'],
+  ['Отчёты без мучений с Excel', 'Выгрузка из кассы превращается в понятный отчёт: выручка по дням, лучшие товары, средний чек.', 'Прочитать отчёт', 'Касса, Google Таблицы'],
+  ['Ответы на отзывы', 'ИИ пишет вежливый ответ на каждый отзыв в Google — владелец только проверяет и публикует.', 'Проверить и опубликовать', 'Google Карты'],
+  ['Видео для соцсетей', 'Из одного длинного видео ИИ нарезает короткие ролики с субтитрами для Reels и Shorts.', 'Выбрать лучшие ролики', 'Reels, Shorts, TikTok']];
+// первая версия — как было в файле: строки оборваны посреди фразы, заголовки обычным текстом
+const BEFORE = `Пять способов, как ИИ экономит время малому бизнесу
+Введение
+Владелец небольшой кофейни или салона тратит до трети рабочего дня на рутину: ответы в мессенджерах, запись клиентов,
+отчёты и посты. Искусственный интеллект берёт эту рутину на себя — и это уже не дорого.
+Способы применения
+• Ответы клиентам 24/7. ИИ-администратор в Telegram или Instagram отвечает на вопросы о ценах и часах работы и
+записывает клиента, даже ночью.
+• Посты и контент-план. За полчаса ИИ готовит план публикаций на месяц и черновики постов в стиле бизнеса.
+• Отчёты без Excel-мучений. Выгрузка из кассы превращается в понятный отчёт: выручка по дням, лучшие товары, средний чек.
+• Ответы на отзывы. ИИ пишет вежливые ответы на каждый отзыв в Google — владелец только проверяет и публикует.
+• Видео для соцсетей. Из одного длинного видео ИИ нарезает короткие ролики с субтитрами для Reels и Shorts.
+Рекомендации
+Начать проще всего с одной задачи, которая отнимает больше всего времени, и через месяц посчитать сэкономленные часы.`;
+const AFTER = `<h1 data-s="Название">Пять способов, как ИИ экономит время малому бизнесу</h1><p class="sub" data-s="Подзаголовок">Практическое руководство для владельцев кофеен и салонов</p>
+  <h2 id="h0" data-s="Заголовок 1">Введение</h2><p data-s="Обычный">Владелец небольшой кофейни или салона тратит <b>до трети рабочего дня</b> на рутину: ответы в мессенджерах, запись клиентов, отчёты и посты. Искусственный интеллект берёт эту рутину на себя — и это уже не дорого.</p>
+  <h2 id="h1" data-s="Заголовок 1">Пять способов</h2>${WAYS.map(([h, t], i) => `<h3 id="w${i}" data-s="Заголовок 2">${i + 1}. ${h}</h3><p data-s="Обычный">${t}</p>`).join('')}
+  <h2 id="h2" data-s="Заголовок 1">Коротко: где это работает</h2><table data-s="Таблица"><tr><th>Способ</th><th>Что остаётся владельцу</th><th>Где работает</th></tr>${WAYS.map(w => `<tr><td>${w[0]}</td><td>${w[2]}</td><td>${w[3]}</td></tr>`).join('')}</table>
+  <h2 id="h3" data-s="Заголовок 1">С чего начать</h2><div class="call" data-s="Выноска"><b>Совет.</b> Начните с одной задачи, которая отнимает больше всего времени, и через месяц посчитайте сэкономленные часы.</div><div class="pnum">— 1 —</div>`;
+let after = true;
+const esc = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const render = () => {
+  const p = $('page');
+  p.className = 'page fade-in' + (after ? '' : ' before') + ($('st').checked && after ? ' styles' : '');
+  p.innerHTML = after ? AFTER : BEFORE.split('\n').map(l => `<p>${esc(l)}</p>`).join('');
+  $('navp').innerHTML = after
+    ? '<b>Навигация</b>' + [...p.querySelectorAll('h2,h3')].map(h => `<a class="${h.tagName === 'H3' ? 'h2' : ''}" data-id="${h.id}">${h.textContent}</a>`).join('')
+    : '<b>Навигация</b><div class="none">Заголовков нет: в документе только «Обычный» текст. Навигация и оглавление не работают.</div>';
+  $('info').textContent = after ? 'стили: Название, Заголовок 1–2, Обычный, Таблица, Выноска' : 'стиль: только «Обычный»';
+  [...$('seg').children].forEach(b => b.setAttribute('aria-pressed', (b.textContent === 'Стало') === after));
+};
+$('seg').onclick = e => { if (e.target.tagName === 'BUTTON') { after = e.target.textContent === 'Стало'; render(); } };
+$('st').onchange = render;
+$('navp').onclick = e => { const a = e.target.closest('a[data-id]'); if (!a) return; const h = $(a.dataset.id), w = $('pw'); w.scrollTo({top: h.offsetTop - 20, behavior: 'smooth'}); h.animate([{background: '#fde68a'}, {background: 'transparent'}], 1200); };
+render();
+console.assert(BEFORE.split('\n').length === 13 && WAYS.length === 5, 'исходник и способы');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

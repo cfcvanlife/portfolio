@@ -1,0 +1,71 @@
+{
+ "name": "Заявка с сайта → Google Таблица → Telegram",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "zayavka",
+    "responseMode": "onReceived"
+   },
+   "name": "Заявка с сайта",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 1,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "append",
+    "sheetId": "ID_ТАБЛИЦЫ",
+    "range": "Заявки!A:E",
+    "options": {}
+   },
+   "name": "Google Таблица",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 2,
+   "position": [
+    480,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "chatId": "ID_ЧАТА",
+    "text": "=Новая заявка: {{$json[\"name\"]}}, {{$json[\"phone\"]}}\n{{$json[\"message\"]}}"
+   },
+   "name": "Telegram",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1,
+   "position": [
+    720,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Заявка с сайта": {
+   "main": [
+    [
+     {
+      "node": "Google Таблица",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Google Таблица": {
+   "main": [
+    [
+     {
+      "node": "Telegram",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ }
+}

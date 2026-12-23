@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2B-лиды из открытых источников: стоматологии Кишинёва — Pavel Andreev</title>
+<meta name="description" content="144 стоматологии Кишинёва из открытых данных OpenStreetMap: адреса, телефоны, фильтры и выгрузка в Excel. Настоящий результат.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0284c7;--a2:#14b8a6;--c1:#e0f2fe;--c2:#ccfbf1;--c3:#f0f9ff}
+.ld{display:grid;grid-template-columns:270px 1fr;gap:18px}
+.flt{display:grid;gap:14px;align-content:start}
+.flt input[type=search]{width:100%;font:500 14px var(--font);padding:11px 14px;border-radius:12px;border:1.5px solid #0000001f}
+.flt label.c{display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;cursor:pointer}
+.flt label.c input{width:18px;height:18px;accent-color:var(--a)}
+.fun2{display:grid;gap:8px}
+.fun2 div{border-radius:12px;padding:10px 12px;color:#fff;font-weight:800;font-size:13.5px;display:flex;justify-content:space-between;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .6s}
+.lt{background:#fff;color:#1e293b;border-radius:18px;border:1px solid #0000001a;overflow:hidden}
+.lt .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e2e8f0;font-weight:800;gap:10px;flex-wrap:wrap}
+.lt .sc{max-height:480px;overflow:auto}
+.lt table{width:100%;border-collapse:collapse;font-size:13.5px}
+.lt th{position:sticky;top:0;background:#f8fafc;text-align:left;font-size:11.5px;color:#64748b;padding:9px 12px}
+.lt td{padding:9px 12px;border-top:1px solid #f1f5f9}
+.lt td b{font-weight:700}
+.lt .no{color:#94a3b8;font-size:12px}
+.lt tr:hover td{background:#f0f9ff}
+.streets{display:grid;gap:8px}
+.streets div{display:grid;grid-template-columns:1fr 2fr 28px;gap:10px;align-items:center;font-size:13.5px}
+.streets i{height:10px;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--a2));display:block;width:0;transition:width 1s}
+@media (max-width:900px){.ld{grid-template-columns:1fr}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="B2B-лиды из открытых источников: стоматологии Кишинёва — Pavel Andreev">
+<meta property="og:description" content="144 стоматологии Кишинёва из открытых данных OpenStreetMap: адреса, телефоны, фильтры и выгрузка в Excel. Настоящий результат.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>P</i>Pavel Andreev</a><div class="chips"><span class="chip">🎯 B2B-лиды</span><span class="chip">Пример 29 · настоящие открытые данные</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кому продавать: стоматологии Кишинёва</span>
+    <h1 class="split">144 клиники — список для продаж за 3 дня</h1>
+    <p class="lead reveal">Вы продаёте стоматологиям материалы, сайты или софт? Я собираю базу из открытых источников: названия, адреса, телефоны — без купленных баз и серых схем. Ниже — настоящий результат по открытым данным OpenStreetMap.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b data-count="144">144</b><span>клиники найдено</span></div>
+      <div class="kpi"><b data-count="117">117</b><span>с точным адресом</span></div>
+      <div class="kpi"><b data-count="19">19</b><span>с телефоном в источнике</span></div>
+      <div class="kpi"><b>.xlsx</b><span>готово для CRM</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=70" alt="Стоматологическая клиника" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">База лидов</span><h2 class="split">Ищите, фильтруйте, выгружайте</h2></div><p>Телефоны приведены к одному формату +373. В примере названия, номера домов и телефоны скрыты — клиент получает полную базу.</p></div>
+  <div class="ld reveal">
+    <div class="card flt">
+      <input type="search" id="q" placeholder="🔍 Улица">
+      <label class="c"><input type="checkbox" id="fa"> Только с адресом</label>
+      <label class="c"><input type="checkbox" id="fp"> Только с телефоном</label>
+      <b style="font-size:13px;opacity:.7">Воронка базы</b>
+      <div class="fun2" id="fun"></div>
+      <a class="btn" href="Лиды — стоматология.xlsx" download>⬇ Скачать образец .xlsx</a>
+    </div>
+    <div class="lt"><div class="top"><span id="cnt"></span><span class="pill info">Источник: © участники OpenStreetMap</span></div>
+      <div class="sc"><table><thead><tr><th>#</th><th>Клиника</th><th>Адрес</th><th>Телефон</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c2">
+    <div class="card reveal"><span class="eyebrow">Где их больше всего</span><h3 style="font:800 20px var(--font);letter-spacing:0;margin:6px 0 14px">Улицы с наибольшим числом клиник</h3><div class="streets" id="streets"></div></div>
+    <div class="card reveal"><span class="eyebrow">Следующий шаг</span><h3 style="font:800 20px var(--font);letter-spacing:0;margin:6px 0 10px">Дообогащение базы</h3>
+      <p class="muted" style="margin:0 0 12px">У 125 клиник в источнике нет телефона — это нормально для открытых карт. За отдельную задачу добавляю из их же сайтов и страниц:</p>
+      <table class="t"><tbody><tr><td>📞</td><td>Телефон и email с сайта клиники</td></tr><tr><td>🌐</td><td>Сайт, Instagram, Facebook</td></tr><tr><td>⭐</td><td>Рейтинг и число отзывов</td></tr><tr><td>👤</td><td>Кому писать: должность, а не личные данные</td></tr></tbody></table></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Соберу базу под вашу нишу</h2><p>Поиск B2B-лидов — от $30 и от 3 дней. Ниша, город, какие поля нужны — и получаете таблицу.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Данные: © участники OpenStreetMap (ODbL). Только открытая информация о компаниях. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const D = [["Клиника 1", "Strada Nicolae Sulac", "+373 69 ••• •••"], ["Клиника 2", "Strada Ion Creangă", "+373 22 ••• •••"], ["Клиника 3", "Strada Ion Creangă", "+373 22 ••• •••"], ["Клиника 4", "Strada Nicolae Testemițanu", "+373 68 ••• •••"], ["Клиника 5", "Strada Onisifor Ghibu", "+373 22 ••• •••"], ["Клиника 6", "Bulevardul Dacia", "+373 78 ••• •••"], ["Клиника 7", "Strada Vasile Lupu", "+373 22 ••• •••"], ["Клиника 8", "Șoseaua Hâncești", "+373 78 ••• •••"], ["Клиника 9", "Strada Alba Iulia", "+373 60 ••• •••"], ["Клиника 10", "Strada Ion Pelivan", "+373 22 ••• •••"], ["Клиника 11", "Strada Alecu Donici", "+373 22 ••• •••"], ["Клиника 12", "Strada Alexandru Marinescu", "+373 22 ••• •••"], ["Клиника 13", "Strada Independenței", "+373 22 ••• •••"], ["Клиника 14", "Strada București", "+373 22 ••• •••"], ["Клиника 15", "Strada Liviu Deleanu", "+373 69 ••• •••"], ["Клиника 16", "Strada Trandafirilor", "+373 68 ••• •••"], ["Клиника 17", "Strada I. Nistor", "+373 79 ••• •••"], ["Клиника 18", "Strada București", "+373 69 ••• •••"], ["Клиника 19", "Strada Mitropolit Petru Movilă", "+373 79 ••• •••"], ["Клиника 20", "Strada Ginta Latină", ""], ["Клиника 21", "Strada Studenților", ""], ["Клиника 22", "Strada Vasile Lupu", ""], ["Клиника 23", "", ""], ["Клиника 24", "Strada Bogdan-Voievod", ""], ["Клиника 25", "Strada Mihail Sadoveanu", ""], ["Клиника 26", "Strada Vasile Lupu", ""], ["Клиника 27", "Strada Petru Rareș", ""], ["Клиника 28", "Șoseaua Hâncești", ""], ["Клиника 29", "Strada Gheorghe Asachi", ""], ["Клиника 30", "Strada Eugen Coca", ""], ["Клиника 31", "Strada București", ""], ["Клиника 32", "Strada Bogdan-Voievod", ""], ["Клиника 33", "Strada Studenților", ""], ["Клиника 34", "Strada Gheorghe Asachi", ""], ["Клиника 35", "", ""], ["Клиника 36", "Strada Calea Ieșilor", ""], ["Клиника 37", "Strada Andrei Doga", ""], ["Клиника 38", "Strada Kiev", ""], ["Клиника 39", "Strada Ion Creangă", ""], ["Клиника 40", "Bulevardul Dacia", ""], ["Клиника 41", "Strada Vissarion Belinski", ""], ["Клиника 42", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 43", "Strada Grigore Alexandrescu", ""], ["Клиника 44", "", ""], ["Клиника 45", "Bulevardul Decebal", ""], ["Клиника 46", "", ""], ["Клиника 47", "", ""], ["Клиника 48", "", ""], ["Клиника 49", "Strada Gheorghe Asachi", ""], ["Клиника 50", "", ""], ["Клиника 51", "", ""], ["Клиника 52", "Strada Serghei Lazo", ""], ["Клиника 53", "Strada Ginta Latină", ""], ["Клиника 54", "Strada Ginta Latină", ""], ["Клиника 55", "Bulevardul Decebal", ""], ["Клиника 56", "Strada Sfatul Țării", ""], ["Клиника 57", "Strada Nicolae Anestiade", ""], ["Клиника 58", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 59", "Strada Miron Costin", ""], ["Клиника 60", "Strada Grenoble", ""], ["Клиника 61", "", ""], ["Клиника 62", "Strada Ion Creangă", ""], ["Клиника 63", "Strada Ion Nistor", ""], ["Клиника 64", "Bulevardul Cuza-Vodă", ""], ["Клиника 65", "Strada Vadul lui Vodă", ""], ["Клиника 66", "", ""], ["Клиника 67", "Strada Ismail", ""], ["Клиника 68", "Strada Ion Creangă", ""], ["Клиника 69", "", ""], ["Клиника 70", "Strada Doina și Ion Aldea-Teodorovici", ""], ["Клиника 71", "Strada Vasile Lupu", ""], ["Клиника 72", "Strada Columna", ""], ["Клиника 73", "Bulevardul Grigore Vieru", ""], ["Клиника 74", "Bulevardul Grigore Vieru", ""], ["Клиника 75", "Strada Andrei Doga", ""], ["Клиника 76", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 77", "Strada Valea Trandafirilor", ""], ["Клиника 78", "Strada Constituției", ""], ["Клиника 79", "Strada Gheorghe Asachi", ""], ["Клиника 80", "Strada Mihai Viteazul", ""], ["Клиника 81", "Strada Alba Iulia", ""], ["Клиника 82", "Strada București", ""], ["Клиника 83", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 84", "", ""], ["Клиника 85", "Strada Gheorghe Asachi", ""], ["Клиника 86", "Strada Sarmizegetusa", ""], ["Клиника 87", "Strada Grenoble", ""], ["Клиника 88", "Strada Alexandru Bernardazzi", ""], ["Клиника 89", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 90", "", ""], ["Клиника 91", "", ""], ["Клиника 92", "Strada Kiev", ""], ["Клиника 93", "Strada Calea Ieșilor", ""], ["Клиника 94", "", ""], ["Клиника 95", "Strada Nicolae Costin", ""], ["Клиника 96", "Bulevardul Decebal", ""], ["Клиника 97", "Strada Alexei Șciusev", ""], ["Клиника 98", "Strada Spicului", ""], ["Клиника 99", "Strada Alexandru cel Bun", ""], ["Клиника 100", "Strada Miorița", ""], ["Клиника 101", "Strada Grenoble", ""], ["Клиника 102", "Strada Tudor Vladimirescu", ""], ["Клиника 103", "", ""], ["Клиника 104", "Strada Grigore Vieru", ""], ["Клиника 105", "Strada Sihastrului", ""], ["Клиника 106", "", ""], ["Клиника 107", "", ""], ["Клиника 108", "Bulevardul Decebal", ""], ["Клиника 109", "", ""], ["Клиника 110", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 111", "Strada Mitropolit Varlaam", ""], ["Клиника 112", "Strada Ion Creangă", ""], ["Клиника 113", "Strada Valea Trandafirilor", ""], ["Клиника 114", "", ""], ["Клиника 115", "Strada Vasile Lupu", ""], ["Клиника 116", "", ""], ["Клиника 117", "", ""], ["Клиника 118", "", ""], ["Клиника 119", "", ""], ["Клиника 120", "Strada Independenței", ""], ["Клиника 121", "Strada Nikolai Zelinski", ""], ["Клиника 122", "Bulevardul Grigore Vieru", ""], ["Клиника 123", "Bulevardul Grigore Vieru", ""], ["Клиника 124", "Strada Vasile Alecsandri", ""], ["Клиника 125", "Strada Alexei Șciusev", ""], ["Клиника 126", "Strada Kiev", ""], ["Клиника 127", "Strada Constituției", ""], ["Клиника 128", "Strada Tighina", ""], ["Клиника 129", "Strada Mitropolit Petru Movilă", ""], ["Клиника 130", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 131", "Bulevardul Dacia", ""], ["Клиника 132", "Strada Alexei Șciusev", ""], ["Клиника 133", "Strada Nikolai Zelinski", ""], ["Клиника 134", "Strada București", ""], ["Клиника 135", "Bulevardul Mircea cel Bătrân", ""], ["Клиника 136", "", ""], ["Клиника 137", "Strada Mitropolit Petru Movilă", ""], ["Клиника 138", "Bulevardul Decebal", ""], ["Клиника 139", "", ""], ["Клиника 140", "Strada Aleksandr Pușkin", ""], ["Клиника 141", "Bulevardul Ștefan cel Mare și Sfânt", ""], ["Клиника 142", "Strada Hristo Botev", ""], ["Клиника 143", "", ""], ["Клиника 144", "Strada Ion Creangă", ""]];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const mask = p => p;
+const render = () => { const q = $('q').value.toLowerCase(), fa = $('fa').checked, fp = $('fp').checked;
+  const l = D.filter(([n, a, p]) => (!fa || a) && (!fp || p) && (n + ' ' + a).toLowerCase().includes(q));
+  $('cnt').textContent = `Найдено: ${l.length} из ${D.length}`;
+  $('tb').innerHTML = l.map(([n, a, p], i) => `<tr><td class="no">${i + 1}</td><td><b>${esc(n)}</b></td><td>${a ? esc(a) : '<span class="no">нет в источнике</span>'}</td><td>${p ? mask(p) : '<span class="no">—</span>'}</td></tr>`).join(''); };
+const all = D.length, ad = D.filter(d => d[1]).length, ph = D.filter(d => d[2]).length;
+$('fun').innerHTML = [['Найдено', all], ['С адресом', ad], ['С телефоном', ph]].map(([t, n]) => `<div style="width:${Math.max(38, n / all * 100)}%"><span>${t}</span><span>${n}</span></div>`).join('');
+const st = {}; D.forEach(([, a]) => { if (!a) return; const s = a.replace(/\s*\d.*$/, '').trim(); st[s] = (st[s] || 0) + 1; });
+const topStreets = Object.entries(st).sort((a, b) => b[1] - a[1]).slice(0, 6), mx = topStreets[0][1];
+$('streets').innerHTML = topStreets.map(([s, n]) => `<div><span>${esc(s)}</span><i data-w="${n / mx * 100}%"></i><b>${n}</b></div>`).join('');
+['q', 'fa', 'fp'].forEach(id => $(id).oninput = render); render();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

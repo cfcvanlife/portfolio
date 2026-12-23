@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карточка в Google и Яндекс Картах — ведение на месяц — Pavel Andreev</title>
+<meta name="description" content="Заполненная карточка на картах: описание, услуги, фото, посты, вопросы и ответы. Чек-лист заполненности и что я делаю каждую неделю.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#1a73e8;--a2:#34a853;--c1:#e8f0fe;--c2:#e6f4ea;--c3:#f3e8fd}
+.mapw{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}.mapw>*{min-width:0}
+.gm{background:#fff;color:#202124;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -40px #0007;font-size:14px}
+.gm .ph2{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:190px}
+.gm .ph2 img{width:100%;height:100%;object-fit:cover;background:#e8eaed}.gm .ph2 img:first-child{grid-row:1/3}
+.gm .in{padding:14px 18px}
+.gm h3{font:400 22px/1.2 var(--font);margin:0;letter-spacing:0}
+.gm .rt{color:#70757a;margin:4px 0}.gm .rt b{color:#202124}.gm .rt i{color:#fbbc04;font-style:normal}
+.gm .btns{display:flex;gap:8px;overflow-x:auto;padding:10px 0;border-bottom:1px solid #e8eaed}
+.gm .btns span{flex:none;display:grid;justify-items:center;gap:4px;font-size:12px;color:#1a73e8;font-weight:700;min-width:64px}
+.gm .btns span i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#e8f0fe;font-size:16px}
+.gm .tabs2{display:flex;border-bottom:1px solid #e8eaed;overflow-x:auto}
+.gm .tabs2 button{flex:1;border:0;background:none;padding:12px 8px;font:700 13.5px var(--font);color:#5f6368;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.gm .tabs2 button[aria-selected=true]{color:#1a73e8;border-color:#1a73e8}
+.gm .pane{padding:12px 18px 18px;min-height:280px}
+.gm .row2{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid #f1f3f4}.gm .row2 i{font-style:normal;width:22px;color:#1a73e8}
+.gm .post{border:1px solid #e8eaed;border-radius:14px;padding:12px;margin-bottom:10px}.gm .post small{color:#70757a}
+.gm .q{margin-bottom:12px}.gm .q b{display:block}.gm .q p{margin:4px 0 0;color:#3c4043}
+.gm .svc{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f1f3f4}
+.chk2{display:grid;gap:8px}
+.chk2 label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;font-size:14.5px}
+.chk2 input{width:18px;height:18px;accent-color:var(--a);margin-top:2px;flex:none}
+.chk2 label small{display:block;opacity:.65;font-size:12.5px}
+.week{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.week div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.week b{display:block;font:800 13px var(--font);color:var(--a);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+@media (max-width:1000px){.mapw{grid-template-columns:minmax(0,1fr)}.week{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.week{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Карточка в Google и Яндекс Картах — ведение на месяц — Pavel Andreev">
+<meta property="og:description" content="Заполненная карточка на картах: описание, услуги, фото, посты, вопросы и ответы. Чек-лист заполненности и что я делаю каждую неделю.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📍 Карточка на картах</span><span class="chip">Пример 60 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Салон «Лаванда» · Google Карты и Яндекс Карты</span>
+    <h1 class="split">Вас находят на карте — и сразу записываются</h1>
+    <p class="lead reveal">Человек ищет «маникюр рядом» и видит три салона. Выбирает тот, где есть фото, цены, свежие посты и ответы на вопросы. Я заполняю карточку до 100% и веду её каждую неделю, чтобы вы оставались в этой тройке.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><s>35%</s>100%</b><span>заполненность карточки</span></div>
+      <div class="kpi"><b data-count="4">0</b><span>поста в месяц</span></div>
+      <div class="kpi"><b data-count="6">0</b><span>вопросов с ответами</span></div>
+      <div class="kpi"><b>2 карты</b><span>Google и Яндекс</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=70" alt="Салон красоты" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Так видит клиент</span><h2 class="split">Карточка салона после заполнения</h2></div><p>Листайте вкладки карточки. Справа — чек-лист: отмечайте пункты и смотрите, как растёт заполненность.</p></div>
+  <div class="mapw reveal">
+    <div class="gm" id="gm">
+      <div class="ph2"><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=600&q=70" alt="Ресепшен салона" loading="lazy"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=300&q=70" alt="Маникюр" loading="lazy"><img src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=300&q=70" alt="Мастер за работой" loading="lazy"></div>
+      <div class="in"><h3>Салон красоты «Лаванда»</h3><div class="rt"><b>4,8</b> <i>★★★★★</i> (126) · Салон красоты · $$</div><div class="rt" style="color:#188038;font-weight:700">Открыто · до 20:00</div>
+        <div class="btns"><span><i>➜</i>Маршрут</span><span><i>📅</i>Записаться</span><span><i>📞</i>Позвонить</span><span><i>🔖</i>Сохранить</span><span><i>↗</i>Поделиться</span></div></div>
+      <div class="tabs2" id="gt" role="tablist"></div><div class="pane fade-in" id="gp"></div>
+    </div>
+    <div><div class="card"><div class="row"><span class="eyebrow" style="margin:0">Чек-лист карточки</span><b id="pc" style="font:800 26px var(--display);color:var(--a)">0%</b></div>
+      <div class="bar" style="height:10px;border-radius:99px;background:#0000000f;overflow:hidden;margin:10px 0 14px"><i id="pb" style="display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .5s"></i></div>
+      <div class="chk2" id="chk"></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Ведение на месяц</span><h2 class="split">Что я делаю каждую неделю</h2></div><p>Карты поднимают выше карточки, которые обновляются. Поэтому месячное ведение — это ритм, а не разовое заполнение.</p></div>
+  <div class="week" data-stagger>
+    <div><b>Неделя 1</b>Пост с акцией или новинкой, 3–5 новых фото работ</div>
+    <div><b>Неделя 2</b>Пост-совет, ответы на новые вопросы в карточке</div>
+    <div><b>Неделя 3</b>Пост о мастере, проверка часов работы перед праздниками</div>
+    <div><b>Неделя 4</b>Пост-итог месяца и отчёт вам: просмотры, звонки, маршруты</div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal"><span class="eyebrow">Принципы</span><h3 style="font:800 22px var(--font);letter-spacing:0">Только то, что правда</h3>
+    <ul class="incl" style="margin-top:14px"><li>Телефон, адрес, часы и цены — только от вас, ничего не придумываю</li><li>Описание — факты и услуги, без «индивидуального подхода»</li><li>Посты — к ближайшим датам, а не на полгода вперёд</li><li>Вопросы и ответы — те, что клиенты задают на самом деле</li></ul></div>
+  <div class="card reveal"><span class="eyebrow">Было → стало</span><h3 style="font:800 22px var(--font);letter-spacing:0">Первая версия → эта</h3>
+    <ul class="incl" style="margin-top:14px"><li>Были выдуманы телефон, парковка «Central Plaza», правила про питомцев и оплату картами — теперь такие пункты отмечены «уточнить у владельца»</li><li>Посты были на апрель–июнь — теперь на ближайший месяц</li><li>Убрал штампы «проверенные бренды», «индивидуальный подход»</li><li>Чек-лист стал интерактивным, с процентом заполненности</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы покупаете</span><h2 class="split">Три пакета</h2></div><p>Оплата помесячно. Первое заполнение карточки — от 2 дней.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>Google</h3><div class="pr">$30 <small>/ мес</small></div><ul class="incl"><li>Заполнение Google-карточки до 100%</li><li>4 поста в месяц</li><li>Ответы на вопросы в карточке</li><li class="no">Яндекс Карты и отзывы</li></ul></div>
+    <div class="tier best"><h3>Google + Яндекс</h3><div class="pr">$60 <small>/ мес</small></div><ul class="incl"><li>Обе карты, одинаковые данные</li><li>4 поста и 10–15 новых фото в месяц</li><li>Проверка часов и цен перед праздниками</li><li>Отчёт: просмотры, звонки, маршруты</li></ul></div>
+    <div class="tier"><h3>Всё о репутации</h3><div class="pr">$100 <small>/ мес</small></div><ul class="incl"><li>Всё из «Google + Яндекс»</li><li>Ответы на все отзывы (услуга №61)</li><li>Карточки в 2ГИС и Booking</li><li>Сбор отзывов: QR-код и сообщение клиентам</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>3 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Доступ и анкета</h3><p>Добавляете меня менеджером карточки — пароль не нужен. Короткая анкета: услуги, цены, часы.</p></div></div>
+      <div class="step"><div><h3>Заполнение до 100%</h3><p>Описание, услуги, фото, вопросы и ответы, кнопка записи.</p></div></div>
+      <div class="step"><div><h3>Ведение каждую неделю</h3><p>Посты, фото, ответы. В конце месяца — короткий отчёт с цифрами из Google.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>Карточки ещё нет — создадите?</summary><p>Да. Google попросит подтвердить адрес — по телефону, видео или письмом. Подтверждаете вы, остальное делаю я.</p></details>
+      <details><summary>Гарантируете первое место?</summary><p>Нет, и никто честно не гарантирует. Заполненная и живая карточка показывается чаще — это видно в отчёте по просмотрам.</p></details>
+      <details><summary>Фото кто делает?</summary><p>Вы присылаете с телефона — я отбираю, обрезаю и подписываю. Нужна съёмка — подскажу, что снять.</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="карточка на картах.md">тексты карточки (Markdown)</a> · <a href="старая версия/карточка на картах.md">первая версия</a></p>
+  <div class="cta reveal zoom"><div><h2>Ваша карточка заполнена хотя бы наполовину?</h2><p>От $30 в месяц. Пришлите ссылку на карточку — бесплатно скажу, чего в ней не хватает.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: салон, телефон и рейтинг вымышленные. Фото — Unsplash. © Pavel Andreev</footer>
+
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const P = {
+  'Обзор': `<div class="row2"><i>📍</i>ул. Измаил 45, Кишинёв <span class="pill warn">уточнить</span></div><div class="row2"><i>🕘</i>Ежедневно 9:00–20:00</div><div class="row2"><i>📞</i>+373 60 111 222 <span class="pill warn">уточнить</span></div><div class="row2"><i>🌐</i>lavanda.md · запись онлайн</div>
+    <p style="margin:12px 0 0;line-height:1.55">Салон красоты в Кишинёве: стрижки и окрашивание, маникюр и покрытие гель-лаком, коррекция и окрашивание бровей. Онлайн-запись прямо из карточки. Ежедневно с 9:00 до 20:00.</p>`,
+  'Услуги': `${[['Стрижка женская', 'от … лей'], ['Окрашивание', 'от … лей'], ['Маникюр с покрытием', '450 лей'], ['Коррекция бровей', 'от … лей']].map(([a, b]) => `<div class="svc"><span>${a}</span><b>${b}</b></div>`).join('')}<p style="color:#70757a;font-size:12.5px;margin-top:10px">«…» — цены уточняются у владельца: без них не публикую.</p>`,
+  'Посты': `<div class="post"><small>Неделя 1 · Акция</small><p style="margin:6px 0 0">💜 Второй визит со скидкой 15%. Приходите снова в течение месяца — скидка на любую услугу.</p></div>
+    <div class="post"><small>Неделя 2 · Совет</small><p style="margin:6px 0 0">💅 Как продлить маникюр до 3 недель: перчатки для уборки и масло для кутикулы на ночь.</p></div>
+    <div class="post"><small>Неделя 3 · Мастер</small><p style="margin:6px 0 0">✂️ Знакомьтесь: Ольга, мастер стрижек и окрашивания. Записаться к ней — кнопка «Записаться».</p></div>`,
+  'Вопросы': `${[['Как записаться?', 'Кнопкой «Записаться» в карточке, на сайте или по телефону.'], ['Сколько длится маникюр с покрытием?', 'Около 1,5 часа.'], ['Можно прийти без записи?', 'Если у мастера есть окно — да. Надёжнее записаться заранее.'], ['Есть подарочные сертификаты?', 'Да, на любую сумму — можно купить в салоне.']].map(([q, a]) => `<div class="q"><b>${q}</b><p>${a}</p></div>`).join('')}`
+};
+let cur = 'Обзор';
+$('gt').innerHTML = Object.keys(P).map(k => `<button role="tab" aria-selected="${k === cur}">${k}</button>`).join('');
+const show = () => { $('gp').innerHTML = P[cur]; $('gp').classList.remove('fade-in'); void $('gp').offsetWidth; $('gp').classList.add('fade-in'); [...$('gt').children].forEach(b => b.setAttribute('aria-selected', b.textContent === cur)); };
+$('gt').onclick = e => { if (e.target.tagName === 'BUTTON') { cur = e.target.textContent; show(); } }; show();
+const C = [['Название и категория', 'точно как на вывеске', 1], ['Адрес и точка на карте', 'проверено по навигатору', 1], ['Часы работы, включая праздники', 'Google показывает «Открыто»', 1], ['Телефон и сайт', 'нужен от владельца', 0], ['Описание до 750 знаков', 'услуги и факты', 1],
+  ['Услуги с ценами', 'часть цен нужна от владельца', 0], ['10+ фото: интерьер, мастера, работы', 'с подписями', 1], ['Кнопка «Записаться»', 'онлайн-запись', 1], ['Вопросы и ответы', '6 частых вопросов', 1], ['Первый пост', 'акция «второй визит»', 1]];
+$('chk').innerHTML = C.map(([a, b, on]) => `<label><input type="checkbox" ${on ? 'checked' : ''}><span>${a}<small>${b}</small></span></label>`).join('');
+const pct = () => { const n = $('chk').querySelectorAll('input:checked').length, p = Math.round(n / C.length * 100); $('pc').textContent = p + '%'; $('pb').style.width = p + '%'; if (p === 100) toast('Карточка заполнена на 100% 🎉'); };
+$('chk').onchange = pct; pct();
+console.assert(C.length === 10, 'чек-лист из 10 пунктов');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тексты для сайта и соцсетей, которые продают — Pavel Andreev</title>
+<meta name="description" content="Из пяти строк заметок — тексты для главной, «О нас», карточки Google и соцсетей. Живой пример для кофейни и проверка вашего текста на воду и штампы.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#9a5b34;--a2:#d4a373;--c1:#f3e1cf;--c2:#fde7c7;--c3:#f7efe6}
+.ba{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}.ba>*{min-width:0}
+.raw{font:14px/1.7 ui-monospace,Consolas,monospace;background:#fffdf8;border:1px dashed #c9b49f;border-radius:18px;padding:18px;white-space:pre-wrap;color:#5b4a3d}
+.lbl{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.6;margin-bottom:10px}
+.out{min-height:430px}
+.out h3{font:800 clamp(22px,2.4vw,30px)/1.15 var(--display);letter-spacing:-.01em;margin:0 0 10px}
+.out p{margin:0 0 12px}.out ul{margin:0 0 12px;padding-left:20px}.out li{margin:4px 0}
+.out .addr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+[data-n]{position:relative;transition:background .3s,box-shadow .3s;border-radius:12px}
+.anno [data-n]{background:color-mix(in srgb,var(--a) 7%,transparent);box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 7%,transparent);margin-top:26px}
+.anno [data-n]::before{content:attr(data-n);position:absolute;top:-24px;left:0;font:800 11.5px var(--font);color:#fff;background:var(--a);padding:3px 9px;border-radius:99px;white-space:nowrap;animation:bpop .35s}
+.gm{display:flex;gap:12px;align-items:center;margin-bottom:10px}.gm i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:0 2px 8px #0002;font-size:22px}
+.cnt{font-size:13px;font-weight:800;opacity:.65}
+.ig{max-width:420px;background:#fff;color:#111;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px -25px #0006}
+.ig .h{display:flex;gap:10px;align-items:center;padding:10px 12px;font-weight:800;font-size:14px}.ig .h i{width:32px;height:32px;border-radius:50%;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.ig img{aspect-ratio:1/1;object-fit:cover;width:100%;background:var(--c1)}
+.ig .t{padding:10px 14px 14px;font-size:14px;white-space:pre-line}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chk>*{min-width:0}
+textarea{width:100%;min-height:190px;border-radius:18px;border:1px solid var(--line);background:var(--card-solid);color:inherit;padding:16px;font:16px/1.6 var(--font);resize:vertical}
+.res{font-size:16px;line-height:1.7}.res mark{cursor:help}
+.tips{display:grid;gap:8px;margin-top:12px;font-size:14px}.tips div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+@media (max-width:900px){.ba,.chk{grid-template-columns:minmax(0,1fr)}.out{min-height:0}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Тексты для сайта и соцсетей, которые продают — Pavel Andreev">
+<meta property="og:description" content="Из пяти строк заметок — тексты для главной, «О нас», карточки Google и соцсетей. Живой пример для кофейни и проверка вашего текста на воду и штампы.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="beans" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">✍️ Тексты</span><span class="chip">Пример 51 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кофейня «Зерно и Пар» · демо-проект</span>
+    <h1 class="split">Тексты, после которых хочется зайти</h1>
+    <p class="lead reveal">Владелец прислал пять строк заметок. На выходе — готовые тексты для главной страницы, раздела «О нас», карточки в Google Картах и первого поста. Без «уникального подхода» и «широкого ассортимента» — только факты, которые убеждают.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>5 строк</b><span>прислал клиент</span></div>
+      <div class="kpi"><b>4 текста</b><span>готовы к публикации</span></div>
+      <div class="kpi"><b data-count="0">0</b><span>штампов и «воды»</span></div>
+      <div class="kpi"><b>2 дня</b><span>срок от заявки</span></div>
+    </div>
+  </div>
+  <div style="position:relative">
+    <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=900&q=70" alt="Зал кофейни" fetchpriority="high"></div>
+    <div class="float" style="left:-14px;bottom:40px;max-width:250px"><b style="font-size:16px;line-height:1.25;margin-bottom:4px">«Кофе из зерна, обжаренного на этой неделе»</b>заголовок = главная выгода</div>
+  </div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Было → стало</span><h2 class="split">Из заметок — в тексты для всех площадок</h2></div><p>Переключайте вкладки. Нажмите «Как устроен текст» — увидите, зачем нужен каждый абзац.</p></div>
+  <div class="ba reveal">
+    <div><span class="lbl">📩 Что прислал клиент</span><div class="raw" id="raw">Кофейня «Зерно и Пар», Кишинёв, ул. Пушкина 12.
+Открыты каждый день 8:00–21:00. Телефон: +373 60 000 000.
+Варим кофе из зерна, которое обжариваем сами раз в неделю. Есть завтраки до 12:00, домашние десерты и кофе с собой.
+Уютный зал на 30 мест, Wi-Fi, розетки у каждого стола — удобно работать с ноутбуком.
+Услуги: кофе и чай, завтраки, десерты, кофе с собой, кейтеринг кофе-брейков для офисов, продажа зерна.</div></div>
+    <div>
+      <div class="row" style="flex-wrap:wrap;margin-bottom:14px"><div class="tabs" role="tablist" id="tabs"></div><label style="display:flex;gap:8px;align-items:center;font-weight:800;font-size:14px;cursor:pointer"><input type="checkbox" id="an"> Как устроен текст</label></div>
+      <div class="card out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c3" data-stagger>
+    <div class="card"><div class="ico">🎯</div><h3 style="font:800 18px var(--font);letter-spacing:0">Пишу для покупателя</h3><p class="muted" style="margin:0">Сначала — что получит человек, потом — почему вам верить, в конце — что сделать прямо сейчас.</p></div>
+    <div class="card"><div class="ico">🧾</div><h3 style="font:800 18px var(--font);letter-spacing:0">Только факты</h3><p class="muted" style="margin:0">«Обжариваем раз в неделю» работает лучше, чем «лучший кофе в городе». Ничего не выдумываю: каждую цифру сверяю с вами.</p></div>
+    <div class="card"><div class="ico">🔎</div><h3 style="font:800 18px var(--font);letter-spacing:0">Под поиск и площадку</h3><p class="muted" style="margin:0">Заголовки и описания для Google, лимит 750 знаков для карточки на картах, хэштеги для Instagram.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте на своём тексте</span><h2 class="split">Сколько «воды» в вашем тексте?</h2></div><p>Вставьте текст с вашего сайта. Штампы подсветятся — наведите на них, чтобы увидеть подсказку. Ничего никуда не отправляется.</p></div>
+  <div class="chk reveal">
+    <div><textarea id="ta" aria-label="Ваш текст">Наша динамично развивающаяся компания предлагает широкий ассортимент качественного кофе по доступным ценам. Мы являемся настоящими профессионалами своего дела и осуществляем индивидуальный подход к каждому клиенту. У нас самый лучший кофе в городе!</textarea>
+      <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin-top:14px"><div class="kpi"><b id="kw">0</b><span>слов</span></div><div class="kpi"><b id="kv">0%</b><span>«воды»</span></div><div class="kpi"><b id="ks">0</b><span>штампов</span></div></div></div>
+    <div class="card"><span class="lbl">Разбор</span><div class="res" id="res"></div><div class="tips" id="tips"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы покупаете</span><h2 class="split">Три пакета — выберите свой</h2></div><p>Цена фиксируется до начала работы. Срок — от 2 дней.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>Один текст</h3><div class="pr">$10 <small>– 20</small></div><ul class="incl"><li>Главная, «О нас», услуга или пост — на выбор</li><li>До 2 000 знаков</li><li>1 круг правок</li><li class="no">Тексты для Google и соцсетей</li></ul></div>
+    <div class="tier best"><h3>Сайт целиком</h3><div class="pr">$60</div><ul class="incl"><li>До 5 страниц: главная, о нас, услуги, цены, контакты</li><li>Заголовки и описания для поиска Google</li><li>Карточка для Google Карт (до 750 знаков)</li><li>2 круга правок</li></ul></div>
+    <div class="tier"><h3>Под ключ</h3><div class="pr">$150 <small>– 200</small></div><ul class="incl"><li>Всё из «Сайта целиком»</li><li>10 постов для Instagram или Telegram</li><li>Шапка профиля и описание для соцсетей</li><li>Правки — пока не понравится (в течение 14 дней)</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>4 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Короткая анкета</h3><p>10 вопросов о бизнесе или ваши заметки — как у кофейни выше. Хватит и голосового сообщения.</p></div></div>
+      <div class="step"><div><h3>Структура за 24 часа</h3><p>Присылаю план страниц и заголовки — согласуем, о чём говорим.</p></div></div>
+      <div class="step"><div><h3>Готовые тексты</h3><p>Файл Word или Google Документ, разбитый по страницам, — можно сразу ставить на сайт.</p></div></div>
+      <div class="step"><div><h3>Правки</h3><p>Правлю по вашим комментариям прямо в документе.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>Тексты пишет ИИ?</summary><p>ИИ помогает с черновиком, но структуру, факты и стиль делаю я, а каждую фразу вычитываю. Поэтому в текстах нет выдуманных цифр и канцелярита.</p></details>
+      <details><summary>Пишете на румынском и английском?</summary><p>Да: русский, румынский, английский. Перевод готового текста — услуга №58.</p></details>
+      <details><summary>Что если текст не понравится?</summary><p>Правки входят в цену. Если после первой версии поймём, что стиль не ваш, — перепишу с нуля.</p></details>
+      <details><summary>Тексты уникальные?</summary><p>Да. Перед сдачей проверяю уникальность (услуга №59) и прикладываю отчёт.</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="тексты.md">все тексты (Markdown)</a> · <a href="исходные данные/кофейня Зерно — о нас.txt">заметки клиента</a> · <a href="старая версия/тексты.md">первая версия</a></p>
+  <div class="cta reveal zoom"><div><h2>Нужны тексты для сайта или соцсетей?</h2><p>От $10 и от 2 дней. Пришлите ссылку на сайт или пару строк о бизнесе — предложу структуру бесплатно.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: кофейня, адрес и телефон вымышленные. © Pavel Andreev</footer>
+
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const T = {
+  'Главная': `<h3 data-n="Заголовок — главная выгода">Кофе из зерна, которое мы обжарили на этой неделе</h3>
+    <p data-n="Кто вы и где">Кофейня «Зерно и Пар» в центре Кишинёва: завтраки до 12:00, домашние десерты и место, где удобно работать.</p>
+    <ul data-n="Почему верить — факты, а не «лучший кофе»"><li><b>Своя обжарка раз в неделю</b> — зерно в чашке всегда свежее.</li><li><b>Завтраки до 12:00</b> — сырники и овсянка с ягодами.</li><li><b>Розетка и Wi-Fi у каждого стола</b> — 30 мест, можно работать весь день.</li><li><b>Кофе с собой</b> — по дороге на работу.</li></ul>
+    <p data-n="Второй покупатель — офисы"><b>Для офисов:</b> привезём кофе-брейк и зерно для вашей кофемашины. Напишите — пришлём расчёт.</p>
+    <div data-n="Что сделать прямо сейчас"><div class="addr"><span class="chip">📍 ул. Пушкина 12</span><span class="chip">⏰ 8:00–21:00 каждый день</span><span class="chip">📞 +373 60 000 000</span></div><p style="margin-top:12px"><a class="btn" href="#" onclick="toast('Демо: кнопка ведёт в Google Карты');return false">Построить маршрут</a></p></div>`,
+  'О нас': `<h3 data-n="Заголовок — идея, а не «О компании»">Кофе вкуснее, когда зерно свежее</h3>
+    <p data-n="История одной мыслью">Мы начинали с простой мысли: чашка хороша настолько, насколько свежее зерно. Поэтому обжариваем его сами — раз в неделю, небольшими партиями, — и через несколько дней оно уже в вашей чашке.</p>
+    <p data-n="Картинка дня гостя">Утром к нам приходят за завтраком, днём — поработать: в зале 30 мест, у каждого стола розетка и Wi-Fi. Вечером — за десертом, который мы печём сами.</p>
+    <p data-n="Мягкий призыв">Заходите на ул. Пушкина 12 — каждый день с 8:00 до 21:00. А если нужно порадовать офис, привезём кофе-брейк и зерно для кофемашины.</p>`,
+  'Google Карты': `<div class="gm"><i>📍</i><div><b>Зерно и Пар</b><br><span class="cnt">Кофейня · ★ 4,9 · Описание организации</span></div></div>
+    <p data-n="Первые 2 строки видны в поиске" id="gtxt">Кофейня со своей обжаркой в центре Кишинёва. Свежий кофе из зерна, которое обжариваем раз в неделю, завтраки до 12:00 и домашние десерты. 30 мест, Wi-Fi и розетки у каждого стола — удобно работать с ноутбуком. Кофе с собой, кофе-брейки для офисов и зерно на продажу. Открыты каждый день 8:00–21:00.</p>
+    <p class="cnt" id="gcnt"></p>`,
+  'Пост': `<div class="ig" data-n="Первая строка — крючок, дальше — факт и адрес"><div class="h"><i></i>zerno_i_par</div><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=70" alt="Чашка кофе" loading="lazy"><div class="t"><b>zerno_i_par</b> Зерно в вашей чашке обжарено на этой неделе ☕
+Мы обжариваем кофе сами — раз в неделю, маленькими партиями. Поэтому эспрессо у нас пахнет так, как должен.
+
+Заходите на завтрак до 12:00 или поработать: у каждого стола есть розетка и Wi-Fi.
+📍 ул. Пушкина 12 · 8:00–21:00
+
+#кофейнякишинев #ЗерноИПар #specialtycoffee</div></div>`
+};
+let cur = 'Главная';
+$('tabs').innerHTML = Object.keys(T).map(k => `<button role="tab" aria-selected="${k === cur}">${k}</button>`).join('');
+const show = () => { const o = $('out'); o.innerHTML = T[cur]; o.classList.toggle('anno', $('an').checked); o.classList.remove('fade-in'); void o.offsetWidth; o.classList.add('fade-in');
+  if ($('gcnt')) $('gcnt').textContent = `${$('gtxt').textContent.length} / 750 знаков — лимит Google соблюдён`;
+  [...$('tabs').children].forEach(b => b.setAttribute('aria-selected', b.textContent === cur)); };
+$('tabs').onclick = e => { if (e.target.tagName === 'BUTTON') { cur = e.target.textContent; show(); } };
+$('an').onchange = show; show();
+
+// проверка «воды» и штампов
+const STAMP = {'динамично развивающ': 'Чем докажете? Лучше: «за год открыли второй зал».', 'широкий ассортимент': 'Сколько позиций? «40 видов десертов» звучит сильнее.', 'качествен': 'Качество — это обещание. Покажите факт: «обжариваем раз в неделю».', 'доступн': 'Назовите цену: «капучино — 35 лей».', 'являемся': 'Канцелярит. Просто: «мы — ...».', 'профессионал': 'Все так пишут. Лучше: «бариста с опытом 6 лет».', 'своего дела': 'Штамп. Уберите или замените фактом.', 'осуществля': 'Канцелярит: «осуществляем» → «делаем».', 'индивидуальный подход': 'Что конкретно? «Подберём зерно под вашу кофемашину».', 'самый лучший': 'Не верят. Дайте доказательство: рейтинг 4,9 в Google.', 'лучший': 'Не верят. Дайте доказательство: рейтинг, отзыв, цифру.', 'уникальн': 'Что именно уникально? Назовите это.', 'высокого уровня': 'Размыто. Замените фактом.', 'команда профессионалов': 'Покажите людей: имя, опыт, фото.', 'гарантируем качество': 'Как именно? Опишите гарантию: «переделаем бесплатно».', 'на рынке': 'Сколько лет? «С 2019 года».'};
+const WATER = new Set('и в во на с со по для что это как к ко от до из у о об же ли бы не ни а но да или то так также очень весьма просто данный данная данные являемся является который которая которые которых всех всё все свой своего своих наш наша наше наши мы вы мы'.split(' '));
+const esc = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const check = () => {
+  const t = $('ta').value, words = t.toLowerCase().match(/[а-яёa-z0-9-]+/g) || [];
+  const water = words.filter(w => WATER.has(w)).length;
+  const keys = Object.keys(STAMP).sort((a, b) => b.length - a.length);
+  const re = new RegExp('(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')[а-яё]*', 'gi');
+  const found = new Set(); let n = 0;
+  $('res').innerHTML = esc(t).replace(re, (m, k) => { n++; const key = keys.find(x => m.toLowerCase().startsWith(x)); found.add(key); return `<mark title="${STAMP[key]}">${m}</mark>`; }) || '<span class="muted">Вставьте текст слева</span>';
+  $('kw').textContent = words.length; $('kv').textContent = (words.length ? Math.round(water / words.length * 100) : 0) + '%'; $('ks').textContent = n;
+  $('tips').innerHTML = [...found].slice(0, 5).map(k => `<div><b>«${k}…»</b> — ${STAMP[k]}</div>`).join('') || (t.trim() ? '<div>✅ Штампов не нашёл — текст говорит фактами.</div>' : '');
+};
+$('ta').oninput = check; check();
+console.assert($('ks').textContent > 5, 'штампы в примере должны находиться');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

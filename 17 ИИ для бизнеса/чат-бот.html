@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-чат для стоматологии: ответы пациентам по прайсу — Pavel Andreev</title>
+<meta name="description" content="Чат на сайте и в WhatsApp отвечает пациентам о ценах и правилах клиники. Владелец меняет таблицу — бот сразу отвечает по-новому.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0fb5a5;--a2:#2563eb;--c1:#c5f3ec;--c2:#d6e4ff;--c3:#fde2ec;--chat-bg:#f2f7f7;--bub-out:#0fb5a5}
+.bub.me{color:#fff}
+.lab{display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+.site{border-radius:26px;overflow:hidden;position:relative;min-height:620px;box-shadow:0 40px 90px -40px #0006;background:#fff}
+.site .bar{display:flex;gap:6px;padding:12px 14px;background:#eef1f4;align-items:center;font-size:12px;color:#666}
+.site .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.site .bar i+i{background:#febc2e}.site .bar i+i+i{background:#28c840}
+.site .bar span{margin-left:12px;background:#fff;border-radius:8px;padding:4px 12px;flex:1;max-width:320px}
+.site .ph{position:absolute;inset:40px 0 0;border-radius:0}.site .ph img{width:100%;height:100%;object-fit:cover}
+.site::after{content:"";position:absolute;inset:40px 0 0;background:linear-gradient(90deg,#fffffff0 30%,#fff0 75%)}
+.site .txt{position:relative;z-index:1;padding:50px 34px;max-width:420px}
+.site .txt h3{font-size:30px}
+.widget{position:absolute;right:16px;bottom:16px;z-index:2;width:min(360px,calc(100% - 32px));height:480px;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat-bg);box-shadow:0 30px 60px -20px #0006}
+.widget .app-head{padding:14px 16px;background:linear-gradient(135deg,var(--a),var(--a2));color:#fff}
+.widget .app-head small{opacity:.85}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;background:#fff;scrollbar-width:none}
+.quick button{flex:none;border:1px solid #0fb5a544;background:#0fb5a50f;color:#0b7f74;border-radius:99px;padding:6px 11px;font:700 12.5px var(--font);cursor:pointer}
+.sheet{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -40px #0005;border:1px solid var(--line)}
+.sheet .sh{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#0f9d58;color:#fff;font-weight:800;font-size:14px}
+.sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.sheet td,.sheet th{border:1px solid #e3e3e3;padding:8px 10px;text-align:left}
+.sheet th{background:#f8f9fa;font-size:12px;color:#5f6368}
+.sheet td[contenteditable]{background:#fffbe6;outline:none;font-weight:800;cursor:text}
+.sheet td[contenteditable]:focus{box-shadow:inset 0 0 0 2px #0f9d58}
+.sheet .hint{padding:10px 14px;font-size:13px;background:#f1fbf5;color:#0b6b3a}
+@media (max-width:1000px){.lab{grid-template-columns:1fr}.site{min-height:600px}.site .txt{padding:30px 22px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ИИ-чат для стоматологии: ответы пациентам по прайсу — Pavel Andreev">
+<meta property="og:description" content="Чат на сайте и в WhatsApp отвечает пациентам о ценах и правилах клиники. Владелец меняет таблицу — бот сразу отвечает по-новому.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🦷 ИИ для бизнеса</span><span class="chip">Пример 17</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · стоматология «Белая улыбка»</span>
+    <h1 class="split">Пациент спросил цену — ответ через секунду</h1>
+    <p class="lead reveal">Администратор по 40 раз в день отвечала «сколько стоит чистка» и «работаете ли в субботу». Теперь на сайте и в WhatsApp отвечает ИИ — по прайсу клиники из обычной Google-таблицы. Поменяли цену в таблице — бот сразу отвечает новой.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>~<span data-count="40">40</span></b><span>вопросов в день снято с администратора</span></div>
+      <div class="kpi"><b><span data-count="1">1</span> с</b><span>на ответ</span></div>
+      <div class="kpi"><b>+<span data-count="18">18</span>%</b><span>записей с сайта</span></div>
+      <div class="kpi"><b><span data-count="7">7</span> дней</b><span>до запуска</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=70" alt="Кабинет стоматологии" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Спросите сами — и поменяйте цену в таблице</h2></div><p>Напишите вопрос своими словами или нажмите подсказку. Затем исправьте цену в жёлтой ячейке таблицы справа и спросите снова.</p></div>
+  <div class="lab">
+    <div class="site reveal left">
+      <div class="bar"><i></i><i></i><i></i><span>belaya-ulybka.md</span></div>
+      <div class="ph"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1100&q=60" alt="" loading="lazy"></div>
+      <div class="txt"><span class="eyebrow">Стоматология в Кишинёве</span><h3>Белая улыбка</h3><p class="muted">Лечение без боли, 3D-диагностика, рассрочка 0%.</p></div>
+      <div class="widget">
+        <div class="app-head"><span class="av" style="background:#ffffff33">🦷</span><div><b>Помощник клиники</b><small>онлайн · отвечает сразу</small></div></div>
+        <div class="chat" id="chat"></div>
+        <div class="quick" id="quick"></div>
+        <form class="app-input" id="f"><input id="q" placeholder="Например: сколько стоит отбеливание?" autocomplete="off" aria-label="Вопрос"><button aria-label="Отправить">➤</button></form>
+      </div>
+    </div>
+    <div class="reveal right" style="display:grid;gap:16px">
+      <div class="sheet">
+        <div class="sh">▦ Прайс клиники — Google Таблица</div>
+        <table><thead><tr><th>Услуга</th><th>Цена, лей</th></tr></thead><tbody id="price"></tbody></table>
+        <div class="hint">✏️ Нажмите на цену и измените её — бот ответит по-новому</div>
+      </div>
+      <div class="card"><h3 style="margin:0 0 8px">🛡 Правила бота</h3>
+        <ul style="margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:5px;opacity:.85"><li>Отвечает только по таблице и правилам клиники</li><li>Не ставит диагнозы и не советует лечение</li><li>Острая боль — сразу номер дежурного врача</li><li>Не знает ответа — зовёт администратора</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как делаю</span><h2 class="split">Неделя — и бот на сайте и в WhatsApp</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Собираю частые вопросы</h3><p>Из переписок и звонков: цены, график, подготовка к приёму, рассрочка.</p></div></div>
+    <div class="step card"><div><h3>Таблица знаний</h3><p>Прайс и ответы — в Google-таблице. Клиника правит её сама, без меня.</p></div></div>
+    <div class="step card"><div><h3>Подключаю ИИ</h3><p>Понимает вопрос своими словами, отвечает строго по таблице.</p></div></div>
+    <div class="step card"><div><h3>Сайт и WhatsApp</h3><p>Виджет на сайт и номер WhatsApp. Обучаю администратора за 30 минут.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Пусть ИИ отвечает на одинаковые вопросы</h2><p>ИИ-чат для бизнеса — от $100 и от 7 дней. Работает для клиник, салонов, магазинов, сервисов.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: клиника из примера 01, вымышленная. В демо ответы подбираются по ключевым словам; в работе — языковая модель. © Pavel Andreev</footer>
+
+<script src="chat.js"></script>
+<script>
+const P = [['clean', 'Профессиональная чистка', 700], ['white', 'Отбеливание ZOOM', 2500], ['caries', 'Лечение кариеса', 600], ['canal', 'Лечение каналов', 1400], ['implant', 'Имплант под ключ', 9000], ['exam', 'Осмотр и план лечения', 0]];
+const tb = document.getElementById('price');
+tb.innerHTML = P.map(([k, n, v]) => `<tr><td>${n}</td><td contenteditable="true" data-k="${k}" inputmode="numeric">${v}</td></tr>`).join('');
+const price = k => { const v = parseInt(tb.querySelector(`[data-k="${k}"]`).textContent.replace(/\D/g, ''), 10); return isNaN(v) ? '—' : v === 0 ? 'бесплатно' : v.toLocaleString('ru-RU') + ' лей'; };
+tb.addEventListener('input', e => { e.target.closest('td').style.background = '#d9f7e6'; });
+// shortcut: в демо — ключевые слова; в работе вопрос понимает языковая модель, а ответ берётся из той же таблицы
+const KB = [
+  [/чистк|гигиен|камн|налёт|налет/, () => `Профессиональная чистка — <b>${price('clean')}</b>. Ультразвук, Air Flow и полировка, около часа.`],
+  [/отбел|бел(ее|ые|ыми) зуб/, () => `Отбеливание ZOOM — <b>${price('white')}</b>, за один визит до 8 тонов светлее. Перед ним нужна чистка.`],
+  [/кариес|пломб|дырк/, () => `Лечение кариеса с пломбой — <b>${price('caries')}</b>. Точную цену врач назовёт после осмотра.`],
+  [/канал|нерв|пульпит/, () => `Лечение каналов — <b>${price('canal')}</b> за один канал, под микроскопом.`],
+  [/имплант/, () => `Имплант под ключ — <b>${price('implant')}</b>, с коронкой. Есть рассрочка 0% до 12 месяцев.`],
+  [/осмотр|консульт|первый раз|план/, () => `Осмотр и план лечения — <b>${price('exam')}</b>, с 3D-снимком.`],
+  [/суббот|воскрес|график|работаете|часы|время работы|выходн/, () => 'Работаем пн–пт 9:00–20:00, сб 10:00–16:00. Воскресенье — выходной.'],
+  [/рассроч|кредит|частями|оплат/, () => 'Есть рассрочка 0% до 12 месяцев на лечение от 3 000 лей. Оплата картой или наличными.'],
+  [/дет|ребён|ребен/, () => 'Детей принимаем с 3 лет. Для пациентов до 12 лет — скидка 20% на профилактику.'],
+  [/болит|боль|опух|флюс|срочно/, () => '😟 Сочувствую! При острой боли звоните дежурному врачу: <b>+373 22 000 000</b> — примем сегодня. Я не могу ставить диагноз в чате.'],
+  [/запис|приём|прием|окошк/, () => 'Записаться можно на сайте кнопкой «Записаться» или здесь — напишите удобный день, администратор подтвердит.'],
+  [/адрес|где вы|как добраться|парков/, () => 'ул. Измаил 45, Кишинёв, 2 этаж. Парковка во дворе бесплатная.'],
+  [/привет|здравств|добрый/, () => 'Здравствуйте! 😊 Спросите о ценах, графике или записи.']
+];
+const answer = q => { const s = q.toLowerCase(); const hit = KB.find(([r]) => r.test(s)); return hit ? hit[1]() : 'Хороший вопрос — точного ответа в базе клиники нет, поэтому передам его администратору. Она ответит в течение 15 минут в рабочее время 🙂'; };
+const c = Chat(document.getElementById('chat'));
+const ask = q => { c.me(q); c.run(() => c.bot(answer(q), 900)); };
+document.getElementById('f').onsubmit = e => { e.preventDefault(); const i = document.getElementById('q'); const v = i.value.trim().slice(0, 300); if (v) { ask(v); i.value = ''; } };
+const Q = ['Сколько стоит чистка?', 'Отбеливание', 'Работаете в субботу?', 'Есть рассрочка?', 'Болит зуб'];
+document.getElementById('quick').innerHTML = Q.map(x => `<button type="button">${x}</button>`).join('');
+document.getElementById('quick').onclick = e => { const b = e.target.closest('button'); if (b) ask(b.textContent); };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); c.run(() => c.bot('Здравствуйте! Я помощник «Белой улыбки» 🦷 Подскажу цены, график и запишу на приём.')); } }, {threshold: .3}).observe(document.getElementById('chat'));
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

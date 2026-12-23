@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-пакет из эфира: клипы, расшифровка, статья — Pavel Andreev</title>
+<meta name="description" content="Один эфир → 6 вертикальных клипов, расшифровка, конспект и статья для блога.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#c8673a;--a2:#7a4a2b;--c1:#fde7d4;--c2:#f6efe6;--c3:#fff7ef}
+
+.phone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;border:7px solid #15110e;
+box-shadow:0 30px 60px -20px rgba(30,15,5,.45);cursor:pointer}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .pl,.v16 .pl{position:absolute;inset:0;display:grid;place-items:center;transition:.25s;pointer-events:none}
+.phone .pl b,.v16 .pl b{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;
+font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding-left:5px}
+.playing .pl{opacity:0}
+.phone .cap{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;font:700 13px var(--font);text-shadow:0 1px 6px #000;pointer-events:none}
+.v16{position:relative;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -24px rgba(20,10,5,.5);cursor:pointer}
+.v16 video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.seg{display:inline-flex;gap:4px;background:rgba(0,0,0,.06);padding:4px;border-radius:99px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:99px;font:700 14px var(--font);cursor:pointer;color:inherit}
+.seg button.on{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+body.dark .seg{background:rgba(255,255,255,.08)} body.dark .seg button.on{background:var(--a);color:#fff}
+.lbl{font:800 12px var(--font);text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:0 0 10px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dl a{font:700 13px var(--font);padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.05);text-decoration:none;color:inherit}
+body.dark .dl a{background:rgba(255,255,255,.08)}
+.dl a:hover{background:var(--a);color:#fff}
+.vbadge{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--font);padding:7px 14px;border-radius:99px;
+background:linear-gradient(90deg,#111,#333);color:#fff}
+.vbadge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.art{max-height:420px;overflow:auto;padding-right:8px;font-size:15px;line-height:1.6}.art h3{font:800 16px var(--font);margin:16px 0 6px}@media(max-width:860px){.grid3[style*='repeat(6']{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(max-width:520px){.grid3[style*='repeat(6']{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Контент-пакет из эфира: клипы, расшифровка, статья — Pavel Andreev">
+<meta property="og:description" content="Один эфир → 6 вертикальных клипов, расшифровка, конспект и статья для блога.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="beans" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🎙 Контент из подкаста</span><span class="chip">Пример 42 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кофейня «Зерно и пар» · демо-проект</span>
+    <h1 class="split">Записали эфир — получили контент на месяц</h1>
+    <p class="lead reveal">Из одной записи делаю всё сразу: клип на каждую мысль, точную расшифровку, короткий конспект и статью для блога или сайта. Ничего не выдумываю — только то, что прозвучало.</p>
+    <div class="kpis" data-stagger><div class="kpi"><b>6</b><span>клипов из 50 с</span></div><div class="kpi"><b>1</b><span>статья для блога</span></div><div class="kpi"><b>100%</b><span>мысли спикера, без выдумок</span></div><div class="kpi"><b>2 дня</b><span>срок</span></div></div>
+  </div>
+  <div class="reveal zoom"><div class="phone" style="max-width:300px;margin:auto"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%202%20%E2%80%94%20%D0%BE%D0%B1%D0%B6%D0%B0%D1%80%D0%BA%D0%B0.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%202%20%E2%80%94%20%D0%BE%D0%B1%D0%B6%D0%B0%D1%80%D0%BA%D0%B0.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>Клип 2 · своя обжарка</div></div></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">Смотрите сами</span><h2>Что получилось из одной минуты эфира</h2><p class=muted>Из часового подкаста — 10 клипов и больше; здесь эфир на минуту, поэтому 6.</p></div><div class="grid3" data-stagger style="grid-template-columns:repeat(6,minmax(0,1fr))"><div class="phone"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%201%20%E2%80%94%20%D0%BA%D0%B0%D0%BA%20%D0%B2%D1%8B%D1%80%D0%BE%D1%81%D0%BB%D0%B8.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%201%20%E2%80%94%20%D0%BA%D0%B0%D0%BA%20%D0%B2%D1%8B%D1%80%D0%BE%D1%81%D0%BB%D0%B8.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>как выросли</div></div><div class="phone"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%202%20%E2%80%94%20%D0%BE%D0%B1%D0%B6%D0%B0%D1%80%D0%BA%D0%B0.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%202%20%E2%80%94%20%D0%BE%D0%B1%D0%B6%D0%B0%D1%80%D0%BA%D0%B0.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>обжарка</div></div><div class="phone"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%203%20%E2%80%94%20%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D0%B8.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%203%20%E2%80%94%20%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0%D0%BA%D0%B8.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>завтраки</div></div><div class="phone"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%204%20%E2%80%94%20%D0%B2%D0%B0%D0%B9-%D1%84%D0%B0%D0%B9.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%204%20%E2%80%94%20%D0%B2%D0%B0%D0%B9-%D1%84%D0%B0%D0%B9.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>вай-фай</div></div><div class="phone"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%205%20%E2%80%94%20%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%D1%8B.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%205%20%E2%80%94%20%D0%BE%D1%82%D0%B7%D1%8B%D0%B2%D1%8B.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>отзывы</div></div><div class="phone"><video src="%D0%BA%D0%BB%D0%B8%D0%BF%206%20%E2%80%94%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82.mp4" poster="%D0%BA%D0%BB%D0%B8%D0%BF%206%20%E2%80%94%20%D1%81%D0%BE%D0%B2%D0%B5%D1%82.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div><div class=cap>совет</div></div></div><div class="c2" style="margin-top:22px;align-items:start"><div class="card reveal"><p class="lbl">Статья для блога · готова к публикации</p><h3 style="margin:0 0 8px">Как кофейня «Зерно и пар» выросла за год без рекламы</h3><div class="art"><p><em>Марина, владелица кофейни в Кишинёве, делится тем, как за один год бизнес набрал обороты без вложений в рекламу.</em></p><h3>1. Свежая обжарка — недельный ритуал</h3><p>Мы сами обжариваем зерно раз в неделю. Гости сразу чувствуют разницу во вкусе и аромате. Это стало нашей визитной карточкой и тем фактором, который заставляет людей возвращаться.</p><h3>2. Завтраки до полудня: сырники и овсянка с ягодами</h3><p>Утреннее меню (сырники, овсянка с ягодами) притягивает посетителей с самого утра. После завтрака многие остаются работать у нас, превращая быстрый завтрак в длительный визит.</p><h3>3. Розетка и Wi‑Fi у каждого стола</h3><p>Каждый стол оснащён розеткой и быстрым Wi‑Fi. Фрилансеры и удалённые работники сразу стали нашими постоянными гостями, ведь они могут комфортно работать, не отвлекаясь.</p><h3>4. Оперативные ответы на отзывы в Google</h3><p>Мы отвечаем на каждый отзыв в Google в тот же день. Это бесплатно, но повышает доверие к заведению и создаёт ощущение личного контакта с клиентом.</p><h3>5. Совет владельцам: начните с одной сильной детали</h3><p>Самый важный совет: найдите одну уникальную деталь вашего бизнеса, сделайте её яркой и расскажите о ней всем. Для нас это была еженедельная обжарка, и она привела к росту.</p><p>---</p><p><em>*Вывод</em>* – Фокусируясь на качестве продукта, удобстве для клиентов и личном общении, можно добиться значимого роста без рекламных затрат. Попробуйте внедрить хотя бы один из этих пунктов в своём заведении, и вы увидите, как меняется поток посетителей.</p></div></div><div class="card reveal"><p class="lbl">Файлы пакета</p><div class="dl" style="flex-direction:column;align-items:flex-start"><a href="%D1%81%D1%82%D0%B0%D1%82%D1%8C%D1%8F.md">статья.md</a><a href="%D1%8D%D1%84%D0%B8%D1%80%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8%20%E2%80%94%20%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BA%D0%B0.txt">эфир кофейни — расшифровка.txt</a><a href="%D1%8D%D1%84%D0%B8%D1%80%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8%20%E2%80%94%20%D0%BA%D0%BE%D0%BD%D1%81%D0%BF%D0%B5%D0%BA%D1%82.md">эфир кофейни — конспект.md</a><a href="%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5/%D1%8D%D1%84%D0%B8%D1%80%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8.mp4">исходные данные/эфир кофейни.mp4</a></div><p class="muted" style="margin-top:14px">Плюс тексты к постам для каждого клипа — по запросу.</p></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Как работаем</span><h2>От задачи до готового файла</h2></div>
+  <div class="steps" data-stagger><div class="step card"><div><h3>Исходник</h3><p>Присылаете видео, фото или текст — ссылкой или файлом.</p></div></div><div class="step card"><div><h3>Черновик за день</h3><p>Показываю первый вариант, вы правите словами.</p></div></div><div class="step card"><div><h3>Правки</h3><p>Две бесплатные итерации: темп, текст, музыка, голос.</p></div></div><div class="step card"><div><h3>Готовые файлы</h3><p>MP4 под каждую площадку, исходники и субтитры.</p></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Превратить ваш подкаст в контент?</h2><p>Контент-пакет — от $50 до $300, срок 2 дня.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Кофейня вымышленная: видео — ИИ, голос — ElevenLabs. © Pavel Andreev</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function stopAll(x){$$('video,audio').forEach(m=>{if(m!==x&&!m.muted){m.pause()}})}
+$$('.phone,.v16').forEach(b=>{const v=b.querySelector('video');if(!v)return;
+  b.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(v.paused){stopAll(v);v.muted=false;v.play();}else v.pause()});
+  v.addEventListener('play',()=>b.classList.add('playing'));v.addEventListener('pause',()=>b.classList.remove('playing'));
+  v.addEventListener('ended',()=>b.classList.remove('playing'))});
+$$('audio').forEach(a=>a.addEventListener('play',()=>stopAll(a)));
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

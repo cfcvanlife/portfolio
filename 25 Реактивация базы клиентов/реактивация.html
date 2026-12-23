@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Реактивация базы клиентов автосервиса — Pavel Andreev</title>
+<meta name="description" content="Старая база клиентов → сегмент «давно не были» → личные сообщения с поводом вернуться. Живой пример для автосервиса.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#f97316;--a2:#0ea5e9;--c1:#ffedd5;--c2:#e0f2fe;--c3:#fef3c7}
+.rx{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.ctl2{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:14px;font-weight:700}
+.ctl2 input[type=range]{width:200px;accent-color:var(--a)}
+.ctl2 label{display:flex;gap:8px;align-items:center}
+.t tr.off td{opacity:.35}.t tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--a)}
+.why{font-size:12px;opacity:.75}
+.wa{background:#efe7dd;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;min-height:470px;color:#111}
+.wa .hd{background:#075e54;color:#fff;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:800}
+.wa .hd i{width:36px;height:36px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-style:normal}
+.wa .bd{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:420px}
+.wa .b{max-width:85%;padding:8px 11px 4px;border-radius:10px;font-size:13.5px;line-height:1.45;box-shadow:0 1px 1px #0002;animation:bpop .35s}
+.wa .b small{display:block;text-align:right;font-size:10.5px;color:#667781}
+.wa .out{align-self:flex-end;background:#d9fdd3}.wa .in{align-self:flex-start;background:#fff}
+.wa .tabs2{display:flex;gap:6px;padding:8px;background:#f0f2f5;overflow-x:auto}
+.wa .tabs2 button{border:0;border-radius:99px;padding:6px 11px;font:700 12px var(--font);background:#fff;cursor:pointer;white-space:nowrap}
+.wa .tabs2 button.on{background:#075e54;color:#fff}
+.fun{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.fun div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.fun b{display:block;font:800 30px var(--display);color:var(--a)}.fun span{font-size:13px;opacity:.75}
+.rx>*{min-width:0}
+@media (max-width:950px){.rx{grid-template-columns:minmax(0,1fr)}.fun{grid-template-columns:1fr 1fr}.ctl2 input[type=range]{width:100%}.ctl2 label{flex-wrap:wrap}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Реактивация базы клиентов автосервиса — Pavel Andreev">
+<meta property="og:description" content="Старая база клиентов → сегмент «давно не были» → личные сообщения с поводом вернуться. Живой пример для автосервиса.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🔄 Реактивация базы</span><span class="chip">Пример 25 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Автосервис «Мотор-Плюс» · демо-проект</span>
+    <h1 class="split">Клиенты, которые пропали, — самые дешёвые новые клиенты</h1>
+    <p class="lead reveal">У любого сервиса есть база тех, кто был год назад и не вернулся. Я нахожу их, проверяю согласие на сообщения и пишу каждому лично — с поводом прийти именно сейчас: «прошло 9 месяцев с замены масла».</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>3 дня</b><span>от базы до отправки</span></div>
+      <div class="kpi"><b>1:1</b><span>каждому своё сообщение</span></div>
+      <div class="kpi"><b>0</b><span>сообщений без согласия</span></div>
+      <div class="kpi"><b>$0</b><span>на рекламу — база уже ваша</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=70" alt="Автосервис" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Выберите, кого возвращаем</h2></div><p>Двигайте ползунок «не были дольше…». Клиенты без согласия на сообщения не попадут в рассылку никогда.</p></div>
+  <div class="rx reveal">
+    <div class="card">
+      <div class="ctl2"><label>Не были дольше <b id="mv">6</b> мес. <input type="range" id="mo" min="3" max="12" value="6"></label><label><input type="checkbox" checked disabled> Только с согласием</label></div>
+      <div class="scroll"><table class="t"><thead><tr><th>Клиент</th><th>Последний визит</th><th>Услуга</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <button class="btn" id="send" style="margin-top:14px">📨 Отправить <span id="n">0</span> сообщений</button>
+    </div>
+    <div class="wa"><div class="hd"><i>🔧</i><div>Мотор-Плюс<br><small style="font-weight:600;opacity:.8" id="who">выберите клиента</small></div></div><div class="tabs2" id="tabs"></div><div class="bd" id="bd"></div></div>
+  </div>
+  <div class="fun reveal" id="fun"></div>
+  <p class="demo-note" style="margin-top:8px">Первые 5 клиентов — из выгрузки примера (исходные данные/автосервис Мотор — клиенты.csv), остальные добавлены для наглядности. Ответы клиентов — демонстрация.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как это работает</span><h2 class="split">Не спам, а забота</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Чищу базу</h3><p>Убираю дубли и битые номера, проверяю согласие. Нет согласия — не пишем.</p></div></div>
+    <div class="step card"><div><h3>Делю на группы</h3><p>По услуге и сроку: «масло 9+ месяцев», «шины перед сезоном», «колодки год назад».</p></div></div>
+    <div class="step card"><div><h3>Пишу с поводом</h3><p>Каждое сообщение — с именем, прошлой услугой и честной причиной прийти сейчас.</p></div></div>
+    <div class="step card"><div><h3>Считаю результат</h3><p>Кто ответил, кто записался, сколько денег принесло. Таблица через 2 недели.</p></div></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">📎 Файлы примера: <a href="сообщения.csv">сообщения.csv</a> · <a href="исходные данные/автосервис Мотор — клиенты.csv">исходная база</a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Вернём ваших клиентов?</h2><p>Реактивация базы — от $50 и от 3 дней. Пришлите выгрузку — скажу, сколько там «спящих».</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const NOW = new Date('2026-12-14');
+const C = [['Андрей', '2026-03-14', 'замена масла', 1], ['Мария', '2026-01-20', 'шиномонтаж', 1], ['Виктор', '2025-11-02', 'диагностика', 0], ['Елена', '2026-02-28', 'развал-схождение', 1], ['Игорь', '2025-12-10', 'замена колодок', 1],
+  ['Олег', '2026-08-02', 'замена масла', 1], ['Светлана', '2026-05-19', 'шиномонтаж', 1], ['Николай', '2026-10-11', 'диагностика', 1], ['Ирина', '2026-04-07', 'кондиционер', 0], ['Павел', '2026-06-25', 'замена масла', 1]]
+  .map(([n, d, s, ok]) => ({n, d, s, ok, mo: Math.round((NOW - new Date(d)) / 2.63e9)}));
+const why = {'замена масла': m => `прошло ${m} мес. с замены масла — по регламенту пора менять`, 'шиномонтаж': () => 'скоро снег — пора на зимнюю резину', 'развал-схождение': m => `после зимних ям через ${m} мес. развал стоит проверить`, 'замена колодок': () => 'год с замены колодок — проверим износ бесплатно', 'диагностика': () => 'перед зимой стоит проверить аккумулятор', 'кондиционер': () => 'сезонная проверка кондиционера'};
+const msg = c => `Здравствуйте, ${c.n}! Это «Мотор-Плюс». ${why[c.s](c.mo).replace(/^./, x => x.toUpperCase())}. До 31 декабря — диагностика бесплатно при любой работе. Записать вас на этой неделе? Ответьте «да» — подберём время.`;
+const REPLY = {Андрей: 'Да, давайте в четверг после 18', Мария: 'Да! Как раз собиралась', Елена: 'Спасибо, позже напишу', Игорь: 'Да, в субботу утром можно?', Светлана: 'Да, запишите пожалуйста', Павел: 'Уже поменял, спасибо', Олег: ''};
+let sel = [], sent = false, active = null;
+const table = () => { const lim = +$('mo').value; $('mv').textContent = lim; sel = C.filter(c => c.ok && c.mo >= lim);
+  $('tb').innerHTML = C.map(c => { const on = sel.includes(c); const st = !c.ok ? '<span class="pill bad">нет согласия</span>' : on ? '<span class="pill ok">в рассылку</span>' : '<span class="pill info">был недавно</span>';
+    return `<tr class="${on ? 'sel' : 'off'}"><td><b>${c.n}</b><div class="why">${c.mo} мес. назад</div></td><td>${c.d.split('-').reverse().join('.')}</td><td>${c.s}</td><td>${st}</td></tr>`; }).join('');
+  $('n').textContent = sel.length; tabs(); funnel(); };
+const tabs = () => { $('tabs').innerHTML = sel.map(c => `<button class="${c === active ? 'on' : ''}">${c.n}</button>`).join('');
+  [...$('tabs').children].forEach((b, i) => b.onclick = () => show(sel[i])); if (!sel.includes(active)) show(sel[0]); };
+const show = c => { active = c; [...$('tabs').children].forEach((b, i) => b.classList.toggle('on', sel[i] === c)); if (!c) { $('bd').innerHTML = ''; $('who').textContent = 'никто не выбран'; return; }
+  $('who').textContent = c.n + ' · ' + c.s; const r = sent ? REPLY[c.n] : null;
+  $('bd').innerHTML = `<div class="b out">${msg(c)}<small>${sent ? '10:02 ✓✓' : 'черновик'}</small></div>` + (r ? `<div class="b in">${r}<small>10:${14 + c.n.length}</small></div>` + (/^Да/.test(r) ? `<div class="b out">Отлично! Записали вас. Ждём, адрес: ул. Мира 12 🔧<small>10:${16 + c.n.length} ✓✓</small></div>` : '') : ''); };
+const funnel = () => { const rep = sent ? sel.filter(c => REPLY[c.n]).length : 0, bk = sent ? sel.filter(c => /^Да/.test(REPLY[c.n] || '')).length : 0;
+  $('fun').innerHTML = `<div><b>${C.length}</b><span>клиентов в базе</span></div><div><b>${sel.length}</b><span>${sent ? 'отправлено' : 'попадут в рассылку'}</span></div><div><b>${rep}</b><span>ответили</span></div><div><b>${bk}</b><span>записались</span></div>`; };
+$('mo').oninput = () => { sent = false; $('send').disabled = false; table(); };
+$('send').onclick = async () => { if (!sel.length) return; $('send').disabled = true; sent = true; for (const c of sel) { show(c); await wait(450); } funnel(); show(sel.find(c => /^Да/.test(REPLY[c.n] || '')) || sel[0]);
+  toast('Готово: ответы приходят прямо администратору'); };
+table();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

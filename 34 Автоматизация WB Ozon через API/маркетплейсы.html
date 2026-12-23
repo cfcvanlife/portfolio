@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автоматизация WB и Ozon через API: остатки, цены, отчёты — Pavel Andreev</title>
+<meta name="description" content="Остатки со склада сами уходят на Wildberries и Ozon, цены не падают ниже маржи, каждое утро — отчёт в Telegram.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#cb11ab;--a2:#005bff;--c1:#1a0b2e;--c2:#0b1a3a;--c3:#0b0d17}
+.mp{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.mp>*{min-width:0}
+.pan{background:#121726;border:1px solid #ffffff14;border-radius:22px;overflow:hidden}
+.pan .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #ffffff12;flex-wrap:wrap}
+.pan .hd b{font:800 16px var(--display)}
+.rule{display:flex;gap:10px;align-items:center;font-size:13px;color:#cbd5e1}
+.rule input{width:110px;accent-color:#cb11ab}
+.mt{width:100%;border-collapse:collapse;font-size:13.5px}
+.mt th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;text-align:left;padding:10px 12px;white-space:nowrap}
+.mt td{padding:10px 12px;border-top:1px solid #ffffff0d;white-space:nowrap;transition:background .5s}
+.mt td.chg{background:#22c55e26}.mt td.up{background:#f59e0b26}
+.wb{color:#e879f9;font-weight:800}.oz{color:#60a5fa;font-weight:800}
+.low{color:#f87171;font-weight:800}
+.sync{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#94a3b8}
+.sync i{width:9px;height:9px;border-radius:50%;background:#64748b}.sync.on i{background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+.tg2{background:#17212b;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.tg2 .h{display:flex;gap:10px;align-items:center;font-weight:800;padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.tg2 .h i{width:34px;height:34px;border-radius:50%;background:#2aabee;display:grid;place-items:center;font-style:normal}
+.tg2 .m{background:#182533;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:13.5px;line-height:1.55;animation:bpop .4s}
+.tg2 .m small{display:block;text-align:right;color:#7f91a4;font-size:11px}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plan .card b{font:800 30px var(--display);color:var(--a)}
+@media (max-width:1000px){.mp{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:1fr}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Автоматизация WB и Ozon через API: остатки, цены, отчёты — Pavel Andreev">
+<meta property="og:description" content="Остатки со склада сами уходят на Wildberries и Ozon, цены не падают ниже маржи, каждое утро — отчёт в Telegram.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body class="dark">
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🛒 WB / Ozon через API</span><span class="chip">Пример 34 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Интернет-магазин «ЭкоДом» · демо-проект</span>
+    <h1 class="split">Остатки и цены на WB и Ozon — сами, каждые 15 минут</h1>
+    <p class="lead reveal">Продали последнюю штуку на Ozon — а на Wildberries она всё ещё «в наличии», и прилетает штраф за отмену. Скрипт через официальные API держит остатки одинаковыми со складом, не даёт цене упасть ниже маржи и каждое утро присылает отчёт.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>15 мин</b><span>частота синхронизации</span></div>
+      <div class="kpi"><b>0</b><span>продаж «в минус» и без остатка</span></div>
+      <div class="kpi"><b>08:00</b><span>отчёт в Telegram</span></div>
+      <div class="kpi"><b>API</b><span>официальные, ключи у вас</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=900&q=70" alt="Склад с коробками" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Нажмите «Синхронизировать»</h2></div><p>Склад — главный. Подвиньте минимальную наценку — цены ниже неё скрипт поднимет сам.</p></div>
+  <div class="mp reveal">
+    <div class="pan"><div class="hd"><b>ЭкоДом · товары</b><div class="rule">Мин. наценка <input type="range" id="mg" min="10" max="60" value="30"><b id="mgv">30%</b></div><div class="sync" id="sy"><i></i><span id="syt">последняя синхронизация: 09:45</span></div><button class="btn" id="go" style="padding:10px 18px">🔄 Синхронизировать</button></div>
+      <div class="scroll"><table class="mt"><thead><tr><th>Товар</th><th>Склад</th><th class="wb">WB шт</th><th class="oz">Ozon шт</th><th>Себест.</th><th class="wb">Цена WB</th><th class="oz">Цена Ozon</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+    <div class="tg2"><div class="h"><i>✈</i><div>ЭкоДом · отчёты<br><small style="color:#7f91a4;font-weight:600">бот магазина</small></div></div><div id="rep"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Сколько стоит</span><h2 class="split">Настройка + сопровождение</h2></div><p>Маркетплейсы меняют API — поэтому есть абонемент: я слежу, чтобы всё работало.</p></div>
+  <div class="plan" data-stagger>
+    <div class="card"><span class="eyebrow">Старт</span><b>$100</b><p class="muted">Остатки со склада на WB и Ozon + утренний отчёт.</p></div>
+    <div class="card"><span class="eyebrow">Бизнес</span><b>$300</b><p class="muted">+ правила цен, защита маржи, тревоги «заканчивается».</p></div>
+    <div class="card"><span class="eyebrow">Под ключ</span><b>до $600</b><p class="muted">+ связь с 1С/МойСклад, отчёты по прибыли, свои правила.</p></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">📎 Код отчёта: <a href="stocks_report.py">stocks_report.py</a> · ключи API хранятся в настройках сервера, не в коде.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хватит обновлять остатки руками</h2><p>Автоматизация WB/Ozon через API — от $100 и от 5 дней, далее абонемент на сопровождение.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const G = [['Бамбуковые щётки, 4 шт', 42, 42, 40, 55, 89, 85], ['Эко-сумка из хлопка', 3, 12, 9, 70, 145, 139], ['Набор для кухни', 18, 18, 18, 190, 320, 310], ['Мыло ручной работы', 0, 6, 4, 30, 69, 65], ['Многоразовые пакеты', 64, 60, 64, 25, 59, 31], ['Сода для уборки, 1 кг', 27, 27, 25, 18, 49, 52], ['Свечи соевые', 5, 5, 9, 60, 150, 155], ['Губки из люфы', 120, 118, 120, 8, 25, 29]]
+  .map(([n, s, w, o, c, pw, po]) => ({n, s, w, o, c, pw, po}));
+const view = (chg = new Set()) => { const mg = +$('mg').value / 100;
+  $('tb').innerHTML = G.map((g, i) => { const minP = Math.ceil(g.c * (1 + mg)); const pc = (p, k) => `<td class="${chg.has(i + k) ? (k.includes('p') ? 'up' : 'chg') : ''}">${p} лей${p < minP ? ' <span class="low">⚠ &lt; ' + minP + '</span>' : ''}</td>`;
+    return `<tr><td><b>${g.n}</b></td><td class="${g.s <= 5 ? 'low' : ''}">${g.s}${g.s <= 5 ? ' ⚠' : ''}</td><td class="${chg.has(i + 'w') ? 'chg' : ''}">${g.w}</td><td class="${chg.has(i + 'o') ? 'chg' : ''}">${g.o}</td><td>${g.c} лей</td>${pc(g.pw, 'pw')}${pc(g.po, 'po')}</tr>`; }).join(''); };
+$('mg').oninput = () => { $('mgv').textContent = $('mg').value + '%'; view(); };
+const report = (ch, pr) => { const low = G.filter(g => g.s <= 5).map(g => `${g.n} — ${g.s} шт`);
+  $('rep').insertAdjacentHTML('afterbegin', `<div class="m">📊 <b>ЭкоДом · ${new Date().toTimeString().slice(0, 5)}</b><br>🔄 Остатки выровнены: <b>${ch}</b> позиций<br>💰 Цены подняты до маржи: <b>${pr}</b><br>${low.length ? '⚠ Заканчивается:<br>• ' + low.join('<br>• ') : '✅ Всего хватает'}<br>🛍 Вчера: WB — 14 заказов, Ozon — 9<small>✓✓</small></div>`); };
+$('rep').innerHTML = `<div class="m">☀️ <b>Утренний отчёт · 08:00</b><br>Вчера: WB 14 заказов (1 870 лей), Ozon 9 (1 240 лей).<br>⚠ Мыло ручной работы — 0 на складе, но 10 шт «в наличии» на площадках!<small>08:00 ✓✓</small></div>`;
+let busy = false;
+$('go').onclick = async () => { if (busy) return; busy = true; $('sy').classList.add('on'); $('syt').textContent = 'синхронизация…';
+  const chg = new Set(); let ch = 0, pr = 0; const mg = +$('mg').value / 100;
+  for (let i = 0; i < G.length; i++) { const g = G[i], minP = Math.ceil(g.c * (1 + mg));
+    if (g.w !== g.s) { g.w = g.s; chg.add(i + 'w'); ch++; } if (g.o !== g.s) { g.o = g.s; chg.add(i + 'o'); ch++; }
+    if (g.pw < minP) { g.pw = minP; chg.add(i + 'pw'); pr++; } if (g.po < minP) { g.po = minP; chg.add(i + 'po'); pr++; }
+    view(chg); await wait(220); }
+  $('syt').textContent = 'последняя синхронизация: ' + new Date().toTimeString().slice(0, 5); report(ch, pr);
+  toast(ch + pr ? `Исправлено: остатки ${ch}, цены ${pr}. Штрафов за отмену не будет` : 'Всё уже совпадает ✓'); busy = false; };
+view();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

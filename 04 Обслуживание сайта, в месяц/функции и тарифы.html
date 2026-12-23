@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сайт под ключ и обслуживание — функции и цены</title>
+<meta name="description" content="Что можно добавить на ваш сайт и сколько это стоит: функции, тарифы обслуживания, сроки.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--a:#5b4bff;--a2:#00c2a8;--ink:#14121f;--bg:#f6f5fb;--line:#e6e3f2}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 "Manrope",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+header{background:linear-gradient(120deg,#1b1640,#3a2ea8 55%,#00a693);color:#fff;padding:56px 0 46px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#ffffff14;right:-120px;top:-160px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:24px;margin:44px 0 6px;letter-spacing:-.01em}
+.sub{opacity:.85;max-width:620px;font-size:17px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pills span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:6px 14px;font-weight:700;font-size:13px}
+.lead{opacity:.7;margin:0 0 16px}
+/* тарифы */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:#fff;border-radius:20px;padding:22px;border:1.5px solid var(--line);position:relative}
+.plan.hot{border-color:var(--a);box-shadow:0 18px 40px -24px #5b4bff99}
+.plan.hot::before{content:"Чаще выбирают";position:absolute;top:-12px;left:20px;background:var(--a);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+.plan b{font-size:18px}.plan .cost{font-size:34px;font-weight:800;margin:6px 0}.plan .cost small{font-size:14px;opacity:.6}
+.plan ul{margin:0;padding-left:18px}.plan li{margin:4px 0}
+/* таблица */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;border:1.5px solid var(--line)}
+.tbl th{background:#f0eefb;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:12px 14px;color:#5a5670}
+.tbl td{padding:13px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl tr:hover td{background:#faf9ff}
+.tbl td:first-child{font-weight:700;width:34%}
+.tbl td.p{white-space:nowrap;font-weight:800;color:var(--a);text-align:right}
+.tbl td small{display:block;font-weight:400;opacity:.65}
+.cat td{background:#f7f6fd!important;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#3a2ea8}
+.ex{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:#00c2a81f;color:#00806f;text-decoration:none;margin-top:4px}
+.ok{color:#00a693;font-weight:800}
+.note{background:#fff;border-left:4px solid var(--a2);border-radius:12px;padding:14px 18px;margin-top:18px}
+.cta{margin:46px 0 60px;background:var(--ink);color:#fff;border-radius:24px;padding:28px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.cta a{background:#fff;color:var(--ink);text-decoration:none;font-weight:800;padding:14px 22px;border-radius:99px}
+footer{text-align:center;opacity:.6;font-size:12px;padding-bottom:30px}
+@media (max-width:760px){.plans{grid-template-columns:1fr}
+  .tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%!important}
+  .tbl tr{border-top:1px solid var(--line);padding:6px 0}.tbl td{border:0;padding:6px 14px}.tbl td.p{text-align:left}}
+@media print{body{background:#fff;font-size:12px}header{padding:30px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tbl,.plan{break-inside:avoid}.tbl tr{break-inside:avoid}h2{break-after:avoid}.cta{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cat td,.tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c1:#cfc6ff;--c2:#a9f0e3;--c3:#ffd0e6}
+/* живой фон за всей страницей:  сразу после <body>.
+   Цвета пятен — --c1, --c2, --c3. Двигаем только transform — без лагов. */
+.bg-live{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-live i{position:absolute;width:48vmax;height:48vmax;border-radius:50%;filter:blur(90px);opacity:.8;will-change:transform;animation:drift 28s ease-in-out infinite alternate}
+.bg-live i:nth-child(1){background:var(--c1,var(--a));top:-14vmax;left:-12vmax}
+.bg-live i:nth-child(2){background:var(--c2,var(--a2));top:20vh;right:-18vmax;animation-duration:34s;animation-delay:-8s}
+.bg-live i:nth-child(3){background:var(--c3,var(--a));bottom:-20vmax;left:25vw;animation-duration:40s;animation-delay:-16s}
+.bg-live::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#00000012 1px,transparent 1.2px);background-size:24px 24px}
+@keyframes drift{33%{transform:translate(12vmax,8vmax) scale(1.12)}66%{transform:translate(-8vmax,14vmax) scale(.9)}to{transform:translate(9vmax,-7vmax) scale(1.05)}}
+canvas.bg-fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media print{.bg-live,.bg-fx{display:none}}
+
+</style><!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Сайт под ключ и обслуживание — функции и цены">
+<meta property="og:description" content="Что можно добавить на ваш сайт и сколько это стоит: функции, тарифы обслуживания, сроки.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head><body><div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+<header><div class="wrap">
+  <h1>Ваш сайт: что можно добавить и сколько это стоит</h1>
+  <p class="sub">Один исполнитель вместо пяти фрилансеров: сайт, магазин, контент и поддержка. Выберите функции — соберу сайт под вашу задачу или доработаю существующий.</p>
+  <div class="pills"><span>⚡ Сайт за 1–10 дней</span><span>📱 Работает на телефоне и компьютере</span><span>🎬 Анимации и 3D</span><span>🔒 Без скрытых платежей</span></div>
+</div></header>
+
+<main class="wrap">
+<h2>1. Обслуживание сайта — подписка</h2>
+<p class="lead">Сайт всегда с актуальными ценами, работает и не теряется. Можно отменить в любой месяц.</p>
+<div class="plans">
+  <div class="plan"><b>Базовый</b><div class="cost">$20 <small>/ мес</small></div><ul><li>До 5 правок в месяц</li><li>Проверка раз в неделю</li><li>Резервная копия</li><li>Отчёт за месяц</li></ul></div>
+  <div class="plan hot"><b>Стандарт</b><div class="cost">$35 <small>/ мес</small></div><ul><li>До 15 правок</li><li>1 новый блок в месяц</li><li>Отчёт по посещаемости</li><li>Всё из «Базового»</li></ul></div>
+  <div class="plan"><b>Бизнес</b><div class="cost">$50 <small>/ мес</small></div><ul><li>Правки без лимита</li><li>2 новых блока в месяц</li><li>SEO-проверка</li><li>Ответы на отзывы в Google</li></ul></div>
+</div>
+
+<h2>2. Что входит в любую подписку</h2>
+<table class="tbl"><thead><tr><th>Что делаю</th><th>Как часто</th><th style="text-align:right">Цена</th></tr></thead><tbody>
+<tr><td>Обновление цен, меню, часов работы, акций</td><td>по запросу, в течение дня</td><td class="p ok">входит</td></tr>
+<tr><td>Замена фото и текстов в существующих блоках</td><td>по запросу</td><td class="p ok">входит</td></tr>
+<tr><td>Проверка: сайт открывается, кнопки и формы работают, мобильная версия</td><td>раз в неделю</td><td class="p ok">входит</td></tr>
+<tr><td>Резервная копия сайта</td><td>раз в неделю</td><td class="p ok">входит</td></tr>
+<tr><td>Продление SSL и контроль домена — сайт не «пропадёт»</td><td>постоянно</td><td class="p ok">входит</td></tr>
+<tr><td>Отчёт: что изменено, что проверено, что улучшить</td><td>раз в месяц</td><td class="p ok">входит</td></tr>
+</tbody></table>
+
+<h2>3. Функции для сайта — меню</h2>
+<p class="lead">Всё работает на телефоне и компьютере. В скобках — номер примера в моём портфолио.</p>
+<table class="tbl"><thead><tr><th>Функция</th><th>Что даёт бизнесу</th><th style="text-align:right">Цена, $</th></tr></thead><tbody>
+<tr class="cat"><td colspan="3">Продажи и заявки</td></tr>
+<tr><td>Форма заявки → Telegram / CRM<small>имя, телефон, услуга</small></td><td>Заявка приходит вам в телефон за секунду, ни одна не теряется</td><td class="p">100–500</td></tr>
+<tr><td>Онлайн-запись с выбором врача/мастера и даты<span class="ex">пример 01</span></td><td>Клиент записывается сам, без звонка, 24/7</td><td class="p">80–300</td></tr>
+<tr><td>Калькулятор стоимости<span class="ex">пример 01, 05</span></td><td>Клиент видит цену сразу — меньше вопросов, больше заказов</td><td class="p">50–200</td></tr>
+<tr><td>Кнопка звонка, которая всегда на экране телефона<span class="ex">пример 05</span></td><td>Позвонить можно с любого места страницы</td><td class="p">20–50</td></tr>
+<tr><td>Таймер акции / обратный отсчёт<span class="ex">пример 02, 03</span></td><td>Подталкивает решиться сегодня</td><td class="p">20–60</td></tr>
+<tr><td>Колесо скидок / купоны<span class="ex">пример 02</span></td><td>Игровой элемент: человек остаётся на сайте и получает повод купить</td><td class="p">50–150</td></tr>
+<tr class="cat"><td colspan="3">Интернет-магазин</td></tr>
+<tr><td>Каталог с поиском, фильтрами, сортировкой<span class="ex">пример 02</span></td><td>Покупатель находит товар за секунды, как на Amazon</td><td class="p">150–600</td></tr>
+<tr><td>Корзина + оформление заказа</td><td>Заказ без звонков, сумма и доставка считаются сами</td><td class="p">100–400</td></tr>
+<tr><td>Оплата картой (maib, Paynet, Stripe)</td><td>Деньги сразу на счёт</td><td class="p">100–300</td></tr>
+<tr><td>Избранное, быстрый просмотр, «молния-скидки»</td><td>Больше товаров в корзине</td><td class="p">60–200</td></tr>
+<tr class="cat"><td colspan="3">Вид и впечатление</td></tr>
+<tr><td>Анимации при прокрутке, живой фон, бегущая строка<span class="ex">все примеры</span></td><td>Сайт «живой» — его хочется листать</td><td class="p">50–200</td></tr>
+<tr><td>3D-эффекты: наклон карточек, 3D-куб, объёмный товар<span class="ex">пример 03</span></td><td>Запоминается и выделяется среди конкурентов</td><td class="p">100–500</td></tr>
+<tr><td>Ползунок «до / после»<span class="ex">пример 01</span></td><td>Результат работы виден наглядно</td><td class="p">30–80</td></tr>
+<tr><td>Фотосессия ИИ / подбор фото, баннеры, обложки</td><td>Красивые картинки без фотографа</td><td class="p">5–50 / шт</td></tr>
+<tr class="cat"><td colspan="3">Клиенты находят вас</td></tr>
+<tr><td>Карта с метками, «рядом со мной», маршрут<span class="ex">пример 06</span></td><td>Человек сразу видит, как до вас дойти</td><td class="p">40–150</td></tr>
+<tr><td>SEO: мета-теги, скорость, локальное продвижение</td><td>Выше в Google по запросам вашего города</td><td class="p">50–500</td></tr>
+<tr><td>Карточка в Google Картах + ответы на отзывы</td><td>Больше звонков с карт</td><td class="p">30–100 / мес</td></tr>
+<tr><td>Аналитика: GA4, цели, пиксели</td><td>Видно, откуда клиенты и что работает</td><td class="p">30–200</td></tr>
+<tr class="cat"><td colspan="3">Автоматизация</td></tr>
+<tr><td>ИИ-администратор на сайте 24/7</td><td>Отвечает на вопросы и записывает клиентов ночью и в выходные</td><td class="p">200–600</td></tr>
+<tr><td>Перевод сайта на румынский / английский</td><td>Новые клиенты и туристы</td><td class="p">10–200</td></tr>
+<tr><td>Рассылки клиентам с сайта</td><td>Повторные продажи</td><td class="p">50–400</td></tr>
+<tr><td>QR-меню и онлайн-прайс</td><td>Меняете цены сами, без печати</td><td class="p">30–150</td></tr>
+</tbody></table>
+
+<h2>4. Сайт с нуля — сроки и цены</h2>
+<table class="tbl"><thead><tr><th>Что</th><th>Срок</th><th style="text-align:right">Цена, $</th></tr></thead><tbody>
+<tr><td>Лендинг — одна страница<span class="ex">пример 03</span></td><td>1–2 дня</td><td class="p">50–200</td></tr>
+<tr><td>Сайт под ключ: 4+ страниц<span class="ex">пример 01</span></td><td>2–5 дней</td><td class="p">150–600</td></tr>
+<tr><td>Интернет-магазин<span class="ex">пример 02</span></td><td>от 10 дней</td><td class="p">200–1000</td></tr>
+<tr><td>Сайт-лидоген в нише (аренда)<span class="ex">пример 05</span></td><td>3–5 дней</td><td class="p">100–300 / мес</td></tr>
+<tr><td>Каталог / справочник города с картой<span class="ex">пример 06</span></td><td>2–3 дня</td><td class="p">150–500</td></tr>
+</tbody></table>
+<div class="note">💡 Цена зависит от объёма. После короткого разговора пришлю точную смету — она не меняется в процессе.</div>
+
+<div class="cta"><span><b style="font-size:20px">Хотите такой сайт?</b><br><span style="opacity:.75">Напишите, что у вас за бизнес — пришлю идею и смету за 24 часа.</span></span><a href="https://t.me/cfcpavel">Написать в Telegram</a></div>
+</main>
+<footer>Pavel Andreev · сайты, контент и автоматизация · 2026</footer>
+<script>/* D.A.R. sites kit: оживление страницы без библиотек. Подключать в конце body: script src="kit.js" */
+(() => {
+  document.documentElement.classList.add('js');
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(pointer: fine)').matches;
+
+  // фото не загрузилось (нет интернета) — прячем значок битой картинки, остаётся цветная подложка
+  $$('img').forEach(i => { i.addEventListener('error', () => i.classList.add('broken'), { once: true }); if (i.complete && !i.naturalWidth && i.src) i.classList.add('broken'); });
+
+  // заголовки .split — по словам
+  // идём по текстовым узлам, чтобы не ломать вложенные <em>, <span class> и <br>
+  $$('.split').forEach(el => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(c => {
+      if (c.nodeType === 1) return walk(c);
+      if (c.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (!w.trim()) return frag.append(w);
+        const o = document.createElement('span'), s = document.createElement('span');
+        o.className = 'w'; s.style.setProperty('--i', i++); s.textContent = w; o.append(s); frag.append(o);
+      });
+      c.replaceWith(frag);
+    });
+    walk(el);
+  });
+
+  // появление при прокрутке + счётчики
+  const count = el => {
+    const end = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, t0 = performance.now(), dur = 1600;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), v = end * (1 - Math.pow(1 - k, 3));
+      el.textContent = v.toLocaleString('ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (k < 1) requestAnimationFrame(step); };
+    calm ? (el.textContent = end.toLocaleString('ru-RU')) : requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    // после появления снимаем классы, чтобы не мешать 3D-наклону и hover
+    if (e.target.classList.contains('reveal')) setTimeout(() => e.target.classList.remove('reveal', 'in'), 1100 + parseFloat(getComputedStyle(e.target).transitionDelay) * 1000);
+    if (e.target.dataset.count) count(e.target);
+    io.unobserve(e.target);
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  $$('.reveal,.split,[data-count]').forEach(el => io.observe(el));
+  // карточки в одной сетке появляются лесенкой
+  $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => { c.classList.add('reveal'); c.style.setProperty('--d', `${i * 0.08}s`); io.observe(c); }));
+
+  // 3D-наклон за курсором (только мышь; на телефоне не дёргаем)
+  if (finePointer && !calm) $$('.tilt').forEach(card => {
+    const max = parseFloat(card.dataset.tilt || 10);
+    if (!card.querySelector('.glare')) card.insertAdjacentHTML('beforeend', '<span class="glare"><\/span>');
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * max}deg) rotateY(${(x - 0.5) * max}deg)`;
+      card.style.setProperty('--gx', `${x * 100}%`); card.style.setProperty('--gy', `${y * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
+
+  // магнитные кнопки
+  if (finePointer && !calm) $$('[data-magnet]').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+
+  // бегущая строка: дублируем содержимое для бесшовной петли
+  $$('.marquee>div').forEach(d => { d.innerHTML += d.innerHTML; });
+
+  // параллакс [data-speed], полоса прокрутки, шапка — один rAF на кадр
+  const par = $$('[data-speed]'), nav = document.querySelector('.nav'), bar = document.getElementById('progress');
+  let lastY = scrollY, ticking = false;
+  const frame = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    if (nav) { nav.classList.toggle('solid', y > 30); nav.classList.toggle('hide', y > 400 && y > lastY && !nav.classList.contains('open')); }
+    if (!calm) par.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      el.style.transform = `translate3d(0,${(r.top + r.height / 2 - innerHeight / 2) * -parseFloat(el.dataset.speed)}px,0)`; });
+    lastY = y; ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
+
+  // мобильное меню
+  const burger = document.querySelector('.burger');
+  if (burger && nav) {
+    burger.addEventListener('click', () => { const o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+    $$('.nav .links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  }
+
+  // всплывающее сообщение: window.toast('Текст')
+  window.toast = msg => {
+    let t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 3200);
+  };
+
+  // формы [data-demo]: проверка полей и ответ без отправки на сервер (подключение к Telegram/CRM — при сдаче)
+  $$('form[data-demo]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    toast(f.dataset.demo || 'Заявка принята — перезвоним за 10 минут'); f.reset();
+  }));
+
+  // живой фон: <canvas class="bg-fx" data-fx="bubbles|leaves|network"><\/canvas> первым элементом в body.
+  // Один canvas, до 1.5x плотности, пауза когда вкладка скрыта; при «меньше движения» — один кадр.
+  const fx = document.querySelector('canvas.bg-fx');
+  if (fx) {
+    const ctx = fx.getContext('2d'), mode = fx.dataset.fx || 'bubbles', css = getComputedStyle(document.documentElement);
+    const pal = (mode === 'network' ? ['--a', '--a2'] : ['--a', '--a2', '--c1', '--c2', '--c3']).map(v => css.getPropertyValue(v).trim()).filter(Boolean);  // сеть — только яркие цвета, бледные не видно
+    const mouse = { x: -999, y: -999, px: 0, py: 0 };
+    let W, H, dpr, items = [], raf = 0;
+    const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+    const make = () => {
+      const area = W * H / 1e4, n = Math.round(Math.min(mode === 'network' ? 110 : 46, area * (mode === 'network' ? .9 : .32)));
+      items = Array.from({ length: n }, () => ({
+        x: rnd(0, W), y: rnd(0, H), r: mode === 'bubbles' ? rnd(8, 46) : mode === 'leaves' ? rnd(16, 34) : rnd(1.5, 3),
+        vx: rnd(-.25, .25), vy: mode === 'bubbles' ? -rnd(.25, .8) : mode === 'leaves' ? rnd(.35, .9) : rnd(-.25, .25),
+        a: rnd(0, 6.28), va: rnd(-.012, .012), z: rnd(.4, 1), c: pick(pal) || '#888'
+      }));
+    };
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+      fx.width = W * dpr; fx.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); make();
+    };
+    const leaf = (p) => {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(p.r / 20, p.r / 20);
+      ctx.globalAlpha = .35 + p.z * .4; ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.moveTo(0, -20); ctx.bezierCurveTo(14, -12, 14, 12, 0, 20); ctx.bezierCurveTo(-14, 12, -14, -12, 0, -20); ctx.fill();
+      ctx.globalAlpha *= .6; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(0, 18); ctx.stroke();
+      ctx.restore();
+    };
+    const bubble = (p) => {
+      const g = ctx.createRadialGradient(p.x - p.r * .35, p.y - p.r * .35, p.r * .1, p.x, p.y, p.r);
+      g.addColorStop(0, '#ffffffcc'); g.addColorStop(.55, '#ffffff22'); g.addColorStop(1, p.c);
+      ctx.globalAlpha = .25 + p.z * .35; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = .5 * p.z; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      mouse.px += ((mouse.x > -1 ? (mouse.x / W - .5) : 0) - mouse.px) * .05;
+      mouse.py += ((mouse.y > -1 ? (mouse.y / H - .5) : 0) - mouse.py) * .05;
+      for (const p of items) {
+        p.a += p.va; p.x += p.vx + (mode === 'leaves' ? Math.sin(p.a * 2) * .6 : mode === 'bubbles' ? Math.sin(p.a) * .3 : 0); p.y += p.vy;
+        if (mode === 'network') { if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+        else {
+          if (p.y < -60) { p.y = H + 60; p.x = rnd(0, W); } if (p.y > H + 60) { p.y = -60; p.x = rnd(0, W); }
+          if (p.x < -60) p.x = W + 60; if (p.x > W + 60) p.x = -60;
+        }
+        // мышь: пузыри и листья отталкиваются, глубина даёт параллакс
+        const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
+        if (mode !== 'network' && d < 120) { p.x += dx / d * 2; p.y += dy / d * 2; }
+        const sx = -mouse.px * 30 * p.z, sy = -mouse.py * 30 * p.z;
+        ctx.save(); ctx.translate(sx, sy);
+        if (mode === 'leaves') leaf(p); else if (mode === 'bubbles') bubble(p);
+        else { ctx.globalAlpha = .8; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); }
+        ctx.restore();
+      }
+      if (mode === 'network') {  // линии между близкими точками и к курсору
+        ctx.lineWidth = 1;
+        for (let i = 0; i < items.length; i++) {
+          const a = items[i];
+          for (let j = i + 1; j < items.length; j++) {
+            const b = items[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 130) { ctx.globalAlpha = (1 - d / 130) * .45; ctx.strokeStyle = a.c; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          }
+          const m = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (m < 180) { ctx.globalAlpha = (1 - m / 180) * .7; ctx.strokeStyle = a.c; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    const loop = () => { draw(); raf = requestAnimationFrame(loop); };
+    size(); addEventListener('resize', () => { size(); if (calm) draw(); });
+    addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden && !calm) loop(); });
+    calm ? draw() : loop();
+  }
+})();
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body></html>

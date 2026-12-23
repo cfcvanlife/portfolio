@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python-скрипт: сканы счетов сами раскладываются по папкам — Pavel Andreev</title>
+<meta name="description" content="Скрипт читает сканы счетов, находит клиента и дату и раскладывает файлы по папкам. Живая демонстрация для бухгалтерии.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#3776ab;--a2:#ffd43b;--c1:#dbeafe;--c2:#fef9c3;--c3:#e0e7ff}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;min-height:220px;align-content:start}
+.fl{background:#fff;border:1px solid #0000001a;border-radius:12px;padding:10px 8px;text-align:center;font-size:11.5px;color:#334;word-break:break-all;transition:transform .5s,opacity .5s;box-shadow:0 6px 14px -10px #0005}
+.fl i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.fl.go{opacity:0;transform:translateX(60px) scale(.6)}
+.fl.scan{outline:3px solid var(--a);animation:shake .4s}
+.tree{font:14px/1.9 ui-monospace,Consolas,monospace;background:#fff;color:#223;border-radius:18px;padding:16px 18px;border:1px solid #0000001a;min-height:260px}
+.tree .d{font-weight:700}.tree .d span{color:#64748b;font-weight:400}
+.tree .f{padding-left:44px;color:#3776ab;animation:bpop .35s}
+.tree .bad{color:#dc2626}
+.tree .cnt{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:#3776ab1a;color:#3776ab;font-size:12px;text-align:center;margin-left:6px}
+.rep{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.rep div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.rep b{display:block;font:800 30px var(--display);color:var(--a)}.rep span{font-size:13px;opacity:.75}
+@media (max-width:900px){.desk{grid-template-columns:1fr}.inb{grid-template-columns:repeat(3,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Python-скрипт: сканы счетов сами раскладываются по папкам — Pavel Andreev">
+<meta property="og:description" content="Скрипт читает сканы счетов, находит клиента и дату и раскладывает файлы по папкам. Живая демонстрация для бухгалтерии.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🐍 Python-скрипт</span><span class="chip">Пример 26 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Бухгалтерия «Счёт-Про» · демо-проект</span>
+    <h1 class="split">200 сканов в день — разложены сами</h1>
+    <p class="lead reveal">Сканы счетов приходили в одну папку, бухгалтер открывал каждый и переносил руками. Скрипт сам читает документ, находит клиента и дату и кладёт файл в «Клиент / Год_Месяц». То, что не прочитал, — в отдельную папку, ничего не теряется.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><s>2 ч</s>3 мин</b><span>на 200 сканов в день</span></div>
+      <div class="kpi"><b>PDF+JPG</b><span>и даже фото с телефона</span></div>
+      <div class="kpi"><b>0</b><span>потерянных файлов</span></div>
+      <div class="kpi"><b>⏰</b><span>каждый час сам, по расписанию</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=70" alt="Бухгалтер с документами" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Запустите скрипт</span><h2 class="split">Слева — хаос, справа — порядок</h2></div><button class="btn" id="run">▶ Запустить main.py</button></div>
+  <div class="desk reveal">
+    <div class="card"><b>📥 Сканы / Входящие</b> <span class="muted" id="left">8 файлов</span><div class="inb" id="inb" style="margin-top:12px"></div></div>
+    <div class="tree" id="tree"></div>
+  </div>
+  <div class="term reveal" id="log" style="margin-top:18px;max-height:220px"><div class="dots"><i></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div style="opacity:.6">$ python main.py --inbox "Сканы/Входящие"</div></div>
+  <div class="rep reveal" id="rep"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c2">
+    <div class="card reveal"><span class="eyebrow">Что внутри</span>
+      <div class="steps" style="grid-template-columns:1fr;margin-top:10px">
+        <div class="step"><div><h3>Читает документ</h3><p>PDF — текстом, сканы и фото — распознаванием (OCR).</p></div></div>
+        <div class="step"><div><h3>Находит клиента и дату</h3><p>По названию фирмы и фискальному коду, дата счёта — в любом формате.</p></div></div>
+        <div class="step"><div><h3>Раскладывает и пишет отчёт</h3><p>Создаёт папки сам. Нераспознанные — в «Проверить», с причиной.</p></div></div>
+      </div></div>
+    <div class="term reveal"><div class="dots"><i></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><pre style="margin:0;white-space:pre-wrap"><span style="color:#8b949e"># main.py — суть</span>
+<span style="color:#ff7b72">for</span> f <span style="color:#ff7b72">in</span> inbox.glob(<span style="color:#a5d6ff">"*"</span>):
+    text = read_pdf(f) <span style="color:#ff7b72">or</span> ocr(f)
+    client, date = find_client(text), find_date(text)
+    <span style="color:#ff7b72">if not</span> (client <span style="color:#ff7b72">and</span> date):
+        move(f, CHECK); report.miss(f); <span style="color:#ff7b72">continue</span>
+    move(f, ROOT / client / date.strftime(<span style="color:#a5d6ff">"%Y_%m"</span>))</pre></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">📎 Код примера: <a href="код/main.py">main.py</a> · <a href="код/README.md">инструкция</a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Какую рутину отдадим скрипту?</h2><p>Python-скрипт / автоматизация — от $30 и от 3 дней. Файлы, таблицы, письма, отчёты — опишите задачу.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const F = [['scan_0012.pdf', 'Агро-Вин SRL', '2026_11'], ['IMG_4471.jpg', 'Цветочная Лавка', '2026_12'], ['счёт декабрь.pdf', 'Агро-Вин SRL', '2026_12'], ['scan_0013.pdf', 'Белый Камень SA', '2026_11'],
+  ['photo_2026-12-03.jpg', 'Цветочная Лавка', '2026_12'], ['doc (2).pdf', null, null], ['scan_0014.pdf', 'Белый Камень SA', '2026_12'], ['factura_88.pdf', 'Агро-Вин SRL', '2026_12']];
+const T = {};
+const draw = (hl) => { const cl = Object.keys(T).filter(k => k !== '⚠ Проверить вручную').sort();
+  $('tree').innerHTML = '<div class="d">📁 Клиенты/</div>' + cl.map(c => `<div class="d" style="padding-left:18px">📁 ${c}/</div>` + Object.keys(T[c]).sort().map(m => `<div class="d" style="padding-left:36px">📁 ${m}/ <span class="cnt">${T[c][m].length}</span></div>` + T[c][m].map(f => `<div class="f" style="padding-left:58px">📄 ${f}</div>`).join('')).join('')).join('')
+    + (T['⚠ Проверить вручную'] ? `<div class="d bad">📁 Проверить вручную/</div>` + T['⚠ Проверить вручную'][''].map(f => `<div class="f bad" style="padding-left:22px">📄 ${f} <span>— нет даты и клиента</span></div>`).join('') : '')
+    + (cl.length ? '' : '<div style="opacity:.5;padding-left:18px">пока пусто — запустите скрипт</div>'); };
+const reset = () => { for (const k in T) delete T[k]; $('inb').innerHTML = F.map(([f]) => `<div class="fl"><i>${f.endsWith('.jpg') ? '🖼' : '📄'}</i>${f}</div>`).join(''); $('left').textContent = F.length + ' файлов'; draw(); $('rep').innerHTML = ''; };
+const log = (t, c = '#c9d1d9') => { $('log').insertAdjacentHTML('beforeend', `<div style="color:${c}">${t}</div>`); $('log').scrollTop = 1e6; };
+let busy = false;
+$('run').onclick = async () => { if (busy) return; busy = true; reset(); $('log').querySelectorAll('div:not(.dots)').forEach((d, i) => i && d.remove());
+  const els = [...$('inb').children]; let ok = 0;
+  for (let i = 0; i < F.length; i++) { const [f, c, m] = F[i], el = els[i]; el.classList.add('scan'); await wait(380);
+    if (c) { (T[c] ??= {})[m] ??= []; T[c][m].push(f); ok++; log(`<span style="color:#3fb950">✓</span> ${f.padEnd(22)} → ${c}/${m}/  <span style="opacity:.5">${f.endsWith('.jpg') ? 'OCR' : 'текст'}</span>`); }
+    else { (T['⚠ Проверить вручную'] ??= {})[''] ??= []; T['⚠ Проверить вручную'][''].push(f); log(`<span style="color:#f85149">✕</span> ${f.padEnd(22)} → Проверить вручную/  <span style="opacity:.6">не найдены клиент и дата</span>`, '#ffa198'); }
+    el.classList.remove('scan'); el.classList.add('go'); draw(); $('left').textContent = (F.length - i - 1) + ' файлов'; }
+  log(`■ Готово: ${ok} из ${F.length} разложено, 1 на проверку · отчёт: report_2026-12-14.csv`, '#79c0ff');
+  $('rep').innerHTML = `<div><b>${ok}/${F.length}</b><span>разложено автоматически</span></div><div><b>1</b><span>на ручную проверку — с причиной</span></div><div><b>~1 с</b><span>на файл: PDF быстрее, фото с OCR дольше</span></div>`;
+  toast('Порядок наведён — бухгалтер проверяет только 1 файл из 8'); busy = false; };
+reset();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

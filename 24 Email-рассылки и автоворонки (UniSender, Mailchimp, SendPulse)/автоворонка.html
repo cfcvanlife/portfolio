@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автоворонка писем для интернет-магазина — Pavel Andreev</title>
+<meta name="description" content="4 письма после первого заказа: благодарность, уход, подборка, скидка на второй заказ. Живой почтовый ящик и схема воронки.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#e07a5f;--a2:#3d8361;--c1:#fde8e1;--c2:#e3f1e8;--c3:#fff4e0}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+.fs{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:.25s;position:relative}
+.fs:hover,.fs.on{border-color:var(--a);transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--a)}
+.fs small{display:block;font-weight:800;font-size:11.5px;color:var(--a);text-transform:uppercase;letter-spacing:.06em}
+.fs b{display:block;font-size:14.5px;margin:4px 0}.fs span{font-size:12.5px;opacity:.7}
+.fs:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-weight:800;opacity:.4}
+.mail{display:grid;grid-template-columns:330px 1fr;margin-top:18px;border-radius:24px;overflow:hidden;background:#fff;color:#202124;box-shadow:0 40px 80px -40px #0005;border:1px solid #0000000f;min-height:600px}
+.inbox{border-right:1px solid #eee;background:#f8f9fb}
+.inbox .hd{padding:14px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.it{padding:12px 16px;border-bottom:1px solid #eee;cursor:pointer;font-size:13px;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start}
+.it:hover{background:#fff}.it.on{background:#fff;box-shadow:inset 3px 0 0 var(--a)}
+.it i{width:34px;height:34px;border-radius:50%;background:var(--a2);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.it b{display:block;font-size:13.5px}.it span{color:#5f6368;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.it em{font-style:normal;font-size:11.5px;color:#5f6368}
+.view{padding:20px;display:flex;flex-direction:column;align-items:center;background:#eef1f4;overflow:auto}
+.vt{display:flex;gap:6px;align-self:stretch;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.vt .seg button{border:0;background:#fff;padding:7px 12px;border-radius:9px;font:700 12.5px var(--font);cursor:pointer;color:#333}.vt .seg button.on{background:#202124;color:#fff}
+.vt .subj{font-weight:800;font-size:15px}
+.em{width:600px;max-width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px -18px #0004;transition:width .4s;animation:bpop .35s}
+.em.mob{width:360px}
+.em .eh{background:var(--a2);color:#fff;padding:16px 22px;font:800 18px var(--display);display:flex;justify-content:space-between;align-items:center}
+.em .eh span{font:600 12px var(--font);opacity:.8}
+.em .eb{padding:22px;font-size:15px;line-height:1.6}
+.em h3{font:800 22px/1.25 var(--font);margin:0 0 10px;letter-spacing:0}
+.em .hero2{height:210px;background-size:cover;background-position:center}
+.em .prods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.em.mob .prods{grid-template-columns:1fr 1fr}
+.em .prods div{border:1px solid #eee;border-radius:10px;overflow:hidden;font-size:12.5px}
+.em .prods img{width:100%;height:90px;object-fit:cover;display:block}.em .prods p{margin:6px 8px;font-weight:700}
+.em .cta2{display:inline-block;background:var(--a);color:#fff;font-weight:800;padding:12px 22px;border-radius:10px;text-decoration:none;margin-top:8px}
+.em .code{border:2px dashed var(--a);border-radius:10px;padding:12px;text-align:center;font:800 22px var(--display);color:var(--a);margin:12px 0;letter-spacing:.08em}
+.em .ef{padding:14px 22px;background:#f6f6f6;font-size:11.5px;color:#888;text-align:center}
+.em ol{padding-left:20px;margin:8px 0}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-self:stretch;margin-top:14px}
+.mx div{background:#fff;border-radius:12px;padding:10px 12px;font-size:12px;color:#5f6368}.mx b{display:block;font:800 20px var(--display);color:#202124}
+.mail>*,.it>div{min-width:0}
+@media (max-width:950px){.flow{grid-template-columns:1fr 1fr}.fs::after{display:none}.mail{grid-template-columns:minmax(0,1fr)}.view{padding:12px}.inbox .it span{max-width:none}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Автоворонка писем для интернет-магазина — Pavel Andreev">
+<meta property="og:description" content="4 письма после первого заказа: благодарность, уход, подборка, скидка на второй заказ. Живой почтовый ящик и схема воронки.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="leaves" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">✉️ Email-автоворонка</span><span class="chip">Пример 24 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Интернет-магазин «ЭкоДом» · демо-проект</span>
+    <h1 class="split">Первый заказ → второй заказ. Письма делают это сами</h1>
+    <p class="lead reveal">Человек купил один раз и забыл про магазин. Автоворонка из 4 писем за неделю благодарит, учит пользоваться покупкой, показывает похожие товары и дарит скидку на второй заказ. Настраивается один раз — работает с каждым новым покупателем.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>4</b><span>письма за 7 дней</span></div>
+      <div class="kpi"><b>0</b><span>ручных рассылок</span></div>
+      <div class="kpi"><b>A/B</b><span>тест тем писем</span></div>
+      <div class="kpi"><b>3</b><span>сервиса: UniSender, Mailchimp, SendPulse</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=900&q=70" alt="Посылка из интернет-магазина" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Схема и письма</span><h2 class="split">Откройте любое письмо — так его увидит покупатель</h2></div><p>Переключайте вид «компьютер / телефон» и тему письма A/B.</p></div>
+  <div class="flow reveal" id="flow"></div>
+  <div class="mail reveal">
+    <div class="inbox"><div class="hd">📥 Входящие <span class="pill info">ЭкоДом</span></div><div id="ib"></div></div>
+    <div class="view"><div class="vt"><div class="subj" id="subj"></div><div class="seg" id="seg"><button class="on" data-v="0">🖥 Компьютер</button><button data-v="1">📱 Телефон</button></div><div class="seg" id="ab"><button class="on" data-v="0">Тема A</button><button data-v="1">Тема B</button></div></div>
+      <div class="em" id="em"></div>
+      <div class="mx" id="mx"></div></div>
+  </div>
+  <p class="demo-note reveal" style="margin-top:10px">Цифры открытий и кликов — ориентиры для e-commerce, на реальном магазине считаются в отчёте сервиса рассылок.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что входит</span><h2 class="split">От идеи до первой отправки — 4 дня</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Сценарий воронки</h3><p>Когда и кому что отправлять: после заказа, брошенная корзина, день рождения, «давно не заходили».</p></div></div>
+    <div class="step card"><div><h3>Тексты и дизайн</h3><p>Письма в стиле магазина, нормально выглядят в Gmail, Outlook и на телефоне.</p></div></div>
+    <div class="step card"><div><h3>Настройка в сервисе</h3><p>UniSender, Mailchimp или SendPulse: триггеры, сегменты, отписка, домен для отправки.</p></div></div>
+    <div class="step card"><div><h3>Тест и отчёт</h3><p>Проверка на спам, A/B темы. Через месяц — отчёт, какое письмо приносит деньги.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хотите, чтобы письма продавали за вас?</h2><p>Email-рассылки и автоворонки — от $50 и от 4 дней.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=70`;
+const P = [['Бамбуковые щётки', '1553691158-91a7f9183156', '89 лей'], ['Эко-сумка', '1544816155-12df9643f363', '145 лей'], ['Набор для кухни', '1580151820172-ae6491498c54', '320 лей']];
+const prods = P.map(([n, i, p]) => `<div><img src="${U(i)}" alt=""><p>${n}<br><span style="color:#e07a5f">${p}</span></p></div>`).join('');
+const L = [
+  {d: 'День 0', t: 'Сразу после заказа', s: ['Спасибо за заказ, Анна! 🌿', 'Ваш заказ №1048 уже собираем'], pre: 'Что будет дальше и когда ждать посылку', m: [68, 12, '—'],
+   b: `<div class="hero2" style="background-image:url(${U('1566576721346-d4a3b4eaeb55')})"></div><div class="eb"><h3>Спасибо, что выбрали ЭкоДом!</h3>Ваш заказ <b>№1048</b> уже собираем. Посылка придёт за 1–2 дня, а трек-номер мы пришлём SMS.<ol><li>Сегодня — собираем и упаковываем без пластика</li><li>Завтра — передаём курьеру</li><li>1–2 дня — у вас дома</li></ol><a class="cta2" href="#">Отследить заказ</a></div>`},
+  {d: 'День 1', t: 'Если заказ доставлен', s: ['Как продлить жизнь вашей покупке', '3 привычки, с которыми эко-вещи служат годами'], pre: 'Короткая инструкция по уходу', m: [52, 9, '—'],
+   b: `<div class="eb"><h3>3 простых правила ухода</h3><ol><li><b>Мойте мягким средством</b> — без хлора и абразива</li><li><b>Сушите в тени</b> — солнце пересушивает бамбук</li><li><b>Храните в сухом месте</b> — и вещь прослужит годами</li></ol>Что-то пошло не так? Просто ответьте на это письмо — отвечаем за час.<br><a class="cta2" href="#">Подробная инструкция</a></div>`},
+  {d: 'День 3', t: 'Подборка', s: ['Анна, к вашему заказу подойдёт', 'Собрали для вас 3 находки'], pre: 'Похожие товары, которые часто берут вместе', m: [44, 14, '6%'],
+   b: `<div class="eb"><h3>Часто берут вместе</h3>Мы посмотрели на ваш заказ и собрали то, что отлично его дополнит:<div class="prods">${prods}</div><a class="cta2" href="#">Смотреть подборку</a></div>`},
+  {d: 'День 7', t: 'Подарок', s: ['−10% на второй заказ — 72 часа', 'Анна, это вам: скидка на следующий заказ'], pre: 'Промокод внутри, действует 3 дня', m: [49, 18, '11%'],
+   b: `<div class="eb"><h3>Дарим −10% на следующий заказ</h3>Спасибо, что вы с нами уже неделю. Промокод действует <b>72 часа</b>:<div class="code">ECO-ANNA-10</div><div class="prods">${prods}</div><a class="cta2" href="#">Использовать скидку</a></div>`}];
+let cur = 0, mob = 0, ab = 0;
+$('flow').innerHTML = '<div class="fs" style="cursor:default"><small>Старт</small><b>🛒 Первый заказ</b><span>покупатель попадает в воронку</span></div>' + L.map((l, i) => `<div class="fs" data-i="${i}"><small>${l.d}</small><b>${l.s[0].replace(', Анна', '')}</b><span>${l.t}</span></div>`).join('');
+const render = () => {
+  $('ib').innerHTML = L.map((l, i) => `<div class="it ${i === cur ? 'on' : ''}" data-i="${i}"><i>Э</i><div><b>${l.s[ab]}</b><span>${l.pre}</span></div><em>${l.d}</em></div>`).join('');
+  document.querySelectorAll('.fs[data-i]').forEach(f => f.classList.toggle('on', +f.dataset.i === cur));
+  const l = L[cur]; $('subj').textContent = l.s[ab];
+  $('em').className = 'em' + (mob ? ' mob' : ''); $('em').innerHTML = `<div class="eh">ЭкоДом<span>${l.d}</span></div>${l.b}<div class="ef">Вы получили это письмо, потому что сделали заказ в ЭкоДом · <u>Отписаться</u></div>`;
+  $('mx').innerHTML = `<div><b>${l.m[0] + (ab ? 4 : 0)}%</b>открытий</div><div><b>${l.m[1]}%</b>кликов</div><div><b>${l.m[2]}</b>заказов из письма</div>`;
+  document.querySelectorAll('[data-i]').forEach(e => e.onclick = () => { cur = +e.dataset.i; render(); });
+};
+[['seg', v => mob = v], ['ab', v => ab = v]].forEach(([id, set]) => $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); set(+b.dataset.v); render(); });
+render();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

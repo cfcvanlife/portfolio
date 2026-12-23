@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-офис для фрилансера под ключ — Pavel Andreev</title>
+<meta name="description" content="Заказы, калькулятор цены, отклики, производство роликов и текстов, бухгалтерия — в одном окне. Реальный проект автора.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#6366f1;--a2:#06b6d4;--c1:#1e1b4b;--c2:#0e3a4a;--c3:#3b0764}
+.win{display:grid;grid-template-columns:220px 1fr;height:640px;border-radius:24px;overflow:hidden;background:#11131c;border:1px solid #ffffff14;box-shadow:0 60px 120px -50px #000}
+.nav2{background:#0c0e15;padding:16px 10px;display:flex;flex-direction:column;gap:4px}
+.nav2 .lg{display:flex;gap:10px;align-items:center;font:800 15px var(--display);padding:4px 10px 18px;color:#fff}
+.nav2 .lg i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--a),var(--a2))}
+.nav2 button{display:flex;gap:10px;align-items:center;border:0;background:none;color:#9aa3b8;font:700 14px var(--font);padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left}
+.nav2 button.on{background:#6366f126;color:#fff}.nav2 button:hover{color:#fff}
+.nav2 .foot{margin-top:auto;font-size:12px;color:#6b7280;padding:10px}
+.body2{padding:22px;overflow:auto;min-width:0}
+.body2 h3{margin:0 0 4px;font:800 20px var(--font);letter-spacing:0;color:#fff}
+.body2 .sub{font-size:13.5px;color:#9aa3b8;margin-bottom:16px}
+.tabp{display:none;animation:bpop .35s}.tabp.on{display:block}
+.kan{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.col{background:#181b26;border-radius:14px;padding:10px;min-height:380px}
+.col h5{margin:2px 4px 10px;font:800 12.5px var(--font);color:#9aa3b8;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.tk{background:#222636;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13.5px;cursor:grab;border:1px solid #ffffff0d;transition:transform .2s,border-color .2s}
+.tk:hover{transform:translateY(-2px);border-color:#6366f166}
+.tk b{display:block;color:#fff;margin-bottom:4px}.tk span{font-size:12px;color:#9aa3b8}
+.tk .pr{float:right;color:#34d399;font-weight:800}
+.calc{display:grid;grid-template-columns:1fr 260px;gap:16px}
+.calc label{display:block;font-size:13px;color:#9aa3b8;font-weight:700;margin:0 0 6px}
+.calc select,.calc input[type=range]{width:100%}
+.calc select{background:#181b26;color:#fff;border:1px solid #ffffff1a;border-radius:10px;padding:10px;font:600 14px var(--font)}
+.calc .g2{display:grid;gap:16px}
+.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{border:1px solid #ffffff1a;background:#181b26;color:#cbd5e1;border-radius:10px;padding:8px 12px;font:700 13px var(--font);cursor:pointer}.seg2 button.on{background:var(--a);color:#fff;border-color:var(--a)}
+.tot{background:linear-gradient(135deg,#6366f1,#06b6d4);border-radius:18px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.tot b{font:800 42px/1 var(--display)}.tot small{opacity:.85;margin-top:8px;display:block;font-size:13px;line-height:1.5}
+.order{background:#181b26;border-radius:14px;padding:14px;font-size:14px;color:#cbd5e1;margin-bottom:12px;border-left:3px solid var(--a2)}
+.draft{background:#181b26;border-radius:14px;padding:16px;font-size:14.5px;line-height:1.6;color:#e2e8f0;min-height:190px;white-space:pre-line}
+.draft .cur{display:inline-block;width:2px;height:16px;background:var(--a2);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.pipe{display:grid;gap:10px}
+.pp{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;background:#181b26;border-radius:12px;padding:12px}
+.pp i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;background:#222636}
+.pp b{color:#fff;font-size:14px;display:block}.pp span{font-size:12px;color:#9aa3b8}
+.pp .bar{width:120px;height:8px}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.money div{background:#181b26;border-radius:14px;padding:14px}.money small{color:#9aa3b8;font-size:12px}.money b{display:block;font:800 22px var(--display);color:#fff}
+.mbars{display:flex;align-items:flex-end;gap:10px;height:170px;background:#181b26;border-radius:14px;padding:16px}
+.mbars div{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%;position:relative}
+.mbars i{flex:1;border-radius:6px 6px 2px 2px;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.mbars em{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:11px;color:#9aa3b8;font-style:normal}
+.tabp.on .mbars i{height:var(--h)}
+.row6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.before{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.before span{padding:7px 12px;border-radius:10px;background:#ffffff0d;font-size:13.5px;text-decoration:line-through;opacity:.7}
+@media (max-width:1000px){.win{grid-template-columns:1fr;height:auto}.nav2{flex-direction:row;overflow-x:auto;padding:8px}.nav2 .lg,.nav2 .foot{display:none}.nav2 button{flex:none}
+  .kan{grid-template-columns:repeat(2,1fr)}.col{min-height:0}.calc{grid-template-columns:1fr}.row6{grid-template-columns:1fr}.money{grid-template-columns:1fr 1fr 1fr}.money b{font-size:16px}.pp .bar{width:70px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ИИ-офис для фрилансера под ключ — Pavel Andreev">
+<meta property="og:description" content="Заказы, калькулятор цены, отклики, производство роликов и текстов, бухгалтерия — в одном окне. Реальный проект автора.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1604933762023-7213af7ff7a7?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body class="dark">
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🧠 ИИ-офис</span><span class="chip">Пример 19 · реальный проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Реальный проект · я в нём работаю каждый день</span>
+    <h1 class="split">Весь фриланс — в одном окне</h1>
+    <p class="lead reveal">Заказы в чатах, цены в таблицах, отклики в заметках, ролики в пяти сервисах, деньги «где-то в голове». Я собрал себе ИИ-офис D.A.R., где всё это в одном месте, — и делаю такой же под ваш процесс.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><span data-count="6">6</span> → 1</b><span>сервисов в одно окно</span></div>
+      <div class="kpi"><b><span data-count="30">30</span> с</b><span>черновик отклика</span></div>
+      <div class="kpi"><b>1</b><span>цена на один заказ — всегда одинаковая</span></div>
+      <div class="kpi"><b>0</b><span>потерянных заявок</span></div>
+    </div>
+    <div class="before reveal"><span>Заметки</span><span>Excel</span><span>5 чатов</span><span>Блокнот откликов</span><span>Сервисы видео</span><span>Учёт в голове</span></div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1604933762023-7213af7ff7a7?auto=format&fit=crop&w=900&q=70" alt="Рабочее место фрилансера" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Загляните внутрь</span><h2 class="split">Пять разделов офиса — нажимайте</h2></div><p>Это макет моего рабочего офиса с демо-данными. Калькулятор считает по-настоящему.</p></div>
+  <div class="win reveal">
+    <nav class="nav2" id="nav"><div class="lg"><i>D</i>D.A.R. офис</div>
+      <button class="on" data-t="orders">📋 Заказы</button><button data-t="calc">🧮 Калькулятор</button><button data-t="bids">✍️ Отклики</button><button data-t="studio">🎬 Студия</button><button data-t="money">💰 Бухгалтерия</button>
+      <div class="foot">Всё хранится у вас на компьютере</div></nav>
+    <div class="body2">
+      <div class="tabp on" id="orders"><h3>Заказы</h3><div class="sub">От заявки до оплаты — со сроками. Перетаскивайте карточки между колонками.</div>
+        <div class="kan" id="kan"></div></div>
+      <div class="tabp" id="calc"><h3>Калькулятор цены</h3><div class="sub">Правила цены записаны один раз — один и тот же заказ всегда стоит одинаково.</div>
+        <div class="calc"><div class="g2">
+          <div><label>Тип работы</label><select id="ctype"><option value="40">Лендинг</option><option value="120">Сайт под ключ</option><option value="25">Telegram-бот (простой)</option><option value="15">Ролик до 60 с</option><option value="8">Текст / пост</option></select></div>
+          <div><label>Объём: <b id="vlab" style="color:#fff">3</b> <span id="vunit">блока</span></label><input type="range" id="vol" min="1" max="10" value="3"></div>
+          <div><label>Срочность</label><div class="seg2" id="urg"><button data-k="1" class="on">Обычно</button><button data-k="1.3">Быстро</button><button data-k="1.6">Срочно</button></div></div>
+          <div><label>Правки</label><div class="seg2" id="rev"><button data-k="0" class="on">2 круга</button><button data-k="0.15">5 кругов</button><button data-k="0.3">Без лимита</button></div></div>
+        </div><div class="tot"><small>Цена для клиента</small><b id="price">$0</b><small id="why"></small></div></div></div>
+      <div class="tabp" id="bids"><h3>Отклики</h3><div class="sub">ИИ пишет черновик по описанию заказа и моему профилю. Финальный текст проверяю я.</div>
+        <div class="order"><b style="color:#fff">Заказ с биржи:</b> «Нужен сайт для кофейни: меню, бронь столика, карта. Бюджет до $300, срок 2 недели.»</div>
+        <button class="btn" id="gen" style="margin-bottom:12px">✨ Написать черновик</button><div class="draft" id="draft"><span style="opacity:.5">Нажмите кнопку — черновик появится здесь</span></div></div>
+      <div class="tabp" id="studio"><h3>Студия роликов и текстов</h3><div class="sub">Каждый ролик привязан к заказу: от идеи до готового файла.</div>
+        <div class="pipe" id="pipe"></div></div>
+      <div class="tabp" id="money"><h3>Бухгалтерия</h3><div class="sub">Доходы и расходы по месяцам, кто оплатил и кто ещё должен.</div>
+        <div class="money"><div><small>Получено за месяц</small><b>$1 240</b></div><div><small>Ждёт оплаты</small><b style="color:#fbbf24">$320</b></div><div><small>Расходы</small><b style="color:#f87171">$86</b></div></div>
+        <div class="mbars" id="mb"></div><div style="display:flex;gap:16px;font-size:12px;color:#9aa3b8;margin-top:26px"><span>🟦 доход</span><span>🟥 расходы</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы получаете</span><h2 class="split">Офис под ваш процесс, а не шаблон</h2></div></div>
+  <div class="row6" data-stagger>
+    <div class="card"><div class="ico">🗺</div><h3 style="font:800 18px var(--font);letter-spacing:0">Разбор вашей работы</h3><p class="muted" style="margin:0">Как вы сейчас получаете заказы, считаете и сдаёте — и где теряете время.</p></div>
+    <div class="card"><div class="ico">🧩</div><h3 style="font:800 18px var(--font);letter-spacing:0">Только нужные модули</h3><p class="muted" style="margin:0">Дизайнеру — портфолио и правки, монтажёру — студия роликов, копирайтеру — тексты.</p></div>
+    <div class="card"><div class="ico">🔒</div><h3 style="font:800 18px var(--font);letter-spacing:0">Данные у вас</h3><p class="muted" style="margin:0">Офис работает на вашем компьютере. Никаких подписок на чужие сервисы.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хотите такой же офис?</h2><p>ИИ-офис для фрилансера — от $150 и от 10 дней. Начнём с разбора вашей работы — бесплатно.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Реальный проект автора, на странице — макет с демо-данными. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+document.getElementById('nav').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.tabp').forEach(p => p.classList.toggle('on', p.id === b.dataset.t)); };
+// канбан с перетаскиванием
+const K = {'Новые': [['Сайт кофейни', 'биржа · до 20.12', '$280'], ['Бот записи', 'Telegram · срочно', '$90']], 'В работе': [['Ролик для салона', 'сдать завтра', '$45'], ['SEO-аудит', '3 дня', '$60']],
+  'На проверке': [['Лендинг фитнеса', 'правки: 1 круг', '$180']], 'Оплачено': [['Меню QR', 'оплачено 12.12', '$40'], ['Тексты 10 шт', 'оплачено 10.12', '$70']]};
+$('kan').innerHTML = Object.entries(K).map(([h, l]) => `<div class="col" data-c><h5>${h}<span>${l.length}</span></h5>${l.map(([a, s, p]) => `<div class="tk" draggable="true"><span class="pr">${p}</span><b>${a}</b><span>${s}</span></div>`).join('')}</div>`).join('');
+let drag; $('kan').addEventListener('dragstart', e => { drag = e.target.closest('.tk'); });
+$('kan').addEventListener('dragover', e => { if (e.target.closest('.col')) e.preventDefault(); });
+$('kan').addEventListener('drop', e => { const col = e.target.closest('.col'); if (col && drag) { col.append(drag); document.querySelectorAll('.col').forEach(c => c.querySelector('h5 span').textContent = c.querySelectorAll('.tk').length); } });
+// калькулятор
+const UNIT = {40: ['блок', 'блока', 'блоков', 12], 120: ['страница', 'страницы', 'страниц', 30], 25: ['сценарий', 'сценария', 'сценариев', 10], 15: ['ролик', 'ролика', 'роликов', 15], 8: ['текст', 'текста', 'текстов', 8]};
+const plural = (n, [a, b, c]) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
+let urg = 1, rev = 0, shown = 0;
+const calc = () => {
+  const base = +$('ctype').value, v = +$('vol').value, u = UNIT[base], per = u[3];
+  const sum = Math.round((base + (v - 1) * per) * urg * (1 + rev) / 5) * 5;
+  $('vlab').textContent = v; $('vunit').textContent = plural(v, u);
+  $('why').innerHTML = `база $${base} + ${v - 1} × $${per}${urg > 1 ? `<br>срочность ×${urg}` : ''}${rev ? `<br>правки +${rev * 100}%` : ''}`;
+  const from = shown, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 400); shown = Math.round(from + (sum - from) * k); $('price').textContent = '$' + shown; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+};
+$('ctype').onchange = $('vol').oninput = calc;
+[['urg', v => urg = v], ['rev', v => rev = v]].forEach(([id, set]) => $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); set(+b.dataset.k); calc(); });
+calc();
+// отклик печатается
+const DRAFT = 'Здравствуйте! Сделаю сайт для кофейни под ваш бюджет — $280, за 10 дней.\n\nЧто будет:\n• меню с фото и ценами, которое вы правите сами;\n• бронь столика с уведомлением вам в Telegram;\n• карта и кнопка «позвонить» — удобно с телефона.\n\nПохожая работа: пример 07 (QR-меню) и 01 (сайт клиники) в портфолио.\nМогу начать завтра. Подскажите, есть ли у вас логотип и фото зала?';
+let typing; $('gen').onclick = () => { clearInterval(typing); let i = 0; $('draft').innerHTML = '<span class="cur"></span>';
+  typing = setInterval(() => { i += 2; $('draft').innerHTML = DRAFT.slice(0, i).replace(/</g, '&lt;') + '<span class="cur"></span>'; if (i >= DRAFT.length) { clearInterval(typing); toast('Черновик готов — осталось проверить'); } }, 18); };
+// студия
+const PIPE = [['💡', 'Идея и сценарий', 'ИИ-черновик, правка вручную', 100], ['🎙', 'Озвучка', 'нейроголос', 100], ['🎞', 'Монтаж', 'шаблон + субтитры', 70], ['✅', 'Проверка и сдача', 'ссылка клиенту', 0]];
+$('pipe').innerHTML = '<div class="order" style="margin:0"><b style="color:#fff">Ролик для салона «Лаванда»</b> · 30 секунд · заказ №14</div>' + PIPE.map(([i, a, s, p]) => `<div class="pp"><i>${i}</i><div><b>${a}</b><span>${s}</span></div><div class="bar"><i data-w="${p}%"></i></div></div>`).join('');
+// бухгалтерия
+const M = [['июл', 620, 40], ['авг', 780, 55], ['сен', 910, 60], ['окт', 1050, 70], ['ноя', 980, 64], ['дек', 1240, 86]];
+$('mb').innerHTML = M.map(([m, a, b]) => `<div><i style="--h:${a / 13}%;background:linear-gradient(180deg,#6366f1,#06b6d4)" title="доход $${a}"></i><i style="--h:${b / 13}%;background:#f87171" title="расходы $${b}"></i><em>${m}</em></div>`).join('');
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

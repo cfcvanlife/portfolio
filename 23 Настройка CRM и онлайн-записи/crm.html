@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM и онлайн-запись для салона — Pavel Andreev</title>
+<meta name="description" content="Онлайн-запись, воронка, карточка клиента и напоминания — живой макет CRM для салона красоты.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#8b5cf6;--a2:#ec4899;--c1:#ede9fe;--c2:#fce7f3;--c3:#f5f3ff}
+.crm{display:grid;grid-template-columns:340px 1fr;gap:18px}
+.bk{display:grid;gap:14px;align-content:start}
+.bk h4{margin:0;font:800 13px var(--font);text-transform:uppercase;letter-spacing:.08em;opacity:.6}
+.ms{display:flex;gap:10px}
+.ms button,.sv button,.sl button{border:1.5px solid var(--line);background:var(--card-solid,#fff);border-radius:14px;cursor:pointer;font:700 13.5px var(--font);color:inherit;transition:.2s}
+.ms button{flex:1;padding:10px 6px;display:grid;justify-items:center;gap:4px}
+.ms img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.sv{display:flex;flex-wrap:wrap;gap:8px}.sv button{padding:8px 12px}
+.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sl button{padding:9px 0}
+.sl button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.on{border-color:var(--a)!important;background:color-mix(in srgb,var(--a) 14%,#fff)!important}
+.board{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:10px}
+.colm{background:color-mix(in srgb,var(--a) 6%,transparent);border-radius:18px;padding:10px;min-height:330px}
+.colm h5{margin:2px 4px 10px;font:800 12.5px var(--font);display:flex;justify-content:space-between;opacity:.8}
+.cc{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13px;cursor:pointer;border:1.5px solid transparent;box-shadow:0 6px 16px -10px #0004;transition:.25s;color:#17142a}
+.cc:hover{border-color:var(--a)}.cc b{display:block}.cc span{color:#6b7280;font-size:12px}
+.cc.new{animation:bpop .5s;border-color:var(--a2)}
+.drawer{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tl2{display:grid;gap:10px}
+.tl2 div{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.tl2 i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#0000000d}
+.tl2 .done i{background:#16a34a;color:#fff}
+.sms{background:#e9e9eb;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:13.5px;line-height:1.45;color:#111;margin-top:6px}
+@media (max-width:1000px){.crm,.drawer{grid-template-columns:1fr}.board{grid-template-columns:repeat(4,minmax(140px,1fr))}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="CRM и онлайн-запись для салона — Pavel Andreev">
+<meta property="og:description" content="Онлайн-запись, воронка, карточка клиента и напоминания — живой макет CRM для салона красоты.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🗂 CRM и онлайн-запись</span><span class="chip">Пример 23 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Салон красоты «Лаванда» · демо-проект</span>
+    <h1 class="split">Клиентка записалась сама — CRM помнит всё остальное</h1>
+    <p class="lead reveal">Онлайн-запись без звонков, воронка от заявки до повторного визита, карточка с историей и предпочтениями, напоминания за сутки и за час. Администратор не держит салон в голове и в тетрадке.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>24/7</b><span>запись без администратора</span></div>
+      <div class="kpi"><b>2</b><span>напоминания до визита</span></div>
+      <div class="kpi"><b>1</b><span>карточка — вся история клиента</span></div>
+      <div class="kpi"><b>4</b><span>этапа воронки</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=900&q=70" alt="Салон красоты" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Запишитесь — и найдите себя в CRM</h2></div><p>Слева то, что видит клиентка. Справа — то, что видит салон. Нажмите на любую карточку.</p></div>
+  <div class="crm reveal">
+    <div class="card bk">
+      <b style="font-size:18px">💜 Запись в «Лаванду»</b>
+      <h4>Мастер</h4><div class="ms" id="ms"></div>
+      <h4>Услуга</h4><div class="sv" id="sv"></div>
+      <h4>Завтра, время</h4><div class="sl" id="sl"></div>
+      <button class="btn" id="go">Записаться</button>
+    </div>
+    <div class="scroll"><div class="board" id="board"></div></div>
+  </div>
+  <div class="drawer reveal" id="dr"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что я настраиваю</span><h2 class="split">Под ключ за 5 дней</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Выбор CRM под салон</h3><p>Bitrix24, amoCRM, YClients или Altegio — по вашему бюджету и привычкам.</p></div></div>
+    <div class="step card"><div><h3>Онлайн-запись</h3><p>Кнопка на сайте, в Instagram и Google Картах. Свободные окна — из графика мастеров.</p></div></div>
+    <div class="step card"><div><h3>Воронка и карточка</h3><p>Этапы от заявки до повтора, поля: аллергии, любимый мастер, история визитов.</p></div></div>
+    <div class="step card"><div><h3>Напоминания и обучение</h3><p>SMS или мессенджер за 24 ч и за 1 ч. Час обучения администраторов + инструкция.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Наведём порядок в записях?</h2><p>Настройка CRM и онлайн-записи — от $100 и от 5 дней. Перенесу текущую базу клиентов.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), U = 'https://images.unsplash.com/photo-';
+const M = [['Анна', '1580618672591-eb180b1a973f'], ['Мария', '1634449571010-02389ed0f9b0'], ['Елена', '1605497788044-5a32c7078486']];
+const S = [['Стрижка', 45], ['Окрашивание', 120], ['Маникюр', 60], ['Брови', 30]];
+const T = ['10:00', '11:30', '13:00', '14:30', '16:00', '17:30', '19:00', '20:00'], BUSY = {Анна: ['11:30', '16:00'], Мария: ['10:00', '13:00', '19:00'], Елена: ['14:30']};
+const STAGES = ['Заявка', 'Записан', 'Пришёл', 'Повторный визит'];
+const C = [
+  {n: 'Наталья К.', s: 'Окрашивание', m: 'Мария', t: 'сегодня 12:00', st: 1, v: 6, note: 'Любит холодные оттенки'},
+  {n: 'Ирина П.', s: 'Маникюр', m: 'Елена', t: 'вчера', st: 2, v: 2, note: 'Аллергия на акрил ⚠️'},
+  {n: 'Алина Р.', s: 'Стрижка', m: 'Анна', t: 'вопрос в Instagram', st: 0, v: 0, note: 'Спрашивала цену каре'},
+  {n: 'Виктория Д.', s: 'Брови', m: 'Анна', t: '5 недель назад', st: 3, v: 11, note: 'Постоянная, скидка 10%'}];
+let m = 'Анна', sv = 'Стрижка', tm = null;
+const pick = (box, arr, cur, fn) => { $(box).innerHTML = arr; [...$(box).children].forEach(b => b.onclick = () => { if (b.disabled) return; [...$(box).children].forEach(x => x.classList.remove('on')); b.classList.add('on'); fn(b.dataset.v); }); };
+const slots = () => pick('sl', T.map(t => `<button data-v="${t}" ${BUSY[m].includes(t) ? 'disabled' : ''} class="${t === tm ? 'on' : ''}">${t}</button>`).join(''), tm, v => tm = v);
+pick('ms', M.map(([n, p]) => `<button data-v="${n}" class="${n === m ? 'on' : ''}"><img src="${U + p}?auto=format&fit=crop&w=120&h=120&q=70" alt="">${n}</button>`).join(''), m, v => { m = v; if (BUSY[m].includes(tm)) tm = null; slots(); });
+pick('sv', S.map(([n, d]) => `<button data-v="${n}" class="${n === sv ? 'on' : ''}">${n} · ${d} мин</button>`).join(''), sv, v => sv = v);
+slots();
+const board = (hl) => { $('board').innerHTML = STAGES.map((h, i) => { const l = C.filter(c => c.st === i); return `<div class="colm"><h5>${h}<span>${l.length}</span></h5>${l.map(c => `<div class="cc ${c === hl ? 'new' : ''}" data-i="${C.indexOf(c)}"><b>${c.n}</b><span>${c.s} · ${c.m}<br>${c.t}</span></div>`).join('')}</div>`; }).join('');
+  $('board').querySelectorAll('.cc').forEach(e => e.onclick = () => card(C[e.dataset.i])); };
+const card = (c, go = 1) => {
+  const r = c.st >= 1, sent = c.st >= 2;
+  $('dr').innerHTML = `<div class="card"><span class="eyebrow">Карточка клиента</span><h3 style="font:800 24px var(--display);margin:6px 0 10px">${c.n}</h3>
+    <table class="t"><tbody><tr><td>Телефон</td><td>+373 6• ••• ${100 + C.indexOf(c) * 37}</td></tr><tr><td>Любимый мастер</td><td>${c.m}</td></tr><tr><td>Визитов</td><td>${c.v}</td></tr><tr><td>Заметка</td><td>${c.note}</td></tr><tr><td>Этап</td><td><span class="pill info">${STAGES[c.st]}</span></td></tr></tbody></table></div>
+    <div class="card"><span class="eyebrow">Напоминания</span><div class="tl2" style="margin-top:12px">
+      <div class="${r ? 'done' : ''}"><i>${r ? '✓' : '1'}</i><span>Подтверждение записи</span><small>сразу</small></div>
+      <div class="${sent ? 'done' : ''}"><i>${sent ? '✓' : '2'}</i><span>Напоминание за 24 ч</span><small>SMS</small></div>
+      <div class="${sent ? 'done' : ''}"><i>${sent ? '✓' : '3'}</i><span>Напоминание за 1 ч</span><small>Telegram</small></div>
+      <div class="${c.st === 3 ? 'done' : ''}"><i>${c.st === 3 ? '✓' : '4'}</i><span>«Пора освежить?» через 5 недель</span><small>авто</small></div></div>
+      ${r ? `<div class="sms">Лаванда: ${c.n.split(' ')[0]}, ждём вас ${c.t} на «${c.s}» к мастеру ${c.m}. Ответьте 1 — подтвердить, 2 — перенести.</div>` : `<p class="muted">Клиент ещё не записан — CRM напомнит администратору перезвонить.</p>`}
+      ${c.st === 1 ? '<button class="btn" id="adv" style="margin-top:12px">⏩ Перемотать до визита</button>' : ''}</div>`;
+  if (go) $('dr').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  if ($('adv')) $('adv').onclick = () => { c.st = 2; c.v++; c.t = 'пришла вовремя ✓'; board(c); card(c); toast('Напоминания ушли — клиентка пришла. Через 5 недель CRM предложит повтор'); };
+};
+$('go').onclick = () => { if (!tm) { toast('Выберите время'); return; }
+  const c = {n: 'Вы (демо)', s: sv, m, t: 'завтра ' + tm, st: 1, v: 0, note: 'Новая клиентка, пришла с сайта'}; C.push(c); BUSY[m].push(tm); tm = null; slots(); board(c); card(c);
+  toast('Запись в CRM, окно у мастера занято, подтверждение отправлено'); };
+board(); card(C[0], 0);
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

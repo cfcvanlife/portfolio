@@ -1,0 +1,15 @@
+{
+ "urls": [
+  "https://books.toscrape.com/catalogue/page-1.html",
+  "https://books.toscrape.com/catalogue/page-2.html"
+ ],
+ "item": ".product_pod",
+ "fields": {
+  "название": "h3 a@title",
+  "цена": ".price_color",
+  "наличие": ".availability",
+  "ссылка": "h3 a@href"
+ },
+ "pause": 2,
+ "out": "результат.csv"
+}

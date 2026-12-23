@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Услуги и цены — стоматология «Белая улыбка»</title><meta name="description" content="Цены стоматологии «Белая улыбка» в Кишинёве: лечение, гигиена, отбеливание, имплантация, детская стоматология. Калькулятор стоимости.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="style.css"></head><body><div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+<div id="progress"></div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><i>✦</i>Белая улыбка</a>
+  <div class="links"><a href="index.html">Главная</a><a class="on" href="uslugi.html">Услуги и цены</a><a href="vrachi.html">Врачи</a><a href="kontakty.html">Контакты</a><a class="btn" href="kontakty.html#book" data-magnet>Записаться</a></div>
+  <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+
+<header class="page-hero"><div class="blobs"><span></span><span></span><span></span></div><div class="wrap">
+  <span class="eyebrow reveal">Прозрачные цены</span>
+  <h1 class="split">Услуги и цены</h1>
+  <p class="lead reveal muted" style="max-width:560px;font-size:19px">Цена в плане лечения не меняется. Отметьте услуги справа — калькулятор посчитает сумму и рассрочку.</p>
+</div></header>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="tabs reveal" role="tablist"></div>
+  <div class="price-wrap">
+    <div class="price-list" id="list"></div>
+    <aside class="calc reveal right">
+      <span class="eyebrow" style="margin:0">Калькулятор</span>
+      <div id="picked" class="muted">Отметьте услуги в списке</div>
+      <output id="sum">0 лей</output>
+      <small class="muted" id="month">рассрочка 0% на 6 месяцев — 0 лей / мес</small>
+      <a class="btn" href="kontakty.html#book" style="justify-content:center">Записаться с этим планом</a>
+    </aside>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div><b>Белая улыбка</b><br>ул. Пушкина 24, Кишинёв · <a href="tel:+37322000000">+373 22 000 000</a></div><div>© 2026 · демо-проект D.A.R.</div></div></footer>
+<script src="kit.js"></script>
+<script>
+const P={
+ 'Лечение':[['Осмотр и план лечения','с 3D-снимком',0],['Лечение кариеса','пломба светового отверждения',600],['Лечение каналов','1 канал, микроскоп',1400],['Удаление зуба','простое',500]],
+ 'Гигиена':[['Профчистка Air Flow','налёт, камень, полировка',750],['Фторирование','укрепление эмали',300],['Гигиена для брекетов','спецпрограмма',900]],
+ 'Эстетика':[['Отбеливание ZOOM 4','до 8 тонов, 1 визит',2400],['Винир керамический','1 зуб',6500],['Реставрация зуба','художественная',1500]],
+ 'Имплантация':[['Имплант Osstem под ключ','с коронкой',9900],['Имплант Straumann под ключ','пожизненная гарантия',15900],['Синус-лифтинг','закрытый',4500]],
+ 'Детям':[['Осмотр ребёнка','игровая адаптация',0],['Лечение молочного зуба','без боли, мультики',450],['Герметизация фиссур','1 зуб',250]]};
+const tabs=document.querySelector('.tabs'),list=document.getElementById('list'),picked=new Map();
+const lei=n=>n?n.toLocaleString('ru-RU')+' лей':'бесплатно';
+function show(cat){
+  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent===cat));
+  list.innerHTML=P[cat].map(([n,s,p],i)=>`<label class="pr" style="animation-delay:${i*60}ms"><span style="display:flex;gap:14px;align-items:center"><input type="checkbox" data-n="${n}" data-p="${p}" ${picked.has(n)?'checked':''} style="width:20px;height:20px;accent-color:var(--a)"><span>${n}<small>${s}</small></span></span><b>${lei(p)}</b></label>`).join('');
+}
+Object.keys(P).forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('role','tab');b.onclick=()=>show(c);tabs.append(b);});
+list.addEventListener('change',e=>{const t=e.target;t.checked?picked.set(t.dataset.n,+t.dataset.p):picked.delete(t.dataset.n);
+  const s=[...picked.values()].reduce((a,b)=>a+b,0);
+  document.getElementById('sum').textContent=s.toLocaleString('ru-RU')+' лей';
+  document.getElementById('month').textContent='рассрочка 0% на 6 месяцев — '+Math.ceil(s/6).toLocaleString('ru-RU')+' лей / мес';
+  document.getElementById('picked').textContent=picked.size?[...picked.keys()].join(' · '):'Отметьте услуги в списке';});
+show('Лечение');
+</script>
+</body></html>

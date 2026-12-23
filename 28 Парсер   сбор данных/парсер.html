@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Парсер каталога: сайт → таблица за минуту — Pavel Andreev</title>
+<meta name="description" content="Парсер собирает название, цену и наличие с каждой страницы каталога и отдаёт готовую таблицу. Настоящие данные с учебного сайта books.toscrape.com.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0d9488;--a2:#6366f1;--c1:#ccfbf1;--c2:#e0e7ff;--c3:#f0fdfa}
+.pz{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+.br{background:#fff;color:#333;border-radius:18px;overflow:hidden;border:1px solid #0000001a;box-shadow:0 30px 60px -36px #0005}
+.br .ad{display:flex;gap:8px;align-items:center;padding:9px 12px;background:#f1f3f4;font-size:12.5px}
+.br .ad i{width:10px;height:10px;border-radius:50%;background:#ff5f57;font-style:normal}.br .ad span{flex:1;background:#fff;border-radius:99px;padding:5px 12px;color:#555}
+.br .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px;height:420px;overflow:hidden;align-content:start}
+.bk{border:1px solid #eee;border-radius:8px;padding:8px;font-size:10.5px;position:relative;transition:.2s}
+.bk .cv{height:62px;border-radius:4px;margin-bottom:6px;background:linear-gradient(135deg,var(--h1),var(--h2))}
+.bk b{display:block;height:28px;overflow:hidden;line-height:1.3}.bk .p{color:#0d9488;font-weight:800}
+.bk.hit{outline:3px solid #6366f1;outline-offset:1px;transform:scale(1.04);z-index:2}
+.bk.done{opacity:.45}
+.bk.hit::after{content:"title · price · stock";position:absolute;left:0;right:0;bottom:-20px;text-align:center;font:700 9.5px ui-monospace,monospace;color:#6366f1}
+.tbx{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:160px;font:500 14px var(--font);padding:10px 14px;border-radius:12px;border:1.5px solid #0000001f}
+.tools select{font:600 14px var(--font);padding:10px;border-radius:12px;border:1.5px solid #0000001f;background:#fff}
+.dt{background:#fff;color:#222;border-radius:18px;border:1px solid #0000001a;max-height:360px;overflow:auto}
+.dt table{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{position:sticky;top:0;background:#f8fafc;text-align:left;padding:9px 10px;font-size:11.5px;color:#64748b;cursor:pointer;border-bottom:1px solid #e5e7eb}
+.dt td{padding:8px 10px;border-bottom:1px solid #f1f5f9}.dt tr.nw td{animation:hl 1.2s}
+@keyframes hl{0%{background:#ccfbf1}}
+.dt td:nth-child(1){max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist{display:flex;align-items:flex-end;gap:6px;height:120px;padding:10px 4px 22px;position:relative}
+.hist div{flex:1;background:linear-gradient(180deg,var(--a),var(--a2));border-radius:6px 6px 2px 2px;position:relative;transition:height .8s;min-height:2px}
+.hist em{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:600 10.5px var(--font);font-style:normal;opacity:.6;white-space:nowrap}
+.hist span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat3 div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.stat3 b{display:block;font:800 26px var(--display);color:var(--a)}.stat3 span{font-size:12.5px;opacity:.75}
+.c2>*,.pz>*{min-width:0}
+@media (max-width:600px){.stat3 b{font-size:17px}.stat3 div{padding:10px}}
+@media (max-width:950px){.pz{grid-template-columns:minmax(0,1fr)}.br .pg{grid-template-columns:repeat(3,1fr);height:330px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Парсер каталога: сайт → таблица за минуту — Pavel Andreev">
+<meta property="og:description" content="Парсер собирает название, цену и наличие с каждой страницы каталога и отдаёт готовую таблицу. Настоящие данные с учебного сайта books.toscrape.com.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🕷 Парсер / сбор данных</span><span class="chip">Пример 28 · настоящие данные</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Каталог книжного магазина · учебный сайт books.toscrape.com</span>
+    <h1 class="split">Сайт → аккуратная таблица. Без копипаста</h1>
+    <p class="lead reveal">Нужно собрать цены конкурентов, каталог поставщика или список товаров? Парсер проходит все страницы, берёт название, цену и наличие и отдаёт таблицу Excel/CSV. Ниже — настоящий результат запуска на учебном сайте, созданном специально для парсинга.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b data-count="40">40</b><span>книг собрано, 2 страницы</span></div>
+      <div class="kpi"><b>1 клик</b><span>запуск — дальше всё сам</span></div>
+      <div class="kpi"><b>0</b><span>ошибок и пропусков</span></div>
+      <div class="kpi"><b>CSV</b><span>открывается в Excel и Google</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&w=900&q=70" alt="Книги на полке" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Запустите</span><h2 class="split">Смотрите, как парсер читает страницу</h2></div><button class="btn" id="run">▶ Запустить парсер</button></div>
+  <div class="pz reveal">
+    <div class="br"><div class="ad"><i></i><span id="url">books.toscrape.com/catalogue/page-1.html</span></div><div class="pg" id="pg"></div></div>
+    <div class="tbx">
+      <div class="tools"><input id="q" placeholder="🔍 Поиск по названию…"><select id="so"><option value="">Порядок сайта</option><option value="pa">Цена ↑</option><option value="pd">Цена ↓</option><option value="t">Название А→Я</option></select></div>
+      <div class="dt"><table><thead><tr><th>Название</th><th>Цена</th><th>Наличие</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="row" style="font-size:13px"><span id="cnt">0 строк</span><a class="btn ghost" href="код/результат.csv" download style="padding:9px 16px">⬇ результат.csv</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c2">
+    <div class="card reveal"><span class="eyebrow">Что видно из данных</span><div class="stat3" id="st" style="margin:12px 0 18px"></div><b style="font-size:14px">Сколько книг в каждом ценовом диапазоне, £</b><div class="hist" id="hist"></div></div>
+    <div class="card reveal"><span class="eyebrow">Честно и безопасно</span>
+      <table class="t" style="margin-top:8px"><tbody>
+        <tr><td>✅ Только открытые данные</td><td>без логинов и личной информации</td></tr>
+        <tr><td>🐢 Вежливая скорость</td><td>паузы между запросами, сайт не нагружается</td></tr>
+        <tr><td>🔁 Запуск по расписанию</td><td>каждый день — свежие цены</td></tr>
+        <tr><td>🔔 Изменения</td><td>цена упала у конкурента — сообщение в Telegram</td></tr>
+      </tbody></table>
+      <p style="margin:14px 0 0">📎 Код: <a href="код/parser.py">parser.py</a> · <a href="код/README.md">инструкция</a></p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Какие данные собрать для вас?</h2><p>Парсер / сбор данных — от $30 и от 3 дней. Пришлите ссылку — скажу, что можно собрать.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Данные — с учебного сайта books.toscrape.com, созданного для практики парсинга. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const D = [["A Light in the Attic", 51.77, "In stock"], ["Tipping the Velvet", 53.74, "In stock"], ["Soumission", 50.1, "In stock"], ["Sharp Objects", 47.82, "In stock"], ["Sapiens: A Brief History of Humankind", 54.23, "In stock"], ["The Requiem Red", 22.65, "In stock"], ["The Dirty Little Secrets of Getting Your Dream Job", 33.34, "In stock"], ["The Coming Woman: A Novel Based on the Life of the Infamous Feminist, Victoria Woodhull", 17.93, "In stock"], ["The Boys in the Boat: Nine Americans and Their Epic Quest for Gold at the 1936 Berlin Olympics", 22.6, "In stock"], ["The Black Maria", 52.15, "In stock"], ["Starving Hearts (Triangular Trade Trilogy, #1)", 13.99, "In stock"], ["Shakespeare's Sonnets", 20.66, "In stock"], ["Set Me Free", 17.46, "In stock"], ["Scott Pilgrim's Precious Little Life (Scott Pilgrim #1)", 52.29, "In stock"], ["Rip it Up and Start Again", 35.02, "In stock"], ["Our Band Could Be Your Life: Scenes from the American Indie Underground, 1981-1991", 57.25, "In stock"], ["Olio", 23.88, "In stock"], ["Mesaerion: The Best Science Fiction Stories 1800-1849", 37.59, "In stock"], ["Libertarianism for Beginners", 51.33, "In stock"], ["It's Only the Himalayas", 45.17, "In stock"], ["In Her Wake", 12.84, "In stock"], ["How Music Works", 37.32, "In stock"], ["Foolproof Preserving: A Guide to Small Batch Jams, Jellies, Pickles, Condiments, and More: A Foolproof Guide to Making Small Batch Jams, Jellies, Pickles, Condiments, and More", 30.52, "In stock"], ["Chase Me (Paris Nights #2)", 25.27, "In stock"], ["Black Dust", 34.53, "In stock"], ["Birdsong: A Story in Pictures", 54.64, "In stock"], ["America's Cradle of Quarterbacks: Western Pennsylvania's Football Factory from Johnny Unitas to Joe Montana", 22.5, "In stock"], ["Aladdin and His Wonderful Lamp", 53.13, "In stock"], ["Worlds Elsewhere: Journeys Around Shakespeare’s Globe", 40.3, "In stock"], ["Wall and Piece", 44.18, "In stock"], ["The Four Agreements: A Practical Guide to Personal Freedom", 17.66, "In stock"], ["The Five Love Languages: How to Express Heartfelt Commitment to Your Mate", 31.05, "In stock"], ["The Elephant Tree", 23.82, "In stock"], ["The Bear and the Piano", 36.89, "In stock"], ["Sophie's World", 15.94, "In stock"], ["Penny Maybe", 33.29, "In stock"], ["Maude (1883-1993):She Grew Up with the country", 18.02, "In stock"], ["In a Dark, Dark Wood", 19.63, "In stock"], ["Behind Closed Doors", 52.22, "In stock"], ["You can't bury them all: Poems", 33.63, "In stock"]];
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const page = p => { $('url').textContent = `books.toscrape.com/catalogue/page-${p + 1}.html`;
+  $('pg').innerHTML = D.slice(p * 20, p * 20 + 20).map((b, i) => `<div class="bk" style="--h1:hsl(${(i * 47 + p * 90) % 360} 60% 65%);--h2:hsl(${(i * 47 + p * 90 + 40) % 360} 60% 45%)"><div class="cv"></div><b>${esc(b[0])}</b><span class="p">£${b[1].toFixed(2)}</span><br><span style="color:#16a34a">✓ ${b[2]}</span></div>`).join(''); };
+let got = [];
+const table = (nw = -1) => { const q = $('q').value.toLowerCase(), so = $('so').value;
+  let l = got.filter(b => b[0].toLowerCase().includes(q));
+  if (so === 'pa') l = [...l].sort((a, b) => a[1] - b[1]); if (so === 'pd') l = [...l].sort((a, b) => b[1] - a[1]); if (so === 't') l = [...l].sort((a, b) => a[0].localeCompare(b[0]));
+  $('tb').innerHTML = l.map(b => `<tr class="${got.indexOf(b) === nw ? 'nw' : ''}"><td title="${esc(b[0])}">${esc(b[0])}</td><td>£${b[1].toFixed(2)}</td><td><span class="pill ok">${b[2]}</span></td></tr>`).join('');
+  $('cnt').textContent = `${l.length} строк${got.length < D.length ? ' · собираю…' : ''}`; if (nw >= 0) $('tb').parentElement.parentElement.scrollTop = 1e6; };
+const stats = () => { const ps = D.map(b => b[1]), avg = ps.reduce((a, b) => a + b, 0) / ps.length;
+  $('st').innerHTML = `<div><b>${D.length}</b><span>книг</span></div><div><b>£${avg.toFixed(2)}</b><span>средняя цена</span></div><div><b>£${Math.min(...ps).toFixed(0)}–${Math.max(...ps).toFixed(0)}</b><span>разброс цен</span></div>`;
+  const B = [[10, 20], [20, 30], [30, 40], [40, 50], [50, 60]], c = B.map(([a, b]) => ps.filter(p => p >= a && p < b).length), mx = Math.max(...c);
+  $('hist').innerHTML = B.map(([a, b], i) => `<div style="height:${c[i] / mx * 100}%"><span>${c[i]}</span><em>${a}–${b}</em></div>`).join(''); };
+let busy = false;
+$('run').onclick = async () => { if (busy) return; busy = true; got = []; table();
+  for (let p = 0; p < 2; p++) { page(p); const els = [...$('pg').children];
+    for (let i = 0; i < els.length; i++) { els[i].classList.add('hit'); await wait(110); els[i].classList.replace('hit', 'done'); got.push(D[p * 20 + i]); table(got.length - 1); }
+    await wait(300); }
+  table(); toast(`Готово: ${got.length} книг в таблице, 0 ошибок`); busy = false; };
+$('q').oninput = $('so').onchange = () => table();
+page(0); stats(); got = D.slice(); table();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

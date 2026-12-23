@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Музыка для видео кофейни — своя, без жалоб YouTube — Pavel Andreev</title>
+<meta name="description" content="Три фоновых трека, написанные ИИ ElevenLabs под бренд кофейни: можно в рекламу и на YouTube.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#7c3aed;--a2:#c8673a;--c1:#ede9fe;--c2:#fde7d4;--c3:#faf5ff}
+
+.phone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;border:7px solid #15110e;
+box-shadow:0 30px 60px -20px rgba(30,15,5,.45);cursor:pointer}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .pl,.v16 .pl{position:absolute;inset:0;display:grid;place-items:center;transition:.25s;pointer-events:none}
+.phone .pl b,.v16 .pl b{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;
+font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding-left:5px}
+.playing .pl{opacity:0}
+.phone .cap{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;font:700 13px var(--font);text-shadow:0 1px 6px #000;pointer-events:none}
+.v16{position:relative;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -24px rgba(20,10,5,.5);cursor:pointer}
+.v16 video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.seg{display:inline-flex;gap:4px;background:rgba(0,0,0,.06);padding:4px;border-radius:99px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:99px;font:700 14px var(--font);cursor:pointer;color:inherit}
+.seg button.on{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+body.dark .seg{background:rgba(255,255,255,.08)} body.dark .seg button.on{background:var(--a);color:#fff}
+.lbl{font:800 12px var(--font);text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:0 0 10px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dl a{font:700 13px var(--font);padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.05);text-decoration:none;color:inherit}
+body.dark .dl a{background:rgba(255,255,255,.08)}
+.dl a:hover{background:var(--a);color:#fff}
+.vbadge{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--font);padding:7px 14px;border-radius:99px;
+background:linear-gradient(90deg,#111,#333);color:#fff}
+.vbadge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.tr .pb{width:48px;height:48px;border-radius:50%;border:0;background:var(--a);color:#fff;font-size:18px;cursor:pointer;flex:none}.tr canvas{width:100%;margin-top:14px;cursor:pointer}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Музыка для видео кофейни — своя, без жалоб YouTube — Pavel Andreev">
+<meta property="og:description" content="Три фоновых трека, написанные ИИ ElevenLabs под бренд кофейни: можно в рекламу и на YouTube.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🎵 Музыка для видео</span><span class="chip">Пример 47 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кофейня «Зерно и пар» · демо-проект</span>
+    <h1 class="split">Своя музыка — никаких блокировок за авторские права</h1>
+    <p class="lead reveal">Чужой трек в рекламе — это заглушённый звук или удалённое видео. Пишу музыку под ваш бренд: настроение, темп, длина под ролик. Лицензия коммерческая — можно в рекламу, на YouTube и в заведение.</p>
+    <div class="kpis" data-stagger><div class="kpi"><b>3</b><span>трека за день</span></div><div class="kpi"><b>0</b><span>жалоб Content ID</span></div><div class="kpi"><b>30 с – 3 мин</b><span>любая длина</span></div><div class="kpi"><b>1 день</b><span>срок</span></div></div>
+  </div>
+  <div class="reveal zoom"><div class="card" style="padding:22px"><p class="lbl">Музыка в деле — ролик о кофейне</p><div class="v16"><video src="../37%20%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%B0/%D0%A0%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%BE%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B5%20%E2%80%94%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6.mp4" poster="../37%20%D0%9C%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%D0%B0/%D0%A0%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%BE%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B5%20%E2%80%94%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6.jpg" preload="none" playsinline ></video><div class="pl"><b>▶</b></div></div></div></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">Смотрите сами</span><h2>Послушайте три трека</h2><p class=muted>Нажмите ▶ или прямо на волну — перемотка в любое место.</p></div><div class="grid3" data-stagger><div class="card tr" data-t="Morning Brew"><div style="display:flex;gap:12px;align-items:center"><button class="pb">▶</button><div><h3 style="margin:0">Morning Brew</h3><p class="muted" style="margin:2px 0 0">Утро и акции · бодрый акустический, укулеле и хлопки</p></div></div><canvas height="70"></canvas><audio src="Morning%20Brew.mp3" preload="none"></audio><div class="dl"><a href="Morning%20Brew.mp3" download>Скачать MP3</a></div></div><div class="card tr" data-t="Latte Vibes"><div style="display:flex;gap:12px;align-items:center"><button class="pb">▶</button><div><h3 style="margin:0">Latte Vibes</h3><p class="muted" style="margin:2px 0 0">Фон для Reels и работы · спокойный lo-fi, тёплое пиано</p></div></div><canvas height="70"></canvas><audio src="Latte%20Vibes.mp3" preload="none"></audio><div class="dl"><a href="Latte%20Vibes.mp3" download>Скачать MP3</a></div></div><div class="card tr" data-t="Cozy Corner"><div style="display:flex;gap:12px;align-items:center"><button class="pb">▶</button><div><h3 style="margin:0">Cozy Corner</h3><p class="muted" style="margin:2px 0 0">Вечер, атмосфера · мягкий джаз-трио</p></div></div><canvas height="70"></canvas><audio src="Cozy%20Corner.mp3" preload="none"></audio><div class="dl"><a href="Cozy%20Corner.mp3" download>Скачать MP3</a></div></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Как работаем</span><h2>От задачи до готового файла</h2></div>
+  <div class="steps" data-stagger><div class="step card"><div><h3>Настроение</h3><p>Опишите словами или пришлите пример «как у них».</p></div></div><div class="step card"><div><h3>3 варианта</h3><p>Пишу три трека разного характера.</p></div></div><div class="step card"><div><h3>Подгонка</h3><p>Длина под ролик, плавный конец, версия без ударных.</p></div></div><div class="step card"><div><h3>Файлы</h3><p>MP3/WAV и подтверждение лицензии.</p></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Нужна своя музыка?</h2><p>Музыка для видео — от $5 до $40, срок 1 день.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Треки созданы в ElevenLabs Music на тарифе с коммерческими правами. © Pavel Andreev</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function stopAll(x){$$('video,audio').forEach(m=>{if(m!==x&&!m.muted){m.pause()}})}
+$$('.phone,.v16').forEach(b=>{const v=b.querySelector('video');if(!v)return;
+  b.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(v.paused){stopAll(v);v.muted=false;v.play();}else v.pause()});
+  v.addEventListener('play',()=>b.classList.add('playing'));v.addEventListener('pause',()=>b.classList.remove('playing'));
+  v.addEventListener('ended',()=>b.classList.remove('playing'))});
+$$('audio').forEach(a=>a.addEventListener('play',()=>stopAll(a)));
+const PK={"Morning Brew": [0.98, 0.82, 0.8, 0.89, 0.69, 0.91, 0.6, 0.91, 0.58, 0.88, 0.92, 0.91, 0.79, 0.52, 0.82, 0.48, 0.86, 0.56, 0.87, 0.91, 0.83, 0.9, 0.59, 0.9, 0.81, 0.85, 0.58, 0.82, 0.87, 0.82, 0.87, 0.85, 0.9, 0.55, 0.88, 0.8, 0.93, 0.83, 0.99, 0.89, 0.69, 0.83, 0.67, 0.82, 0.74, 0.87, 0.9, 0.76, 0.84, 0.66, 0.87, 0.69, 0.9, 0.79, 0.9, 0.89, 0.96, 0.93, 0.73, 0.94, 0.84, 0.87, 0.71, 1.0, 0.98, 0.84, 0.82, 0.85, 0.95, 0.73, 0.9, 0.84, 0.91, 0.83, 0.83, 0.81, 0.67, 0.98, 0.7, 0.93, 0.73, 0.92, 0.88, 0.81, 0.88, 0.85, 0.66, 0.47, 0.0, 0.0], "Latte Vibes": [0.87, 0.81, 0.64, 0.51, 0.43, 0.33, 0.29, 0.22, 0.2, 0.17, 0.15, 0.11, 0.11, 0.08, 0.07, 0.07, 0.05, 0.05, 0.81, 0.74, 0.69, 0.5, 0.43, 0.36, 0.3, 0.27, 0.2, 0.17, 0.15, 0.13, 0.12, 0.09, 0.08, 0.07, 0.05, 0.05, 0.88, 0.73, 0.59, 0.47, 0.43, 0.32, 0.25, 0.23, 0.21, 0.15, 0.14, 0.12, 0.1, 0.08, 0.07, 0.06, 0.06, 0.05, 0.88, 0.79, 0.56, 0.51, 0.45, 0.36, 0.3, 0.27, 0.22, 0.19, 0.17, 0.14, 0.11, 0.09, 0.09, 0.07, 0.06, 0.05, 0.83, 0.79, 0.85, 0.52, 0.45, 0.32, 1.0, 0.23, 0.2, 0.18, 0.14, 0.76, 0.09, 0.08, 0.06, 0.89, 0.06, 0.05], "Cozy Corner": [0.74, 0.73, 0.3, 0.16, 0.63, 0.32, 0.11, 0.49, 0.75, 1.0, 0.72, 0.95, 0.79, 0.52, 0.35, 0.74, 0.71, 0.42, 0.46, 0.64, 0.44, 0.26, 0.28, 0.62, 0.46, 0.27, 0.27, 0.59, 0.43, 0.54, 0.5, 0.7, 0.36, 0.23, 0.41, 0.74, 0.67, 0.58, 0.43, 0.55, 0.32, 0.42, 0.57, 0.85, 0.74, 0.69, 0.96, 0.58, 0.33, 0.4, 0.46, 0.19, 0.53, 0.34, 0.12, 0.62, 0.47, 0.34, 0.67, 0.79, 0.82, 0.88, 0.44, 0.49, 0.55, 0.65, 0.73, 0.57, 0.6, 0.86, 0.73, 0.91, 0.54, 0.22, 0.72, 0.41, 0.26, 0.16, 0.14, 0.1, 0.11, 0.09, 0.07, 0.06, 0.06, 0.06, 0.08, 0.06, 0.01, 0.0]};$$('.tr').forEach(c=>{const a=c.querySelector('audio'),b=c.querySelector('.pb'),cv=c.querySelector('canvas'),p=PK[c.dataset.t];const draw=()=>{const w=cv.width=cv.clientWidth*2,h=cv.height=140,x=cv.getContext('2d'),f=a.duration?a.currentTime/a.duration:0,bw=w/p.length;x.clearRect(0,0,w,h);p.forEach((v,i)=>{x.fillStyle=i/p.length<f?getComputedStyle(document.documentElement).getPropertyValue('--a'):'rgba(120,100,140,.28)';const bh=Math.max(6,v*h*.9);x.fillRect(i*bw+1,(h-bh)/2,bw-3,bh)})};draw();addEventListener('resize',draw);b.onclick=()=>a.paused?a.play():a.pause();a.onplay=()=>b.textContent='❚❚';a.onpause=()=>b.textContent='▶';a.ontimeupdate=draw;cv.onclick=e=>{const go=()=>{a.currentTime=e.offsetX/cv.clientWidth*a.duration;a.play()};a.duration?go():(a.addEventListener('loadedmetadata',go,{once:true}),a.load())}});</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

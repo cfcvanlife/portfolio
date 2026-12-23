@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-фотосессия в стилях — Pavel Andreev</title>
+<meta name="description" content="Одно фото → портреты в шести стилях. Лицо обрабатывается на моём компьютере.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0f766e;--a2:#7c3aed;--c1:#ccfbf1;--c2:#ede9fe;--c3:#f0fdfa}
+
+.phone{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;border:7px solid #15110e;
+box-shadow:0 30px 60px -20px rgba(30,15,5,.45);cursor:pointer}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone .pl,.v16 .pl{position:absolute;inset:0;display:grid;place-items:center;transition:.25s;pointer-events:none}
+.phone .pl b,.v16 .pl b{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;
+font-size:24px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding-left:5px}
+.playing .pl{opacity:0}
+.phone .cap{position:absolute;left:10px;right:10px;bottom:10px;color:#fff;font:700 13px var(--font);text-shadow:0 1px 6px #000;pointer-events:none}
+.v16{position:relative;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -24px rgba(20,10,5,.5);cursor:pointer}
+.v16 video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.seg{display:inline-flex;gap:4px;background:rgba(0,0,0,.06);padding:4px;border-radius:99px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:99px;font:700 14px var(--font);cursor:pointer;color:inherit}
+.seg button.on{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+body.dark .seg{background:rgba(255,255,255,.08)} body.dark .seg button.on{background:var(--a);color:#fff}
+.lbl{font:800 12px var(--font);text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:0 0 10px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dl a{font:700 13px var(--font);padding:8px 14px;border-radius:99px;background:rgba(0,0,0,.05);text-decoration:none;color:inherit}
+body.dark .dl a{background:rgba(255,255,255,.08)}
+.dl a:hover{background:var(--a);color:#fff}
+.vbadge{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--font);padding:7px 14px;border-radius:99px;
+background:linear-gradient(90deg,#111,#333);color:#fff}
+.vbadge i{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
+@media(max-width:860px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.pf{margin:0}.pf figcaption{font:700 14px var(--font);margin-top:8px;text-align:center}@media(max-width:860px){.c2[style*='260px']{grid-template-columns:1fr!important}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ИИ-фотосессия в стилях — Pavel Andreev">
+<meta property="og:description" content="Одно фото → портреты в шести стилях. Лицо обрабатывается на моём компьютере.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📸 ИИ-фотосессия</span><span class="chip">Пример 50 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Портрет клиента · демо-проект</span>
+    <h1 class="split">Одно селфи — шесть образов</h1>
+    <p class="lead reveal">Присылаете одно хорошее фото лица. Получаете портреты в разных стилях: для резюме, соцсетей, сайта. Обработка идёт на моём компьютере, фото не загружается в чужие сервисы.</p>
+    <div class="kpis" data-stagger><div class="kpi"><b>6</b><span>стилей из одного фото</span></div><div class="kpi"><b>🔒</b><span>лицо не уходит в облако</span></div><div class="kpi"><b>JPG</b><span>готово для аватарки</span></div><div class="kpi"><b>1 день</b><span>срок</span></div></div>
+  </div>
+  <div class="reveal zoom"><div class="ph tilt" data-tilt="6" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%9A%D0%B0%D1%84%D0%B5.jpg" alt="Портрет в стиле кафе" fetchpriority="high"></div></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">Смотрите сами</span><h2>Исходник и шесть стилей</h2></div><div class="c2" style="grid-template-columns:260px 1fr;align-items:start"><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5/%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D0%B0.jpg" alt="Исходное фото"></div><figcaption>Исходное фото</figcaption></figure><div class="grid3"><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%94%D0%B5%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9.jpg" alt="Стиль Деловой" loading="lazy"></div><figcaption>Деловой</figcaption></figure><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%9A%D0%B0%D1%84%D0%B5.jpg" alt="Стиль Кафе" loading="lazy"></div><figcaption>Кафе</figcaption></figure><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%A3%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9.jpg" alt="Стиль Уличный" loading="lazy"></div><figcaption>Уличный</figcaption></figure><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%A7-%D0%91%20%D1%81%D1%82%D1%83%D0%B4%D0%B8%D0%B9%D0%BD%D1%8B%D0%B9.jpg" alt="Стиль Ч-Б студийный" loading="lazy"></div><figcaption>Ч-Б студийный</figcaption></figure><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%9F%D1%83%D1%82%D0%B5%D1%88%D0%B5%D1%81%D1%82%D0%B2%D0%B8%D0%B5.jpg" alt="Стиль Путешествие" loading="lazy"></div><figcaption>Путешествие</figcaption></figure><figure class="pf reveal"><div class="ph" style="aspect-ratio:1"><img src="%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%20%E2%80%94%20%D0%A0%D0%B5%D1%82%D1%80%D0%BE%2070-%D1%85.jpg" alt="Стиль Ретро 70-х" loading="lazy"></div><figcaption>Ретро 70-х</figcaption></figure></div></div><div class="card reveal" style="margin-top:22px"><p class="muted" style="margin:0">Честно о пределах: чем сильнее меняем стиль, тем меньше сходство с лицом. Здесь выбрано сходство — меняются одежда, свет и фон. Для полного «другого мира» с точным лицом обучаю модель на 10–15 ваших фото — это отдельный, более дорогой заказ.</p></div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Как работаем</span><h2>От задачи до готового файла</h2></div>
+  <div class="steps" data-stagger><div class="step card"><div><h3>Фото</h3><p>Одно чёткое фото анфас при дневном свете.</p></div></div><div class="step card"><div><h3>Стили</h3><p>Выбираете из списка или описываете свой.</p></div></div><div class="step card"><div><h3>Отбор</h3><p>Делаю десятки вариантов, отдаю лучшие.</p></div></div><div class="step card"><div><h3>Готово</h3><p>JPG для аватарок и печати.</p></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хотите фотосессию без фотографа?</h2><p>ИИ-фотосессия — от $10 до $50, срок 1 день.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Портрет клиента сгенерирован ИИ, реальный человек не изображён. © Pavel Andreev</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function stopAll(x){$$('video,audio').forEach(m=>{if(m!==x&&!m.muted){m.pause()}})}
+$$('.phone,.v16').forEach(b=>{const v=b.querySelector('video');if(!v)return;
+  b.addEventListener('click',e=>{if(e.target.closest('a,button'))return;if(v.paused){stopAll(v);v.muted=false;v.play();}else v.pause()});
+  v.addEventListener('play',()=>b.classList.add('playing'));v.addEventListener('pause',()=>b.classList.remove('playing'));
+  v.addEventListener('ended',()=>b.classList.remove('playing'))});
+$$('audio').forEach(a=>a.addEventListener('play',()=>stopAll(a)));
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

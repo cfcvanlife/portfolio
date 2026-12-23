@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Фитнес-клуб «Пульс» — первая тренировка бесплатно</title>
+<meta name="description" content="Фитнес-клуб «Пульс» в Кишинёве: тренажёрный зал, бокс, йога, персональные тренеры. Первая тренировка бесплатно, абонементы от 150 лей.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--a:#c6ff00;--on-a:#0a0a0a;--a2:#7a00ff;--ink:#f2f2f2;--bg:#0a0a0b;--font:"Manrope",system-ui,sans-serif;--display:"Unbounded",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2{text-transform:uppercase;font-weight:800}
+.nav.solid{background:#0a0a0bcc}
+.logo{font-family:var(--display);font-weight:800;text-decoration:none;font-size:20px;display:flex;align-items:center;gap:8px}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 var(--a);animation:pl 1.4s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 14px #c6ff0000}100%{box-shadow:0 0 0 0 #c6ff0000}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 60px;overflow:hidden}
+.hero .bgimg{position:absolute;inset:0}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate;filter:grayscale(.3) contrast(1.1)}
+.hero .bgimg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,#7a00ff55,transparent 50%),linear-gradient(180deg,#0a0a0b55,#0a0a0b 92%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end;width:100%}
+.hero h1{font-size:clamp(40px,7.5vw,112px);line-height:.95}
+.hero h1 .neon{color:var(--a);text-shadow:0 0 40px #c6ff0088}
+.offer{display:inline-flex;gap:12px;align-items:center;border:1.5px solid #ffffff33;border-radius:99px;padding:8px 18px 8px 8px;margin-bottom:22px;font-weight:700}
+.offer b{background:var(--a);color:#000;border-radius:99px;padding:4px 12px}
+/* 3D-куб из фото */
+.scene{width:min(260px,52vw);aspect-ratio:1;perspective:900px;margin-left:auto}
+.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:rot 16s linear infinite}
+.cube:hover{animation-play-state:paused}
+.cube>div{position:absolute;inset:0;border:2px solid var(--a);overflow:hidden;background:#111;box-shadow:inset 0 0 40px #000a}
+.cube img{width:100%;height:100%;object-fit:cover}
+.cube>div:nth-child(1){transform:translateZ(calc(min(260px,52vw)/2))}
+.cube>div:nth-child(2){transform:rotateY(90deg) translateZ(calc(min(260px,52vw)/2))}
+.cube>div:nth-child(3){transform:rotateY(180deg) translateZ(calc(min(260px,52vw)/2))}
+.cube>div:nth-child(4){transform:rotateY(-90deg) translateZ(calc(min(260px,52vw)/2))}
+.cube>div:nth-child(5){transform:rotateX(90deg) translateZ(calc(min(260px,52vw)/2));background:var(--a)}
+.cube>div:nth-child(6){transform:rotateX(-90deg) translateZ(calc(min(260px,52vw)/2));background:var(--a2)}
+@keyframes rot{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+
+.band{background:var(--a);color:#000;font-family:var(--display);font-weight:800;font-size:clamp(22px,3.4vw,40px);padding:16px 0;transform:rotate(-2deg);margin:30px -20px;text-transform:uppercase}
+.band.rev{background:var(--a2);color:#fff;transform:rotate(2deg);margin-top:-46px}
+.band.rev .marquee>div{animation-direction:reverse}
+.huge{font-family:var(--display);font-weight:800;font-size:clamp(70px,16vw,240px);white-space:nowrap;line-height:1;color:transparent;-webkit-text-stroke:2px #ffffff30;will-change:transform}
+
+.progs{grid-template-columns:repeat(4,1fr)}
+.prog{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;display:flex;align-items:flex-end;padding:20px;isolation:isolate}
+.prog .ph{position:absolute;inset:0;z-index:-1}
+.prog .ph img{filter:grayscale(1);transition:filter .5s,transform 1.2s}
+.prog:hover .ph img{filter:none}
+.prog::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#000d);z-index:-1}
+.prog h3{font-family:var(--display);text-transform:uppercase;font-size:22px;margin:0}
+.prog .num{position:absolute;top:16px;left:20px;font-family:var(--display);color:var(--a);font-weight:800}
+
+.prices{grid-template-columns:repeat(4,1fr);align-items:stretch}
+.plan{position:relative;background:#141416;border:1px solid #ffffff14;border-radius:28px;padding:30px 24px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.plan .cost{font-family:var(--display);font-size:44px;font-weight:800}
+.plan .cost small{font-size:15px;font-family:var(--font);opacity:.6}
+.plan ul{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px;opacity:.85}
+.plan li::before{content:"✓ ";color:var(--a);font-weight:800}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot{background:linear-gradient(160deg,#1d1d20,#141416);border:2px solid var(--a);box-shadow:0 0 60px -10px #c6ff0055}
+.plan.hot::before{content:"ХИТ";position:absolute;top:18px;right:-34px;background:var(--a);color:#000;font-weight:800;padding:4px 40px;transform:rotate(45deg);font-size:12px}
+
+.coaches{grid-template-columns:repeat(3,1fr)}
+.coach{border-radius:26px;overflow:hidden;background:#141416;position:relative}
+.coach .ph{aspect-ratio:1}
+.coach .meta{padding:18px 20px}
+.coach .meta b{font-family:var(--display);text-transform:uppercase}
+
+.trial{border-radius:36px;padding:clamp(28px,5vw,64px);background:radial-gradient(circle at 20% 0%,#7a00ff,transparent 55%),#141416;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;overflow:hidden;position:relative}
+.trial form{display:grid;gap:14px}
+.trial .field{color:#ddd}
+.count{display:flex;gap:10px;margin:18px 0}
+.count span{background:#000;border:1px solid #ffffff22;border-radius:14px;padding:10px 14px;text-align:center;font-family:var(--display);font-size:28px;min-width:70px;font-variant-numeric:tabular-nums}
+.count small{display:block;font-family:var(--font);font-size:11px;opacity:.6}
+footer{padding:40px 0;border-top:1px solid #ffffff14;margin-top:60px;font-size:14px;opacity:.8}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+@media (max-width:980px){.hero .wrap,.trial{grid-template-columns:1fr}.scene{margin:10px auto 0}.progs,.prices{grid-template-columns:1fr 1fr}.coaches{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.progs,.prices,.coaches{grid-template-columns:1fr}.prog{aspect-ratio:4/3}.count span{min-width:0;flex:1;font-size:22px}}
+</style><!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Фитнес-клуб «Пульс» — первая тренировка бесплатно">
+<meta property="og:description" content="Фитнес-клуб «Пульс» в Кишинёве: тренажёрный зал, бокс, йога, персональные тренеры. Первая тренировка бесплатно, абонементы от 150 лей.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head><body>
+<div id="progress"></div>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><span class="pulse"></span>ПУЛЬС</a>
+  <div class="links"><a href="#progs">Программы</a><a href="#prices">Цены</a><a href="#coaches">Тренеры</a><a class="btn" href="#trial" data-magnet>Пробная бесплатно</a></div>
+  <button class="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></nav>
+
+<header class="hero">
+  <div class="bgimg"><img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1800&q=70" alt="Тренировка со штангой" fetchpriority="high"></div>
+  <div class="wrap">
+    <div>
+      <div class="offer reveal"><b>0 лей</b> первая тренировка с тренером</div>
+      <h1 class="split">Твой <span class="neon">пульс</span> — твои правила</h1>
+      <p class="reveal" style="--d:.4s;font-size:19px;max-width:520px;opacity:.85">Зал 1200 м², бокс, йога и функционал в центре Кишинёва. Открыто 06:00–23:00 без выходных.</p>
+      <div class="reveal" style="--d:.55s;display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#trial" data-magnet>Записаться на пробную</a><a class="btn ghost" href="#prices">Цены</a></div>
+    </div>
+    <div class="scene reveal zoom" style="--d:.3s" aria-hidden="true"><div class="cube">
+      <div><img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=400&q=70" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1761035005546-62b8018b212a?auto=format&fit=crop&w=400&q=70" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1637430308606-86576d8fef3c?auto=format&fit=crop&w=400&q=70" alt=""></div>
+      <div><img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=400&q=70" alt=""></div>
+      <div></div><div></div></div></div>
+  </div>
+</header>
+
+<div class="band"><div class="marquee" style="--speed:22s"><div><span>Сила ✦</span><span>Выносливость ✦</span><span>Бокс ✦</span><span>Йога ✦</span><span>Кардио ✦</span><span>Функционал ✦</span></div></div></div>
+<div class="band rev"><div class="marquee" style="--speed:26s"><div><span>06:00–23:00 ✦</span><span>1200 м² ✦</span><span>12 тренеров ✦</span><span>Сауна ✦</span><span>Парковка ✦</span></div></div></div>
+
+<section id="progs"><div class="wrap">
+  <div class="stats-row" style="display:flex;gap:50px;flex-wrap:wrap;margin-bottom:60px">
+    <div><b style="font-family:var(--display);font-size:56px;color:var(--a)" data-count="2400">2 400</b><br><small class="muted">участников клуба</small></div>
+    <div><b style="font-family:var(--display);font-size:56px;color:var(--a)" data-count="38">38</b><br><small class="muted">групповых занятий в неделю</small></div>
+    <div><b style="font-family:var(--display);font-size:56px;color:var(--a)" data-count="12">12</b><br><small class="muted">тренеров-чемпионов</small></div>
+  </div>
+  <span class="eyebrow reveal">Программы</span>
+  <h2 class="split">Выбери, как гореть</h2>
+  <div class="grid progs" data-stagger style="margin-top:34px">
+    <a class="prog tilt" href="#trial"><span class="num">01</span><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1637430308606-86576d8fef3c?auto=format&fit=crop&w=600&q=70" alt="Тренажёрный зал"></div><div class="pop"><h3>Зал</h3><small>120 тренажёров Technogym</small></div></a>
+    <a class="prog tilt" href="#trial"><span class="num">02</span><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=600&q=70" alt="Бокс"></div><div class="pop"><h3>Бокс</h3><small>ринг и груши, с 14 лет</small></div></a>
+    <a class="prog tilt" href="#trial"><span class="num">03</span><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1761035005546-62b8018b212a?auto=format&fit=crop&w=600&q=70" alt="Йога"></div><div class="pop"><h3>Йога</h3><small>утро и вечер, все уровни</small></div></a>
+    <a class="prog tilt" href="#trial"><span class="num">04</span><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1758875569256-f37c438cac65?auto=format&fit=crop&w=600&q=70" alt="Персональная тренировка"></div><div class="pop"><h3>Персонально</h3><small>план под твою цель</small></div></a>
+  </div>
+</div></section>
+
+<div style="overflow:hidden"><div class="huge" id="huge">БЕЗ ОТГОВОРОК · БЕЗ ОТГОВОРОК · БЕЗ ОТГОВОРОК</div></div>
+
+<section id="prices"><div class="wrap">
+  <span class="eyebrow reveal">Абонементы</span>
+  <h2 class="split">Цены без сюрпризов</h2>
+  <div class="grid prices" data-stagger style="margin-top:34px">
+    <div class="plan tilt" data-tilt="8"><b>Разовое</b><div class="cost">150 <small>лей</small></div><ul><li>Зал или группа</li><li>Душ и полотенце</li></ul><a class="btn ghost" href="#trial">Выбрать</a></div>
+    <div class="plan tilt" data-tilt="8"><b>Месяц</b><div class="cost">690 <small>лей</small></div><ul><li>Зал без ограничений</li><li>Все группы</li><li>Сауна</li></ul><a class="btn ghost" href="#trial">Выбрать</a></div>
+    <div class="plan hot tilt" data-tilt="8"><b>3 месяца</b><div class="cost">1 790 <small>лей</small></div><ul><li>Всё из «Месяца»</li><li>2 персоналки</li><li>Заморозка 14 дней</li></ul><a class="btn" href="#trial">Выбрать хит</a></div>
+    <div class="plan tilt" data-tilt="8"><b>Год</b><div class="cost">5 900 <small>лей</small></div><ul><li>Всё включено</li><li>6 персоналок</li><li>Гостевые визиты</li></ul><a class="btn ghost" href="#trial">Выбрать</a></div>
+  </div>
+</div></section>
+
+<section id="coaches" style="padding-top:0"><div class="wrap">
+  <span class="eyebrow reveal">Тренеры</span>
+  <h2 class="split">Команда, которая не даст сдаться</h2>
+  <div class="grid coaches" data-stagger style="margin-top:34px">
+    <div class="coach tilt"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1758875568932-0eefd3e60090?auto=format&fit=crop&w=600&q=70" alt="Тренер Дмитрий"></div><div class="meta pop"><b>Дмитрий</b><br><small class="muted">силовой тренинг · КМС по пауэрлифтингу</small></div></div>
+    <div class="coach tilt"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=600&q=70" alt="Тренер Алина"></div><div class="meta pop"><b>Алина</b><br><small class="muted">функционал и растяжка</small></div></div>
+    <div class="coach tilt"><div class="ph"><img loading="lazy" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=600&q=70" alt="Тренер Максим"></div><div class="meta pop"><b>Максим</b><br><small class="muted">бокс · чемпион Молдовы</small></div></div>
+  </div>
+</div></section>
+
+<section id="trial" style="padding-top:0"><div class="wrap">
+  <div class="trial reveal zoom">
+    <div><span class="eyebrow">Акция недели</span><h2>Пробная тренировка — 0 лей</h2><p class="muted">До конца акции осталось:</p>
+      <div class="count" id="count"></div><p class="muted">📍 ул. Штефан чел Маре 128, Кишинёв · ☎ <a href="tel:+37360000000">+373 60 000 000</a></p></div>
+    <form data-demo="Готово! Тренер напишет вам в Telegram сегодня 💪">
+      <label class="field">Имя<input required autocomplete="name"></label>
+      <label class="field">Телефон<input required type="tel" autocomplete="tel" pattern="[\d\s+()-]{8,}" placeholder="+373 ..."></label>
+      <label class="field">Цель<select><option>Похудеть</option><option>Набрать форму</option><option>Бокс</option><option>Йога и гибкость</option></select></label>
+      <button class="btn" style="justify-content:center" data-magnet>Хочу на пробную</button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Фитнес-клуб «Пульс» · демо-проект D.A.R.</span><span>06:00–23:00 · без выходных</span></div></footer>
+<script src="kit.js"></script>
+<script>
+// огромная строка едет вбок при прокрутке
+const huge=document.getElementById('huge');
+addEventListener('scroll',()=>requestAnimationFrame(()=>{const r=huge.getBoundingClientRect();huge.style.transform=`translateX(${(r.top-innerHeight)*0.6}px)`;}),{passive:true});
+// таймер акции: до воскресенья 23:59
+const end=new Date();end.setDate(end.getDate()+((7-end.getDay())%7));end.setHours(23,59,59,0);
+const c=document.getElementById('count');
+(function tick(){let s=Math.max(0,Math.floor((end-new Date())/1000));const v=[s/86400,s%86400/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0'));
+ c.innerHTML=v.map((x,i)=>`<span>${x}<small>${['дней','часов','минут','секунд'][i]}</small></span>`).join('');setTimeout(tick,1000);})();
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body></html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White-label для агентств: ролики, баннеры, посты, сайты — Pavel Andreev</title>
+<meta name="description" content="Делаю контент под брендом вашего агентства: клиент видит только вас. Посмотрите, как одна работа меняется под ваш брендбук, и посчитайте заказ.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&family=Playfair+Display:wght@700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0f172a;--a2:#6366f1;--c1:#e0e7ff;--c2:#f1f5f9;--c3:#eef2ff}
+.ag{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.ag button{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 14px;cursor:pointer;font:700 14px var(--font);color:inherit}
+.ag button[aria-selected=true]{outline:2.5px solid var(--b1)}
+.ag i{width:26px;height:26px;border-radius:8px;background:var(--sw);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.brandbox{--b1:#e11d48;--b2:#fde047;--bf:'Unbounded';--bink:#fff;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.brandbox>*{min-width:0;transition:background .5s,color .5s,border-color .5s}
+.it{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card-solid);position:relative}
+.it .lbl{position:absolute;left:10px;top:10px;z-index:2;background:#000a;color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.lp{display:grid;grid-template-columns:1fr 1fr;min-height:250px;background:var(--b1);color:var(--bink)}
+.lp .tx{padding:44px 18px 18px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.lp h4{font:800 clamp(18px,2vw,24px)/1.15 var(--bf),sans-serif;margin:0}
+.lp a{align-self:flex-start;background:var(--b2);color:#111;font-weight:800;border-radius:12px;padding:8px 14px;font-size:13px;text-decoration:none}
+.lp img,.bn img{width:100%;height:100%;object-fit:cover;display:block;background:#ddd}
+.bn{aspect-ratio:1;position:relative;color:#fff}
+.bn .ov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,var(--b1));display:flex;flex-direction:column;justify-content:flex-end;padding:14px;gap:6px}
+.bn h5{font:800 19px/1.15 var(--bf),sans-serif;margin:0}.bn span{align-self:flex-start;background:var(--b2);color:#111;font-weight:800;border-radius:9px;padding:4px 10px;font-size:12px}
+.vd{aspect-ratio:9/16;max-height:360px;margin:auto;position:relative;color:#fff;width:100%}
+.vd .sub{position:absolute;left:10px;right:10px;bottom:22%;text-align:center;font:800 17px/1.2 var(--bf),sans-serif;text-shadow:0 2px 8px #000}
+.vd .sub b{background:var(--b2);color:#111;padding:0 6px;border-radius:6px}
+.vd .lg{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:10px;background:var(--b1);display:grid;place-items:center;font-weight:800;font-size:13px}
+.calc{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start}.calc>*{min-width:0}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ln small{display:block;opacity:.6;font-size:12.5px}
+.ln input{width:100%;accent-color:var(--a2)}
+.ln output{font:800 18px var(--display);min-width:32px;text-align:right}
+.sum{position:sticky;top:20px}.sum .big{font:800 44px var(--display);color:var(--a2)}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ex a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);transition:transform .2s}
+.ex a:hover{transform:translateY(-3px)}.ex b{display:block;margin-bottom:4px}
+@media (max-width:900px){.brandbox{grid-template-columns:1fr 1fr}.brandbox .it:first-child{grid-column:1/-1}.calc{grid-template-columns:minmax(0,1fr)}.ex{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.brandbox{grid-template-columns:minmax(0,1fr)}.lp{grid-template-columns:minmax(0,1fr)}.lp img{height:150px}.ex{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="White-label для агентств: ролики, баннеры, посты, сайты — Pavel Andreev">
+<meta property="og:description" content="Делаю контент под брендом вашего агентства: клиент видит только вас. Посмотрите, как одна работа меняется под ваш брендбук, и посчитайте заказ.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🏷️ White-label</span><span class="chip">Пример 64 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Для маркетинговых агентств и SMM-студий</span>
+    <h1 class="split">Ваш бренд. Моя работа. Клиент видит только вас</h1>
+    <p class="lead reveal">Когда у агентства больше заказов, чем рук, я делаю ролики, баннеры, посты и сайты в вашем фирменном стиле. В файлах нет моего имени, работа идёт по NDA, а сдаю я в вашу папку. Вы продаёте клиенту по своей цене.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>0</b><span>моих подписей в файлах</span></div>
+      <div class="kpi"><b>NDA</b><span>до начала работы</span></div>
+      <div class="kpi"><b data-count="5">0</b><span>видов работ в одном месте</span></div>
+      <div class="kpi"><b>$100</b><span>пробный пакет</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=70" alt="Команда агентства за работой" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Одна работа — три брендбука</h2></div><p>Выберите агентство: лендинг, баннер и кадр ролика сразу перекрасятся в его цвета, шрифт и логотип. Так и работаю: ваш стиль, а не мой.</p></div>
+  <div class="ag reveal" id="ag" role="tablist"></div>
+  <div class="brandbox reveal" id="bb">
+    <div class="it"><span class="lbl">Лендинг</span><div class="lp"><div class="tx"><h4 id="h1">Кофе, ради которого просыпаются</h4><a href="#" onclick="return false" id="cta1">Заказать</a></div><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=70" alt="Чашка кофе" loading="lazy"></div></div>
+    <div class="it"><span class="lbl">Баннер 1080×1080</span><div class="bn"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=70" alt="Латте" loading="lazy"><div class="ov"><h5>−20% на второй капучино</h5><span id="cta2">До воскресенья</span></div></div></div>
+    <div class="it"><span class="lbl">Кадр Reels 9:16</span><div class="vd"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=500&q=70" alt="Бариста" loading="lazy" style="width:100%;height:100%;object-fit:cover"><div class="lg" id="lg">A</div><div class="sub">Как мы обжариваем <b>зерно</b></div></div></div>
+  </div>
+  <p class="muted reveal" style="font-size:13px;margin-top:10px">Агентства и клиент-кофейня вымышленные.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Калькулятор</span><h2 class="split">Сколько стоит ваш заказ</h2></div><p>Двигайте ползунки: сумма считается сразу. Цены — мои, для агентства. Свою наценку для клиента вы ставите сами.</p></div>
+  <div class="calc reveal">
+    <div class="card" id="calc"></div>
+    <div class="card sum"><span class="eyebrow">Итого</span><div class="big" id="tot">$0</div><p id="days" style="margin:4px 0 12px"></p><ul class="incl" id="incl"></ul>
+      <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener" style="margin-top:12px">Обсудить заказ</a></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Примеры по видам работ</span><h2 class="split">Что я уже делал</h2></div><p>Живые примеры из портфолио. В white-label они выходят без моего имени — под вашим.</p></div>
+  <div class="ex" data-stagger>
+    <a href="../01 Сайт под ключ/index.html"><b>🌐 Сайты и лендинги</b>№01 — сайт клиники под ключ</a>
+    <a href="../36 Нарезка Shorts   Reels с субтитрами/reels.html"><b>🎬 Shorts и Reels</b>№36 — нарезка с субтитрами</a>
+    <a href="../45 Дубляж и локализация видео (за минуту)/дубляж.html"><b>🎙️ Дубляж</b>№45 — локализация видео</a>
+    <a href="../52 Контент-план и посты на месяц/контент-план.html"><b>🗓️ Посты</b>№52 — контент-план на месяц</a>
+    <a href="../53 Описания товаров для маркетплейсов/карточки.html"><b>🛍️ Карточки товаров</b>№53 — описания для маркетплейсов</a>
+    <a href="../51 Тексты/тексты.html"><b>✍️ Тексты</b>№51 — тексты для сайта и соцсетей</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal"><span class="eyebrow">Правила white-label</span><h3 style="font:800 22px var(--font);letter-spacing:0">Клиент обо мне не узнает</h3>
+    <ul class="incl" style="margin-top:14px"><li>Ни имени, ни подписи, ни ссылок — и в метаданных файлов тоже</li><li>NDA до начала работы</li><li>Сдаю в вашу папку (Google Диск, Dropbox) в вашей структуре</li><li>С клиентом общаюсь только если попросите и от имени агентства</li></ul></div>
+  <div class="card reveal"><span class="eyebrow">Было → стало</span><h3 style="font:800 22px var(--font);letter-spacing:0">Первая версия → эта</h3>
+    <ul class="incl" style="margin-top:14px"><li>Был один абзац «от $100 до $1000» — теперь три пакета и калькулятор</li><li>Добавлены правила white-label и NDA — главное, о чём спрашивают агентства</li><li>Добавлены ссылки на настоящие примеры из портфолио</li><li>Убран мусор «markdown:» в начале файла</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы покупаете</span><h2 class="split">Три пакета</h2></div><p>Начните с пробного: проверите стиль и сроки без больших денег.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>Пробный</h3><div class="pr">$100</div><ul class="incl"><li>5 баннеров + 5 постов в вашем стиле</li><li>Срок — от 7 дней</li><li>NDA и сдача в вашу папку</li><li class="no">Видео и сайты</li></ul></div>
+    <div class="tier best"><h3>Месяц</h3><div class="pr">$450 <small>/ мес</small></div><ul class="incl"><li>20 постов, 10 баннеров, 4 ролика</li><li>Заявки в общем чате, ответ в течение дня</li><li>Две правки на каждую работу</li><li>Исходники: PSD/Figma, проект монтажа</li></ul></div>
+    <div class="tier"><h3>Под ключ</h3><div class="pr">$1000</div><ul class="incl"><li>Лендинг + 8 роликов + 30 постов + баннеры</li><li>Срок — от 14 дней</li><li>Запуск кампании клиента с нуля</li><li>Инструкция для вашего менеджера</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>4 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Бриф и NDA</h3><p>Брендбук, примеры, которые нравятся, и подписанное NDA.</p></div></div>
+      <div class="step"><div><h3>Пробный пакет</h3><p>Проверяем, что стиль и сроки вам подходят.</p></div></div>
+      <div class="step"><div><h3>Регулярные заявки</h3><p>В чате или таблице. Срок по каждой — заранее.</p></div></div>
+      <div class="step"><div><h3>Сдача</h3><p>В вашу папку, с исходниками, без моего имени.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>Можно звать вас «наш дизайнер» на созвонах с клиентом?</summary><p>Да. Представлюсь как сотрудник агентства и подпишусь вашей почтой, если дадите.</p></details>
+      <details><summary>Что, если клиент попросит правки ночью?</summary><p>Срочные правки — в течение рабочего дня. Ночью — по отдельной договорённости.</p></details>
+      <details><summary>Вы используете ИИ?</summary><p>Да, для черновиков и озвучки. Каждую работу проверяю вручную. Если клиент против ИИ — скажите заранее.</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="кейс.md">описание услуги (Markdown)</a> · <a href="старая версия/кейс.md">первая версия</a></p>
+  <div class="cta reveal zoom"><div><h2>Не хватает рук в агентстве?</h2><p>Начнём с пробного пакета за $100. Пришлите брендбук — покажу 1 баннер в вашем стиле бесплатно.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: агентства и их клиенты вымышленные. Фото — Unsplash. © Pavel Andreev</footer>
+
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const AG = [
+  {n: 'Агентство «Пульс»', b1: '#e11d48', b2: '#fde047', f: 'Unbounded', ink: '#fff', h: 'Кофе, ради которого просыпаются', c: 'Заказать'},
+  {n: 'Studio Nord', b1: '#0f172a', b2: '#38bdf8', f: 'Space Grotesk', ink: '#fff', h: 'Your morning, brewed right', c: 'Order now'},
+  {n: 'Maison Lumière', b1: '#f5efe6', b2: '#1c1917', f: 'Playfair Display', ink: '#1c1917', h: 'Кофе как маленький ритуал', c: 'Выбрать зерно'}];
+let cur = 0;
+$('ag').innerHTML = AG.map((a, i) => `<button role="tab" aria-selected="${i === 0}" style="--sw:${a.b1};--b1:${a.b1}" data-i="${i}"><i>${a.n.replace(/[«»]/g, '').split(' ').pop()[0]}</i>${a.n}</button>`).join('');
+const apply = () => { const a = AG[cur], s = $('bb').style;
+  s.setProperty('--b1', a.b1); s.setProperty('--b2', a.b2); s.setProperty('--bf', `'${a.f}'`); s.setProperty('--bink', a.ink);
+  $('h1').textContent = a.h; $('cta1').textContent = a.c; $('lg').textContent = a.n.replace(/[«»]/g, '').split(' ').pop()[0]; $('lg').style.color = a.ink === '#fff' ? '#fff' : a.b2;
+  [...$('ag').children].forEach((b, i) => b.setAttribute('aria-selected', i === cur)); };
+$('ag').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { cur = +b.dataset.i; apply(); } }; apply();
+// калькулятор: цена за штуку и дни на штуку
+const L = [['Посты (картинка + текст)', 'в вашем стиле', 5, 0.25, 10, 30], ['Баннеры', 'все размеры для Meta/Google', 6, 0.25, 5, 30], ['Ролики Reels/Shorts', 'до 60 сек, субтитры, озвучка', 40, 1, 2, 12], ['Лендинги', 'адаптивный, с аналитикой', 250, 7, 0, 3]];
+$('calc').innerHTML = L.map(([n, d, p, , v, mx], i) => `<div class="ln"><div>${n}<small>${d} · $${p} за шт.</small><input type="range" min="0" max="${mx}" value="${v}" data-i="${i}" aria-label="${n}"></div><output id="o${i}">${v}</output><b id="s${i}"></b></div>`).join('');
+const calc = () => { let tot = 0, days = 0, inc = [];
+  L.forEach(([n, , p, dd], i) => { const q = +$('calc').querySelector(`[data-i="${i}"]`).value; $('o' + i).textContent = q; $('s' + i).textContent = '$' + q * p; tot += q * p; days += q * dd; if (q) inc.push(`${n}: ${q}`); });
+  $('tot').textContent = '$' + tot; $('days').textContent = tot ? `Срок — около ${Math.max(7, Math.ceil(days))} дней` : 'Выберите работы';
+  $('incl').innerHTML = inc.map(t => `<li>${t}</li>`).join('') + (tot ? '<li>NDA, без моего имени, исходники</li>' : ''); return tot; };
+$('calc').oninput = calc;
+console.assert(calc() === 10 * 5 + 5 * 6 + 2 * 40, 'калькулятор: 10 постов, 5 баннеров, 2 ролика = $160');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

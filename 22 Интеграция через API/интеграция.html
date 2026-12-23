@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Интеграция через API: сайт → Bitrix24 → Telegram — Pavel Andreev</title>
+<meta name="description" content="Живой пример интеграции: запись с сайта салона сразу становится задачей в Bitrix24 и пушем администратору. Сбой CRM — заявка ждёт в очереди и не теряется.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#2fc6f6;--a2:#8b5cf6;--c1:#dff6ff;--c2:#ede9fe;--c3:#e0f2fe}
+.api{display:grid;grid-template-columns:280px 1fr 300px;gap:16px;align-items:stretch}
+.mini{display:grid;gap:10px;align-content:start}
+.mini label{display:grid;gap:5px;font-size:13px;font-weight:800}
+.mini input,.mini select{width:100%;font:500 14.5px var(--font);padding:11px 13px;border-radius:12px;border:1.5px solid #0000001f;background:#fff;color:#111}
+.sw{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:700;cursor:pointer;padding:10px 12px;border-radius:12px;background:#ef44440f;border:1px dashed #ef444466}
+.sw input{width:18px;height:18px;accent-color:#ef4444}
+.wire{display:flex;flex-direction:column;gap:10px;min-width:0}
+.req{background:#0d1117;color:#c9d1d9;border-radius:16px;padding:14px 16px;font:12.5px/1.6 ui-monospace,Consolas,monospace;overflow:auto;min-height:120px;white-space:pre}
+.req .m{color:#ff7b72;font-weight:700}.req .u{color:#79c0ff}.req .k{color:#7ee787}.req .s{color:#a5d6ff}.req .c{opacity:.5}
+.req h6{margin:0 0 6px;font:800 11px var(--font);letter-spacing:.08em;text-transform:uppercase;color:#8b949e;display:flex;justify-content:space-between}
+.code200{color:#3fb950}.code503{color:#f85149}
+.queue{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;padding:10px 14px;border-radius:12px;background:#f59e0b1f;color:#b45309}
+.queue[hidden]{display:none}
+.bx{background:#eef2f4;border-radius:20px;overflow:hidden;color:#333;display:flex;flex-direction:column}
+.bx .top{background:#2fc6f6;color:#fff;padding:12px 14px;font-weight:800;font-size:14px;display:flex;justify-content:space-between}
+.bx .list{padding:10px;display:grid;gap:8px;align-content:start;flex:1}
+.task{background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;border-left:4px solid #2fc6f6;animation:bpop .4s}
+.task b{display:block;font-size:13.5px}.task span{color:#6b7280;font-size:12px}
+.push{position:relative;margin:10px;background:#fff;border-radius:14px;padding:10px 12px;font-size:12.5px;box-shadow:0 10px 30px -12px #0005;display:flex;gap:10px;align-items:center;animation:bpop .4s}
+.push i{font-style:normal;width:32px;height:32px;border-radius:9px;background:#2aabee;color:#fff;display:grid;place-items:center;flex:none}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.logos div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 10px;text-align:center;font-weight:800;font-size:14px}
+.logos div span{display:block;font-size:26px;margin-bottom:6px}
+.logos small{display:block;font-weight:600;opacity:.6;font-size:12px;margin-top:2px}
+@media (max-width:1050px){.api{grid-template-columns:1fr 1fr}.wire{grid-column:1/-1;order:3}}
+@media (max-width:700px){.api{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Интеграция через API: сайт → Bitrix24 → Telegram — Pavel Andreev">
+<meta property="og:description" content="Живой пример интеграции: запись с сайта салона сразу становится задачей в Bitrix24 и пушем администратору. Сбой CRM — заявка ждёт в очереди и не теряется.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🔌 Интеграция через API</span><span class="chip">Пример 22 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Салон красоты «Лаванда» · демо-проект</span>
+    <h1 class="split">Запись с сайта сразу в CRM — и ни одной потерянной</h1>
+    <p class="lead reveal">Клиентка записалась на сайте — через секунду в Bitrix24 появляется задача, а администратору приходит пуш в Telegram. Если CRM «лежит», заявка ждёт в очереди и уходит сама, когда сервис оживёт.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>1 с</b><span>от сайта до CRM</span></div>
+      <div class="kpi"><b>0</b><span>копирований руками</span></div>
+      <div class="kpi"><b>100%</b><span>заявок доходят даже при сбое</span></div>
+      <div class="kpi"><b>REST</b><span>официальный API, без «костылей»</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=900&q=70" alt="Ресепшен салона красоты" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Живая интеграция</span><h2 class="split">Нажмите «Записаться» и посмотрите, что летит по проводам</h2></div><p>Включите «Bitrix24 недоступен», чтобы увидеть, как интеграция переживает сбой.</p></div>
+  <div class="api reveal">
+    <form class="card mini" id="f">
+      <b style="font-size:17px">💜 Онлайн-запись</b>
+      <label>Имя<input id="nm" value="Ольга"></label>
+      <label>Телефон<input id="ph" value="+373 69 555 210"></label>
+      <label>Услуга<select id="sv"><option>Окрашивание AirTouch</option><option>Стрижка + укладка</option><option>Маникюр с покрытием</option><option>Кератин</option></select></label>
+      <label>Когда<select id="tm"><option>Сегодня, 17:00</option><option>Завтра, 11:30</option><option>Суббота, 14:00</option></select></label>
+      <label class="sw"><input type="checkbox" id="down"> Bitrix24 недоступен (сбой)</label>
+      <button class="btn" id="go">Записаться</button>
+    </form>
+    <div class="wire">
+      <div class="req" id="r1"><h6><span>① Сайт → мой сервис</span><span>webhook</span></h6><span class="c">// ждём запись…</span></div>
+      <div class="req" id="r2"><h6><span>② Мой сервис → Bitrix24</span><span id="code"></span></h6><span class="c">// tasks.task.add</span></div>
+      <div class="queue" id="q" hidden>⏳ Bitrix24 не ответил — заявка в очереди. Повтор через <b id="sec">5</b> с</div>
+    </div>
+    <div class="bx"><div class="top"><span>Bitrix24 · Задачи</span><span id="cnt">2</span></div>
+      <div class="list" id="tasks">
+        <div class="task"><b>Запись: Стрижка — Наталья</b><span>Сегодня, 12:00 · +373 60 ••• 118</span></div>
+        <div class="task"><b>Запись: Маникюр — Ирина</b><span>Сегодня, 15:30 · +373 78 ••• 902</span></div>
+      </div><div id="push"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">С чем связываю</span><h2 class="split">Любой сервис с API</h2></div><p>Если у сервиса есть API или вебхуки — его можно связать с вашим сайтом, таблицами и мессенджерами.</p></div>
+  <div class="logos" data-stagger>
+    <div><span>🟦</span>Bitrix24<small>задачи, сделки</small></div><div><span>🟩</span>amoCRM<small>сделки, контакты</small></div><div><span>🟨</span>1С<small>остатки, счета</small></div>
+    <div><span>💳</span>Оплаты<small>maib, Stripe, PayPal</small></div><div><span>▦</span>Google<small>таблицы, календарь</small></div><div><span>✈️</span>Telegram<small>уведомления, боты</small></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c2">
+    <div class="card reveal"><span class="eyebrow">Почему это надёжно</span>
+      <table class="t" style="margin-top:8px"><tbody>
+        <tr><td>🔁 Повтор при сбое</td><td>заявка ждёт и уходит сама</td></tr>
+        <tr><td>🔐 Ключи в секрете</td><td>в настройках сервера, не в коде сайта</td></tr>
+        <tr><td>🧾 Журнал</td><td>каждая заявка записана: когда, куда, ответ</td></tr>
+        <tr><td>🚨 Тревога</td><td>3 сбоя подряд — мне и вам сообщение</td></tr>
+      </tbody></table></div>
+    <div class="term reveal"><div class="dots"><i></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><pre style="margin:0;white-space:pre-wrap"><span style="color:#8b949e"># integration.py — главное</span>
+<span style="color:#ff7b72">def</span> <span style="color:#d2a8ff">handle</span>(lead):
+    task = bitrix(<span style="color:#a5d6ff">"tasks.task.add"</span>, title=<span style="color:#a5d6ff">f"Запись: {lead.service} — {lead.name}"</span>)
+    <span style="color:#ff7b72">if not</span> task.ok:
+        queue.put(lead, retry_in=<span style="color:#79c0ff">5</span>)   <span style="color:#8b949e"># не теряем</span>
+        <span style="color:#ff7b72">return</span>
+    telegram(ADMIN, <span style="color:#a5d6ff">f"🆕 {lead.name}, {lead.time}"</span>)</pre></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">📎 Код примера: <a href="integration.py">integration.py</a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Свяжем ваши сервисы?</h2><p>Интеграция через API — от $100 и от 5 дней. Сначала бесплатно смотрю, какие API есть у ваших сервисов.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const mask = p => p.replace(/(\d{2,3})\D*(\d{3})\D*(\d{3})$/, '$1 ••• $3');
+let busy = false, id = 4815;
+const j = (k, v, last) => `  <span class="k">"${k}"</span>: <span class="s">"${esc(v)}"</span>${last ? '' : ','}`;
+const send = async L => {
+  $('r2').innerHTML = `<h6><span>② Мой сервис → Bitrix24</span><span id="code">…</span></h6><span class="m">POST</span> <span class="u">/rest/1/•••/tasks.task.add</span>\n{\n${j('TITLE', `Запись: ${L.sv} — ${L.nm}`)}\n${j('DEADLINE', L.tm)}\n${j('DESCRIPTION', `Телефон: ${L.ph}`, 1)}\n}`;
+  await wait(600);
+  if ($('down').checked) { $('code').innerHTML = '<span class="code503">503 Service Unavailable</span>'; return false; }
+  $('code').innerHTML = `<span class="code200">200 OK · {"task":{"id":${id}}}</span>`; return true;
+};
+$('f').onsubmit = async e => { e.preventDefault(); if (busy) return; busy = true; $('go').disabled = true; $('push').innerHTML = '';
+  const L = {nm: $('nm').value.trim() || 'Клиент', ph: $('ph').value.trim(), sv: $('sv').value, tm: $('tm').value};
+  $('r1').innerHTML = `<h6><span>① Сайт → мой сервис</span><span class="code200">получено</span></h6><span class="m">POST</span> <span class="u">/hooks/lavanda/booking</span>\n{\n${j('name', L.nm)}\n${j('phone', L.ph)}\n${j('service', L.sv)}\n${j('time', L.tm, 1)}\n}`;
+  await wait(500);
+  while (!(await send(L))) { $('q').hidden = false; for (let s = 5; s > 0; s--) { $('sec').textContent = s; await wait(1000); if (s === 3 && $('down').checked) toast('Снимите галочку «недоступен» — и заявка уйдёт с повтором'); } }
+  $('q').hidden = true;
+  $('tasks').insertAdjacentHTML('afterbegin', `<div class="task" style="border-color:#8b5cf6"><b>Запись: ${esc(L.sv)} — ${esc(L.nm)}</b><span>${esc(L.tm)} · ${esc(mask(L.ph))} · #${id}</span></div>`);
+  $('cnt').textContent = $('tasks').children.length;
+  $('push').innerHTML = `<div class="push"><i>✈</i><div><b>Лаванда · админ</b><br>🆕 ${esc(L.nm)}: ${esc(L.sv)}, ${esc(L.tm)}</div></div>`;
+  toast('Задача в Bitrix24 и пуш администратору — за 1 секунду'); id++; busy = false; $('go').disabled = false; };
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

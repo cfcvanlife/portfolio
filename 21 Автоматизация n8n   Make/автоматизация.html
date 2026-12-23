@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Автоматизация n8n: заявка с сайта → таблица → Telegram мастеру — Pavel Andreev</title>
+<meta name="description" content="Живая схема n8n для автосервиса: заявка с сайта за 2 секунды попадает в Google Таблицу и в Telegram мастеру.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#ff6d5a;--a2:#f59e0b;--c1:#ffe4dc;--c2:#fff1d6;--c3:#ffe8e8}
+.lab{display:grid;grid-template-columns:300px 1fr;gap:18px}
+.form{display:grid;gap:12px;align-content:start}
+.form label{display:grid;gap:6px;font-size:13px;font-weight:800;opacity:.85}
+.form input,.form select{width:100%;font:500 15px var(--font);padding:12px 14px;border-radius:12px;border:1.5px solid #0000001f;background:#fff;color:#111}
+.canvas{position:relative;background:#1f2230;border-radius:22px;min-height:340px;overflow:hidden;
+  background-image:radial-gradient(#ffffff14 1px,transparent 1.3px);background-size:22px 22px}
+.cv-in{position:relative;width:820px;height:340px;transform-origin:0 0}
+.cv-wrap{overflow-x:auto;overflow-y:hidden;margin:auto 0;padding-top:24px}
+.canvas{display:flex;flex-direction:column}
+.cv-top{position:absolute;left:16px;top:12px;font:700 12px var(--font);color:#9aa3b8;display:flex;gap:10px;align-items:center;z-index:3}
+.cv-top b{color:#fff}.cv-top .live{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+.node{position:absolute;width:132px;transform:translate(-50%,-50%);background:#2b2f40;border:2px solid #3a3f55;border-radius:16px;padding:12px 10px;text-align:center;color:#e5e7eb;transition:border-color .25s,box-shadow .25s,transform .25s;z-index:2}
+.node i{display:grid;place-items:center;width:40px;height:40px;margin:0 auto 6px;border-radius:12px;background:#ffffff10;font-style:normal;font-size:21px}
+.node b{display:block;font-size:13px}.node small{display:block;font-size:11px;color:#9aa3b8;margin-top:2px}
+.node em{position:absolute;top:-10px;right:-8px;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;background:#22c55e;color:#04210f;opacity:0;transform:scale(.6);transition:.25s}
+.node.run{border-color:var(--a);box-shadow:0 0 0 6px #ff6d5a33;transform:translate(-50%,-50%) scale(1.05)}
+.node.ok{border-color:#22c55e}.node.ok em{opacity:1;transform:none}
+.node.skip{opacity:.4}
+svg.edges{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+svg.edges path{fill:none;stroke:#4b5168;stroke-width:2.5}
+svg.edges path.hot{stroke:var(--a);stroke-dasharray:7 7;animation:flow .6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.pkt{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--a);box-shadow:0 0 18px 4px #ff6d5a99;transform:translate(-50%,-50%);z-index:3;opacity:0}
+.res{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:18px}
+.sheet{background:#fff;color:#111;border-radius:18px;overflow:hidden;border:1px solid #0000001a}
+.sheet .bar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#0f9d58;color:#fff;font-weight:800;font-size:13px}
+.sheet table{width:100%;border-collapse:collapse;font-size:13px}
+.sheet th,.sheet td{border:1px solid #e5e7eb;padding:7px 9px;text-align:left;white-space:nowrap}
+.sheet th{background:#f3f4f6;font-size:11px;color:#6b7280}
+.sheet tr.new td{animation:hl 2.4s}
+@keyframes hl{0%,40%{background:#fef3c7}}
+.tg{background:#17212b;border-radius:18px;padding:12px;color:#fff;display:flex;flex-direction:column;gap:8px;min-height:220px}
+.tg .hd{display:flex;gap:10px;align-items:center;font-weight:800;font-size:14px;padding-bottom:8px;border-bottom:1px solid #ffffff14}
+.tg .hd i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2aabee;font-style:normal}
+.tg .msg{background:#182533;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13.5px;line-height:1.5;animation:bpop .4s;max-width:95%}
+.tg .msg small{display:block;text-align:right;color:#7f91a4;font-size:11px}
+.tg .empty{color:#7f91a4;font-size:13px;margin:auto;text-align:center}
+.log{margin-top:18px;max-height:170px}
+.log .l{opacity:0;animation:fin .3s forwards}
+@keyframes fin{to{opacity:1}}
+.before{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.before span{padding:6px 12px;border-radius:10px;background:#0000000d;font-size:13.5px;text-decoration:line-through;opacity:.7}
+@media (max-width:900px){.lab,.res{grid-template-columns:1fr}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Автоматизация n8n: заявка с сайта → таблица → Telegram мастеру — Pavel Andreev">
+<meta property="og:description" content="Живая схема n8n для автосервиса: заявка с сайта за 2 секунды попадает в Google Таблицу и в Telegram мастеру.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">⚙️ Автоматизация n8n / Make</span><span class="chip">Пример 21 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Автосервис «Мотор-Плюс» · демо-проект</span>
+    <h1 class="split">Заявка с сайта — у мастера через 2 секунды</h1>
+    <p class="lead reveal">Раньше заявки приходили на почту, менеджер переписывал их в Excel и звонил мастеру. Теперь n8n делает это сам: чистит телефон, пишет строку в Google Таблицу и присылает мастеру сообщение. Срочные — старшему мастеру.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><s>40 мин</s>2 с</b><span>от заявки до мастера</span></div>
+      <div class="kpi"><b>0</b><span>ручного переписывания</span></div>
+      <div class="kpi"><b>24/7</b><span>работает без людей</span></div>
+      <div class="kpi"><b>$0</b><span>в месяц на своём сервере</span></div>
+    </div>
+    <div class="before reveal"><span>Почта</span><span>Ручной перенос в Excel</span><span>Звонок мастеру</span><span>Потерянные заявки</span></div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=900&q=70" alt="Мастер автосервиса за работой" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте сами</span><h2 class="split">Отправьте заявку — и смотрите, как она идёт</h2></div><p>Слева — форма сайта. В центре — настоящая схема из n8n. Внизу — что увидят таблица и мастер.</p></div>
+  <div class="lab reveal">
+    <form class="card form" id="f">
+      <b style="font-size:17px">🚗 Заявка на ремонт</b>
+      <label>Имя<input id="nm" value="Дмитрий" required></label>
+      <label>Телефон (как угодно)<input id="ph" value="060 123 456" required></label>
+      <label>Автомобиль<input id="car" value="Skoda Octavia 2017"></label>
+      <label>Что случилось<select id="pr"><option>Замена масла</option><option>Стучит подвеска</option><option value="!">🔥 Не заводится</option><option>Шиномонтаж</option></select></label>
+      <button class="btn" id="go" type="submit">Отправить заявку</button>
+      <small class="demo-note">Выберите «Не заводится» — заявка уйдёт по срочной ветке.</small>
+    </form>
+    <div class="canvas"><div class="cv-top"><span class="live"></span><b>Мотор-Плюс: заявки</b> · n8n · активен</div>
+      <div class="cv-wrap"><div class="cv-in" id="cv"><svg class="edges" id="edges"></svg><div class="pkt" id="pkt"></div></div></div></div>
+  </div>
+  <div class="res">
+    <div class="sheet reveal"><div class="bar">▦ Google Таблица · Заявки 2026</div><div class="scroll"><table><thead><tr><th>#</th><th>Время</th><th>Имя</th><th>Телефон</th><th>Авто</th><th>Проблема</th><th>Статус</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+    <div class="tg reveal"><div class="hd"><i>✈</i><div>Бот «Мотор-Плюс»<br><small style="color:#7f91a4;font-weight:600" id="to">мастер: Сергей</small></div></div><div id="msgs" style="display:flex;flex-direction:column;gap:8px;flex:1"><div class="empty">Здесь появится сообщение мастеру</div></div></div>
+  </div>
+  <div class="term log reveal" id="log"><div class="dots"><i></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div style="opacity:.6">Журнал выполнения n8n — отправьте заявку</div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как я это делаю</span><h2 class="split">4 шага, 5 дней</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Разбираю ваш процесс</h3><p>Откуда приходят заявки, кто их обрабатывает, где они теряются.</p></div></div>
+    <div class="step card"><div><h3>Собираю схему в n8n или Make</h3><p>Подключаю сайт, таблицу, Telegram, CRM — то, чем вы уже пользуетесь.</p></div></div>
+    <div class="step card"><div><h3>Ловлю ошибки заранее</h3><p>Пустой телефон, дубль, сбой сервиса — на каждый случай своя ветка и уведомление.</p></div></div>
+    <div class="step card"><div><h3>Сдаю с инструкцией</h3><p>Схема у вас в аккаунте, видео на 5 минут, как её менять. 14 дней поддержки.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Дальше можно</span><h2 class="split">Что ещё автоматизировать в автосервисе</h2></div></div>
+  <div class="c3" data-stagger>
+    <div class="card"><div class="ico">⏰</div><h3 style="font:800 18px var(--font);letter-spacing:0">Напоминание клиенту</h3><p class="muted" style="margin:0">За день до записи — сообщение с адресом и временем.</p></div>
+    <div class="card"><div class="ico">⭐</div><h3 style="font:800 18px var(--font);letter-spacing:0">Просьба об отзыве</h3><p class="muted" style="margin:0">Через 2 дня после ремонта — ссылка на Google Карты.</p></div>
+    <div class="card"><div class="ico">📊</div><h3 style="font:800 18px var(--font);letter-spacing:0">Отчёт за день</h3><p class="muted" style="margin:0">В 20:00 владельцу: сколько заявок, какие, кто взял.</p></div>
+  </div>
+  <p class="reveal" style="margin-top:18px">📎 Схема этого примера: <a href="код/заявка-таблица-telegram.json">заявка-таблица-telegram.json</a> — импортируется в n8n в один клик.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хотите так же у себя?</h2><p>Автоматизация n8n / Make — от $100 и от 5 дней. Схема остаётся у вас, без абонплаты мне.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const N = [
+  {id: 'wh', x: 80, y: 180, i: '🌐', t: 'Webhook', s: 'форма сайта'},
+  {id: 'set', x: 235, y: 180, i: '🧹', t: 'Чистка', s: 'телефон → +373'},
+  {id: 'gs', x: 390, y: 180, i: '▦', t: 'Google Sheets', s: 'новая строка'},
+  {id: 'if', x: 545, y: 180, i: '🔀', t: 'Срочно?', s: '«не заводится»'},
+  {id: 'tg1', x: 720, y: 95, i: '🔥', t: 'Старший мастер', s: 'Telegram'},
+  {id: 'tg2', x: 720, y: 265, i: '✈️', t: 'Мастер', s: 'Telegram'}];
+const fit = () => { const w = $('cv').parentElement.clientWidth, k = Math.max(0.62, Math.min(1.15, w / 820)); $('cv').style.transform = `scale(${k})`; $('cv').style.marginRight = (820 * k - 820) + 'px'; $('cv').parentElement.style.height = 340 * k + 24 + 'px'; };
+addEventListener('resize', fit); requestAnimationFrame(fit);
+const P = Object.fromEntries(N.map(n => [n.id, n]));
+const E = [['wh', 'set'], ['set', 'gs'], ['gs', 'if'], ['if', 'tg1'], ['if', 'tg2']];
+$('cv').insertAdjacentHTML('beforeend', N.map(n => `<div class="node" id="n-${n.id}" style="left:${n.x}px;top:${n.y}px"><em></em><i>${n.i}</i><b>${n.t}</b><small>${n.s}</small></div>`).join(''));
+$('edges').innerHTML = E.map(([a, b]) => { const A = P[a], B = P[b]; const x1 = A.x + 66, x2 = B.x - 66; return `<path id="e-${a}-${b}" d="M${x1} ${A.y} C${x1 + 40} ${A.y} ${x2 - 40} ${B.y} ${x2} ${B.y}"/>`; }).join('');
+const ROWS = [['118', '09:12', 'Наталья', '+373 69 220 145', 'VW Golf', 'Шиномонтаж', 'в работе'], ['119', '10:40', 'Ион', '+373 78 004 912', 'Toyota RAV4', 'Диагностика', 'в работе'], ['120', '11:05', 'Алина', '+373 60 771 302', 'Kia Rio', 'Замена масла', 'новая']];
+$('rows').innerHTML = ROWS.map(r => `<tr>${r.map((c, i) => `<td>${i === 6 ? `<span class="pill ${c === 'новая' ? 'info' : 'ok'}">${c}</span>` : c}</td>`).join('')}</tr>`).join('');
+const norm = p => { let d = p.replace(/\D/g, ''); if (d.startsWith('373')) d = d.slice(3); if (d.startsWith('0')) d = d.slice(1); return d.length === 8 ? `+373 ${d.slice(0, 2)} ${d.slice(2, 5)} ${d.slice(5)}` : null; };
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const log = (t, c = '#c9d1d9') => { $('log').insertAdjacentHTML('beforeend', `<div class="l" style="color:${c}">${t}</div>`); $('log').scrollTop = 1e6; };
+const fly = async (a, b) => { const e = $(`e-${a}-${b}`); e.classList.add('hot'); const A = P[a], B = P[b];
+  await $('pkt').animate([{left: A.x + 66 + 'px', top: A.y + 'px', opacity: 1}, {left: B.x - 66 + 'px', top: B.y + 'px', opacity: 1}], {duration: 420, easing: 'ease-in-out', fill: 'forwards'}).finished; e.classList.remove('hot'); };
+const step = async (id, ms, text) => { const n = $('n-' + id); n.classList.add('run'); await wait(ms); n.classList.remove('run'); n.classList.add('ok'); n.querySelector('em').textContent = ms + ' мс'; log(`<span style="color:#22c55e">✓</span> ${P[id].t.padEnd(16, ' ')} ${ms} мс · ${text}`); };
+let busy = false, no = 121;
+$('f').onsubmit = async e => { e.preventDefault(); if (busy) return; busy = true; $('go').disabled = true;
+  document.querySelectorAll('.node').forEach(n => { n.className = 'node'; }); $('log').querySelectorAll('.l').forEach(l => l.remove());
+  const nm = $('nm').value.trim() || 'Клиент', car = $('car').value.trim() || '—', urgent = $('pr').value === '!', pr = $('pr').selectedOptions[0].text.replace('🔥 ', ''), ph = norm($('ph').value);
+  const t = new Date().toTimeString().slice(0, 5);
+  log(`▶ Запуск #${no} · ${t}`, '#9aa3b8');
+  await step('wh', 120, `получено: ${esc(nm)}, ${esc($('ph').value)}`); await fly('wh', 'set');
+  if (!ph) { $('n-set').classList.add('run'); await wait(300); log('✕ Чистка: телефон не похож на молдавский — заявка ушла менеджеру на проверку', '#f87171'); toast('Телефон с ошибкой — n8n не потеряет заявку, а отдаст её менеджеру'); busy = false; $('go').disabled = false; $('n-set').classList.remove('run'); return; }
+  await step('set', 80, `телефон → ${ph}`); await fly('set', 'gs');
+  await step('gs', 340, `строка ${no} добавлена`);
+  $('rows').insertAdjacentHTML('beforeend', `<tr class="new"><td>${no}</td><td>${t}</td><td>${esc(nm)}</td><td>${ph}</td><td>${esc(car)}</td><td>${esc(pr)}</td><td><span class="pill ${urgent ? 'bad' : 'info'}">${urgent ? 'срочно' : 'новая'}</span></td></tr>`);
+  await fly('gs', 'if'); await step('if', 40, urgent ? 'да → старший мастер' : 'нет → дежурный мастер');
+  const to = urgent ? 'tg1' : 'tg2'; $('n-' + (urgent ? 'tg2' : 'tg1')).classList.add('skip');
+  await fly('if', to); await step(to, 260, 'сообщение доставлено');
+  $('to').textContent = urgent ? 'старший мастер: Андрей' : 'мастер: Сергей';
+  $('msgs').querySelector('.empty')?.remove();
+  $('msgs').insertAdjacentHTML('beforeend', `<div class="msg">${urgent ? '🔥 <b>СРОЧНО</b> · ' : '🆕 '}<b>Заявка #${no}</b><br>👤 ${esc(nm)} · <a style="color:#6ab3f3" href="#">${ph}</a><br>🚗 ${esc(car)}<br>🔧 ${esc(pr)}<small>${t} ✓✓</small></div>`);
+  log(`■ Готово за 0,84 с · следующая заявка — так же`, '#ffb86b');
+  toast(`Заявка #${no} у мастера — без единого клика менеджера`); no++; busy = false; $('go').disabled = false; };
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс: веб-аналитика интернет-магазина «ЭкоДом» — Pavel Andreev</title>
+<meta name="description" content="GA4, Tag Manager, цели и пиксели: магазин видит, откуда приходят покупатели и где теряются.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#1f8a4c;--a2:#0ea5a4;--c1:#c8f0d6;--c2:#ffe2b8;--c3:#d4e6ff}
+.dash{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.chart{position:relative;height:280px}
+.chart svg{width:100%;height:100%;overflow:visible}
+.chart .ln{fill:none;stroke:var(--a);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.chart .ln2{fill:none;stroke:#ff9f1c;stroke-width:2.5;stroke-dasharray:6 6}
+.chart .area{fill:url(#ga);opacity:0;transition:opacity 1.2s .6s}
+.chart.drawn .area{opacity:1}
+.chart .grid line{stroke:var(--line)}
+.chart .grid text{font-size:11px;fill:currentColor;opacity:.5}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:8px 12px;font-size:13px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .15s}
+.vline{stroke:var(--a);stroke-dasharray:3 4;opacity:0}
+.legend{display:flex;gap:16px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:3px;margin-right:6px;vertical-align:3px}
+.seg{display:inline-flex;background:#0000000a;border-radius:12px;padding:4px}
+.seg button{border:0;background:none;font:700 13px var(--font);padding:7px 12px;border-radius:9px;cursor:pointer;color:inherit}
+.seg button.on{background:var(--card-solid);box-shadow:0 2px 8px #0001}
+.donut{--p:0;width:190px;aspect-ratio:1;border-radius:50%;margin:10px auto 18px;position:relative;
+  background:conic-gradient(#1f8a4c 0 calc(var(--p)*.38%),#e1306c 0 calc(var(--p)*.65%),#1877f2 0 calc(var(--p)*.83%),#8b5cf6 0 calc(var(--p)*.95%),#ff9f1c 0 calc(var(--p)*1%),#0000000d 0);transition:--p 1.8s cubic-bezier(.2,.8,.2,1)}
+.donut::before{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--card-solid)}
+.donut b{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 24px/1.1 var(--display)}
+.donut b small{font:600 12px var(--font);opacity:.6}
+.src{display:grid;gap:8px;font-size:14px}
+.src div{display:flex;align-items:center;gap:8px}.src i{width:10px;height:10px;border-radius:3px}.src b{margin-left:auto}
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:150px 1fr 90px;gap:14px;align-items:center;font-size:14px}
+.fstep .bar{height:34px;border-radius:12px}
+.fstep .bar i{border-radius:12px}
+.fstep b{font-family:var(--display);text-align:right}
+.drop{font-size:12px;font-weight:800;color:#dc2626;margin:-4px 0 0 168px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.px{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:var(--card-solid);box-shadow:0 10px 24px -16px #0004;font-weight:800;font-size:14px}
+.px .live{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e88;animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+@media (max-width:900px){.dash{grid-template-columns:1fr}.fstep{grid-template-columns:100px 1fr 64px;font-size:13px}.drop{margin-left:114px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Кейс: веб-аналитика интернет-магазина «ЭкоДом» — Pavel Andreev">
+<meta property="og:description" content="GA4, Tag Manager, цели и пиксели: магазин видит, откуда приходят покупатели и где теряются.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📈 Веб-аналитика</span><span class="chip">Пример 10</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · интернет-магазин «ЭкоДом»</span>
+    <h1 class="split">Магазин наконец видит, откуда деньги</h1>
+    <p class="lead reveal">Реклама шла в трёх соцсетях, а владелец не знал, какая приносит покупки. Настроил GA4, Tag Manager, цели «заявка» и «покупка», пиксели рекламы — и собрал понятный отчёт, как этот.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b data-count="12480">12 480</b><span>посетителей за 30 дней</span></div>
+      <div class="kpi"><b data-count="312">312</b><span>покупок</span></div>
+      <div class="kpi"><b><span data-count="2.5">2,5</span>%</b><span>конверсия в покупку</span></div>
+      <div class="kpi"><b><span data-count="96700">96 700</span></b><span>лей выручки с сайта</span></div>
+    </div>
+  </div>
+  <div style="position:relative" class="reveal zoom">
+    <div class="ph tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=70" alt="Графики аналитики" fetchpriority="high"></div>
+    <div class="float" style="left:-18px;bottom:40px"><b>7 целей</b>отслеживаются</div>
+    <div class="float" style="right:-14px;top:30px;animation-delay:-2s"><b>−30%</b>лишних трат на рекламу</div>
+  </div>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Отчёт для владельца</span><h2 class="split">Всё важное — на одном экране</h2></div><p>Наведите на график — увидите цифры за день. Данные демонстрационные.</p></div>
+  <div class="dash">
+    <div class="card reveal">
+      <div class="row" style="flex-wrap:wrap;margin-bottom:12px"><div class="legend"><span><i style="background:var(--a)"></i>Посетители</span><span><i style="background:#ff9f1c"></i>Покупки ×20</span></div>
+        <div class="seg" id="seg"><button data-d="7">7 дней</button><button data-d="30" class="on">30 дней</button></div></div>
+      <div class="chart" id="chart"></div>
+    </div>
+    <div class="card reveal right">
+      <h3 style="margin-bottom:0">Откуда приходят</h3>
+      <div class="donut" data-p="100"><b>12 480<small>визитов</small></b></div>
+      <div class="src">
+        <div><i style="background:#1f8a4c"></i>Google (поиск)<b>38%</b></div>
+        <div><i style="background:#e1306c"></i>Instagram<b>27%</b></div>
+        <div><i style="background:#1877f2"></i>Facebook Ads<b>18%</b></div>
+        <div><i style="background:#8b5cf6"></i>Прямые заходы<b>12%</b></div>
+        <div><i style="background:#ff9f1c"></i>Email-рассылка<b>5%</b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal left">
+    <span class="eyebrow">Воронка продаж</span><h3>Где теряются покупатели</h3>
+    <div class="funnel">
+      <div class="fstep"><span>Зашли на сайт</span><div class="bar"><i data-w="100%"></i></div><b>12 480</b></div>
+      <div class="fstep"><span>Смотрели товар</span><div class="bar"><i data-w="49%"></i></div><b>6 100</b></div>
+      <div class="fstep"><span>В корзину</span><div class="bar"><i data-w="24%"></i></div><b>1 480</b></div>
+      <span class="drop">↓ 65% бросают корзину — точка роста</span>
+      <div class="fstep"><span>Оформление</span><div class="bar"><i data-w="12%"></i></div><b>520</b></div>
+      <div class="fstep"><span>Покупка</span><div class="bar"><i data-w="7%"></i></div><b>312</b></div>
+    </div>
+  </div>
+  <div class="card reveal right">
+    <span class="eyebrow">Что видно из отчёта</span><h3>3 вывода за первый месяц</h3>
+    <div class="steps" style="grid-template-columns:1fr">
+      <div class="step"><div><h3>Instagram продаёт лучше Facebook</h3><p>При меньшем бюджете — в 1,8 раза больше покупок. Бюджет перераспределили.</p></div></div>
+      <div class="step"><div><h3>Корзину бросают на доставке</h3><p>Стоимость доставки видна только в конце. Вынесли её в карточку товара.</p></div></div>
+      <div class="step"><div><h3>Email-рассылка окупается лучше всех</h3><p>5% визитов, но 14% выручки. Рассылку сделали еженедельной.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что отслеживается</span><h2 class="split">7 событий и 4 пикселя</h2></div><p>Каждое действие покупателя записывается — без переделки сайта, через Google Tag Manager.</p></div>
+  <div class="card reveal scroll"><table class="t">
+    <thead><tr><th>Событие</th><th>Когда срабатывает</th><th>Зачем владельцу</th><th>Статус</th></tr></thead>
+    <tbody>
+      <tr><td><b>page_view</b></td><td>Открыта любая страница</td><td>Сколько людей и откуда</td><td><span class="pill ok">✓ работает</span></td></tr>
+      <tr><td><b>view_item</b></td><td>Открыта карточка товара</td><td>Какие товары смотрят чаще</td><td><span class="pill ok">✓ работает</span></td></tr>
+      <tr><td><b>add_to_cart</b></td><td>Кнопка «В корзину»</td><td>Что хотят купить</td><td><span class="pill ok">✓ работает</span></td></tr>
+      <tr><td><b>begin_checkout</b></td><td>Начато оформление</td><td>Где бросают покупку</td><td><span class="pill ok">✓ работает</span></td></tr>
+      <tr><td><b>purchase</b> 🎯</td><td>Заказ оплачен</td><td>Выручка по каждому каналу рекламы</td><td><span class="pill ok">✓ цель</span></td></tr>
+      <tr><td><b>generate_lead</b> 🎯</td><td>Отправлена форма заявки</td><td>Сколько заявок приносит реклама</td><td><span class="pill ok">✓ цель</span></td></tr>
+      <tr><td><b>click_call</b></td><td>Нажат номер телефона</td><td>Звонки с сайта тоже считаются</td><td><span class="pill ok">✓ работает</span></td></tr>
+    </tbody></table></div>
+  <div class="tags reveal" style="margin-top:18px">
+    <span class="px"><span class="live"></span>Google Analytics 4</span><span class="px"><span class="live"></span>Google Tag Manager</span>
+    <span class="px"><span class="live"></span>Meta Pixel (Facebook, Instagram)</span><span class="px"><span class="live"></span>Google Ads</span><span class="px"><span class="live"></span>TikTok Pixel</span>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как работал</span><h2 class="split">По шагам</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Аудит</h3><p>Что уже стоит на сайте, какие действия покупателей важны бизнесу.</p></div></div>
+    <div class="step card"><div><h3>Tag Manager и GA4</h3><p>Один контейнер на всех страницах, поток данных и электронная торговля.</p></div></div>
+    <div class="step card"><div><h3>Цели и пиксели</h3><p>«Заявка», «покупка», звонки; пиксели Meta, Google Ads и TikTok с суммой заказа.</p></div></div>
+    <div class="step card"><div><h3>Проверка и отчёт</h3><p>Тестовые покупки в режиме отладки, понятный отчёт и инструкция владельцу.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Хотите знать, какая реклама работает?</h2><p>Настройка аналитики — от $30 и от 2 дней. Покажу, куда уходят деньги и где теряются клиенты.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: магазин из примера 02, цифры в отчёте демонстрационные. © Pavel Andreev</footer>
+
+<script>
+// график: посетители и покупки по дням (детерминированные демо-данные)
+const box = document.getElementById('chart');
+let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const DAYS = Array.from({length: 30}, (_, i) => { const wk = [0.86, 1, 1.02, 0.98, 1.08, 1.22, 1.15][i % 7], v = Math.round((300 + i * 4.5) * wk + rnd() * 60);
+  return {v, p: Math.round(v * (0.02 + rnd() * 0.012))}; });
+const draw = n => {
+  const d = DAYS.slice(-n), W = box.clientWidth || 600, H = 280, L = 34, B = 24, max = Math.ceil(Math.max(...d.map(x => x.v)) / 100) * 100;
+  const X = i => L + i * (W - L - 6) / (d.length - 1), Y = v => (H - B) - v / max * (H - B - 10);
+  const pts = d.map((x, i) => [X(i), Y(x.v)]), pts2 = d.map((x, i) => [X(i), Y(x.p * 20)]);
+  const path = p => p.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  const grid = [0, .25, .5, .75, 1].map(k => `<line x1="${L}" x2="${W}" y1="${Y(max * k)}" y2="${Y(max * k)}"/><text x="0" y="${Y(max * k) + 4}">${Math.round(max * k)}</text>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a4c" stop-opacity=".28"/><stop offset="1" stop-color="#1f8a4c" stop-opacity="0"/></linearGradient></defs>
+    <g class="grid">${grid}</g><path class="area" d="${path(pts)} L${X(d.length - 1)} ${H - B} L${L} ${H - B}Z"/><path class="ln2" d="${path(pts2)}"/><path class="ln" d="${path(pts)}"/>
+    <line class="vline" y1="0" y2="${H - B}"/><circle class="pt" r="6" fill="#fff" stroke="#1f8a4c" stroke-width="3" opacity="0"/></svg><div class="tip"></div>`;
+  const ln = box.querySelector('.ln'), len = ln.getTotalLength();
+  ln.style.strokeDasharray = len; ln.style.strokeDashoffset = len; box.classList.remove('drawn');
+  requestAnimationFrame(() => { ln.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1)'; ln.style.strokeDashoffset = 0; box.classList.add('drawn'); });
+  const svg = box.querySelector('svg'), tip = box.querySelector('.tip'), vl = box.querySelector('.vline'), pt = box.querySelector('.pt');
+  const today = new Date();
+  svg.onpointermove = e => {
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(d.length - 1, Math.round((x - L) / (W - L - 6) * (d.length - 1))));
+    const day = new Date(today - (d.length - 1 - i) * 864e5).toLocaleDateString('ru-RU', {day: 'numeric', month: 'short'});
+    vl.setAttribute('x1', X(i)); vl.setAttribute('x2', X(i)); vl.style.opacity = 1; pt.setAttribute('cx', X(i)); pt.setAttribute('cy', Y(d[i].v)); pt.setAttribute('opacity', 1);
+    tip.innerHTML = `<b>${day}</b><br>${d[i].v} посетителей · ${d[i].p} покупок`; tip.style.opacity = 1;
+    tip.style.left = X(i) / W * r.width + 'px'; tip.style.top = Y(d[i].v) / H * r.height + 'px';
+  };
+  svg.onpointerleave = () => { tip.style.opacity = 0; vl.style.opacity = 0; pt.setAttribute('opacity', 0); };
+};
+let days = 30;
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { draw(days); o.disconnect(); } }, {threshold: .3}).observe(box);
+document.getElementById('seg').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  days = +b.dataset.d; document.querySelectorAll('#seg button').forEach(x => x.classList.toggle('on', x === b)); draw(days); };
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => box.querySelector('svg') && draw(days), 200); });
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

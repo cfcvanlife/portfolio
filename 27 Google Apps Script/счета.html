@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Apps Script: счета и письма из таблицы по кнопке — Pavel Andreev</title>
+<meta name="description" content="Кнопка в Google Таблице создаёт счёт PDF и отправляет письмо каждому клиенту. Живой макет для агентства праздников.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0f9d58;--a2:#f4b400;--c1:#dcfce7;--c2:#fef9c3;--c3:#fce7f3}
+.gs{background:#fff;color:#202124;border-radius:20px;overflow:hidden;border:1px solid #0000001a;box-shadow:0 40px 80px -40px #0005}
+.gs .tb{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:13.5px;flex-wrap:wrap}
+.gs .tb b{font-size:15px}.gs .tb .mn{position:relative}
+.gs .tb .mn>button{border:0;background:#fce8b2;border-radius:8px;padding:6px 12px;font:800 13px var(--font);cursor:pointer;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #f4b40044}}
+.gs .dd{position:absolute;top:110%;left:0;background:#fff;border-radius:10px;box-shadow:0 12px 30px -8px #0004;padding:6px;min-width:230px;z-index:5;display:none}
+.gs .dd.on{display:block}.gs .dd button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font:600 13.5px var(--font);cursor:pointer}.gs .dd button:hover{background:#f1f3f4}
+.gs table{width:100%;border-collapse:collapse;font-size:13px}
+.gs th{background:#f8f9fa;color:#5f6368;font-weight:700;font-size:11.5px;border:1px solid #e5e7eb;padding:6px 8px}
+.gs td{border:1px solid #e5e7eb;padding:7px 9px;white-space:nowrap}
+.gs td[contenteditable]{background:#fffbea;outline:0}.gs td[contenteditable]:focus{box-shadow:inset 0 0 0 2px #1a73e8}
+.gs tr.cur td{background:#e8f0fe}
+.gs td.n{color:#5f6368;background:#f8f9fa;text-align:center;width:34px}
+.out2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.inv{background:#fff;color:#222;border-radius:14px;padding:24px 26px;font-size:13px;box-shadow:0 20px 40px -24px #0005;aspect-ratio:1/1.25;display:flex;flex-direction:column;gap:10px;animation:bpop .35s}
+.inv .h{display:flex;justify-content:space-between;align-items:flex-start}
+.inv .lg{font:800 22px var(--display);color:#db2777}.inv table{width:100%;border-collapse:collapse}.inv td{padding:7px 0;border-bottom:1px solid #eee}
+.inv .tot{margin-top:auto;display:flex;justify-content:space-between;font:800 18px var(--font);border-top:2px solid #222;padding-top:10px}
+.gm{background:#fff;color:#202124;border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.55;box-shadow:0 20px 40px -24px #0005;display:flex;flex-direction:column;gap:10px}
+.gm .row{font-size:13px;color:#5f6368;justify-content:flex-start}
+.att{display:inline-flex;gap:8px;align-items:center;border:1px solid #dadce0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;align-self:flex-start}
+.att i{font-style:normal;background:#ea4335;color:#fff;font-size:10px;padding:3px 5px;border-radius:4px}
+@media (max-width:900px){.out2{grid-template-columns:1fr}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Google Apps Script: счета и письма из таблицы по кнопке — Pavel Andreev">
+<meta property="og:description" content="Кнопка в Google Таблице создаёт счёт PDF и отправляет письмо каждому клиенту. Живой макет для агентства праздников.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">▦ Google Apps Script</span><span class="chip">Пример 27 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Агентство праздников «Конфетти» · демо-проект</span>
+    <h1 class="split">Одна кнопка в таблице — счета ушли всем клиентам</h1>
+    <p class="lead reveal">Менеджер собирал счёт в Word, сохранял в PDF, писал письмо, прикладывал файл — и так 20 раз. Теперь в Google Таблице есть кнопка: скрипт сам делает счёт по шаблону, отправляет письмо и отмечает «Отправлено».</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><s>15 мин</s>5 с</b><span>на один счёт</span></div>
+      <div class="kpi"><b>1</b><span>кнопка в привычной таблице</span></div>
+      <div class="kpi"><b>$0</b><span>подписок — всё внутри Google</span></div>
+      <div class="kpi"><b>✓</b><span>статус в таблице — видно, кому ушло</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=70" alt="Праздничные шары" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Нажмите «🎉 Конфетти → Отправить счета»</h2></div><p>Жёлтые ячейки можно менять — счёт пересчитается. Нажмите на строку, чтобы увидеть её счёт и письмо.</p></div>
+  <div class="gs reveal">
+    <div class="tb"><b>▦ Конфетти — заявки</b><span>Файл</span><span>Правка</span><span>Вид</span><div class="mn"><button id="mb">🎉 Конфетти ▾</button><div class="dd" id="dd"><button id="send">📨 Отправить счета новым</button><button id="one">📄 Счёт для выбранной строки</button></div></div></div>
+    <div class="scroll"><table><thead><tr><th></th><th>Клиент</th><th>Email</th><th>Праздник</th><th>Дата</th><th>Гостей</th><th>Сумма, лей</th><th>Статус</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div class="out2 reveal"><div class="inv" id="inv"></div><div class="gm" id="gm"></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="c2">
+    <div class="card reveal"><span class="eyebrow">Что ещё умеет Apps Script</span>
+      <table class="t" style="margin-top:8px"><tbody>
+        <tr><td>📅</td><td>Заявка из Google Формы → событие в календаре</td></tr>
+        <tr><td>📊</td><td>Отчёт за неделю в понедельник в 9:00 — на почту</td></tr>
+        <tr><td>📄</td><td>Договоры по шаблону Google Docs</td></tr>
+        <tr><td>🔔</td><td>Напоминание об оплате через 3 дня, если статус «не оплачено»</td></tr>
+      </tbody></table></div>
+    <div class="term reveal"><div class="dots"><i></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><pre style="margin:0;white-space:pre-wrap"><span style="color:#8b949e">// Code.gs — суть</span>
+<span style="color:#ff7b72">function</span> <span style="color:#d2a8ff">sendInvoices</span>() {
+  rows().filter(r =&gt; !r.status).forEach(r =&gt; {
+    <span style="color:#ff7b72">const</span> pdf = makeInvoice(r);          <span style="color:#8b949e">// шаблон → PDF</span>
+    GmailApp.sendEmail(r.email, <span style="color:#a5d6ff">`Счёт: ${r.event}`</span>,
+      letter(r), { attachments: [pdf] });
+    r.setStatus(<span style="color:#a5d6ff">'Отправлено ' + now()</span>);
+  });
+}</pre></div>
+  </div>
+  <p class="reveal" style="margin-top:16px">📎 Код примера: <a href="Code.gs">Code.gs</a></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Ваша таблица может больше</h2><p>Google Apps Script — от $20 и от 2 дней. Работает в вашем Google-аккаунте, без подписок.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: бизнес вымышленный, данные примерные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), wait = ms => new Promise(r => setTimeout(r, ms));
+const R = [
+  {c: 'Мария Лупу', e: 'maria@example.com', ev: 'День рождения 7 лет', d: '20.12.2026', g: 12, s: 3600, st: 'Отправлено 12.12'},
+  {c: 'ООО «ТехноСвет»', e: 'office@example.com', ev: 'Новогодний корпоратив', d: '27.12.2026', g: 40, s: 18500, st: ''},
+  {c: 'Андрей Чобану', e: 'andrei@example.com', ev: 'Выписка из роддома', d: '18.12.2026', g: 8, s: 1900, st: ''},
+  {c: 'Елена Морару', e: 'elena@example.com', ev: 'Свадьба: декор зала', d: '10.01.2027', g: 70, s: 24000, st: ''}];
+let cur = 1;
+const fmt = n => n.toLocaleString('ru-RU');
+const lines = r => [['Оформление шарами', Math.round(r.s * .45)], ['Ведущий, 3 часа', Math.round(r.s * .35)], ['Фотозона', r.s - Math.round(r.s * .45) - Math.round(r.s * .35)]];
+const table = () => { $('tb').innerHTML = R.map((r, i) => `<tr class="${i === cur ? 'cur' : ''}" data-i="${i}"><td class="n">${i + 2}</td><td>${r.c}</td><td>${r.e}</td><td>${r.ev}</td><td>${r.d}</td><td contenteditable data-k="g">${r.g}</td><td contenteditable data-k="s">${fmt(r.s)}</td><td>${r.st === "⏳" ? "<span class=\"pill info\">⏳ отправляется…</span>" : r.st ? `<span class="pill ok">✓ ${r.st}</span>` : '<span class="pill warn">новая</span>'}</td></tr>`).join('');
+  $('tb').querySelectorAll('tr').forEach(tr => tr.onclick = () => { if (cur !== +tr.dataset.i) { cur = +tr.dataset.i; table(); show(); } });
+  $('tb').querySelectorAll('[contenteditable]').forEach(td => td.onblur = () => { const r = R[td.parentElement.dataset.i], v = parseInt(td.textContent.replace(/\D/g, '')) || 0; r[td.dataset.k] = v; table(); show(); }); };
+const show = () => { const r = R[cur], no = 2026120 + cur;
+  $('inv').innerHTML = `<div class="h"><div><div class="lg">Конфетти</div><small>агентство праздников</small></div><div style="text-align:right"><b>СЧЁТ № ${no}</b><br><small>от 14.12.2026</small></div></div>
+    <div><small style="color:#888">Плательщик</small><br><b>${r.c}</b><br>${r.ev}, ${r.d}, гостей: ${r.g}</div>
+    <table>${lines(r).map(([n, p]) => `<tr><td>${n}</td><td style="text-align:right">${fmt(p)} лей</td></tr>`).join('')}</table>
+    <div class="tot"><span>Итого</span><span>${fmt(r.s)} лей</span></div><small style="color:#888">Оплата в течение 3 дней. Спасибо, что празднуете с нами!</small>`;
+  $('gm').innerHTML = `<div class="row"><b style="color:#202124">Счёт № ${no}: ${r.ev}</b></div><div class="row">От: Конфетти &lt;hello@konfetti.example&gt; · Кому: ${r.e}</div>
+    <div>Здравствуйте, ${r.c.split(' ')[0].replace('ООО', 'коллеги')}!<br><br>Спасибо за заказ — «${r.ev}» ${r.d}. Во вложении счёт на <b>${fmt(r.s)} лей</b>. Если что-то нужно поменять — просто ответьте на это письмо.<br><br>С праздничным настроением,<br>команда «Конфетти» 🎉</div>
+    <div class="att"><i>PDF</i>Счёт_${no}.pdf</div>
+    <span class="pill ${r.st ? 'ok' : 'warn'}" style="align-self:flex-start">${r.st ? '✓ отправлено' : 'ещё не отправлено — нажмите кнопку в меню'}</span>`; };
+$('mb').onclick = e => { e.stopPropagation(); $('dd').classList.toggle('on'); };
+document.addEventListener('click', () => $('dd').classList.remove('on'));
+$('one').onclick = () => { show(); toast('Счёт для строки ' + (cur + 2) + ' готов'); };
+$('send').onclick = async () => { const todo = R.filter(r => !r.st); if (!todo.length) { toast('Все счета уже отправлены ✓'); return; }
+  for (const r of todo) { cur = R.indexOf(r); r.st = '⏳'; table(); show(); await wait(700); r.st = 'Отправлено ' + new Date().toTimeString().slice(0, 5); table(); show(); await wait(250); }
+  toast(`Отправлено счетов: ${todo.length}. Менеджер ничего не делал руками`); };
+table(); show();
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Протоколы совещаний — решения, задачи, сроки — Pavel Andreev</title>
+<meta name="description" content="Запись планёрки → протокол: решения, задачи с исполнителями и сроками, сообщение в чат команды. Подписка на месяц.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#7c3aed;--a2:#a78bfa;--c1:#ede9fe;--c2:#f5d0fe;--c3:#f5f3ff;--chat-bg:#d7e3ea;--bub-out:#effdde}
+.flow3{display:grid;grid-template-columns:.9fr 1.3fr .9fr;gap:18px;align-items:start}.flow3>*{min-width:0}
+audio{width:100%;margin-top:6px}
+.wave{display:flex;align-items:center;gap:2px;height:60px;margin-top:12px;cursor:pointer}
+.wave i{flex:1;border-radius:2px;background:color-mix(in srgb,var(--a) 28%,transparent);transition:background .2s}
+.wave i.p{background:var(--a)}
+.lines{margin-top:12px;font-size:14px;max-height:300px;overflow:auto}
+.lines p{margin:0;padding:5px 8px;border-radius:8px;cursor:pointer}.lines p.on{background:color-mix(in srgb,var(--a) 14%,transparent)}
+.lines time{font:800 11.5px ui-monospace,Consolas,monospace;color:var(--a);margin-right:6px}
+.doc h3{font:800 20px var(--font);letter-spacing:0;margin:0 0 2px}
+.doc .meta{font-size:13px;opacity:.65;margin-bottom:12px}
+.doc h4{font:800 13px var(--font);text-transform:uppercase;letter-spacing:.1em;color:var(--a);margin:16px 0 8px}
+.doc ul{margin:0;padding-left:18px;font-size:14.5px}.doc li{margin:4px 0}
+.tasks td{font-size:14px}.tasks td:first-child{width:30px}
+.tasks input{width:18px;height:18px;accent-color:var(--a);cursor:pointer}
+.tasks tr.done td:not(:first-child){opacity:.5;text-decoration:line-through}
+.tasks .who{font-weight:800;white-space:nowrap}
+.src{font:700 11px ui-monospace,Consolas,monospace;color:var(--a);cursor:pointer;white-space:nowrap}
+.device{height:600px}
+.prog{display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:800;margin-top:12px}
+.prog .bar{flex:1;height:8px;border-radius:99px;background:#0000000f;overflow:hidden}.prog .bar i{display:block;height:100%;background:var(--a);transition:width .4s}
+@media (max-width:1100px){.flow3{grid-template-columns:1fr 1fr}.flow3>.card:nth-child(2){grid-column:1/-1;order:-1}}
+@media (max-width:760px){.flow3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Протоколы совещаний — решения, задачи, сроки — Pavel Andreev">
+<meta property="og:description" content="Запись планёрки → протокол: решения, задачи с исполнителями и сроками, сообщение в чат команды. Подписка на месяц.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="leaves" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🗂️ Протоколы совещаний</span><span class="chip">Пример 57 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Салон «Лаванда» · планёрка понедельника</span>
+    <h1 class="split">После планёрки никто не скажет «я не знал»</h1>
+    <p class="lead reveal">Вы записываете встречу на телефон. В тот же день команда получает в чат протокол: что решили, кто что делает и к какому сроку. В конце месяца — сводка, какие задачи выполнены.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>42 с</b><span>длилась планёрка</span></div>
+      <div class="kpi"><b data-count="3">0</b><span>решения</span></div>
+      <div class="kpi"><b data-count="4">0</b><span>задачи со сроками</span></div>
+      <div class="kpi"><b>день в день</b><span>протокол в чате команды</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=70" alt="Совещание команды" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Запись → протокол → чат</span><h2 class="split">Послушайте, что получилось</h2></div><p>Нажмите ▶ или на любую строку записи. У каждой задачи есть ссылка на момент записи, где о ней сказали. Отмечайте выполненные задачи.</p></div>
+  <div class="flow3 reveal">
+    <div class="card"><span class="eyebrow">1 · Запись</span><audio id="au" controls preload="metadata" src="исходные данные/планёрка салона.wav"></audio><div class="wave" id="wave" aria-hidden="true"></div><div class="lines" id="lines"></div></div>
+    <div class="card doc"><span class="eyebrow">2 · Протокол</span><h3>Планёрка салона «Лаванда»</h3><div class="meta">Понедельник · 9:00 · ведущая — управляющая · участники: Ольга, Анна, мастера смены</div>
+      <h4>Положение дел</h4><ul><li>На неделе 42 записи, пятница заполнена полностью <span class="src" data-t="5.4">00:05</span></li><li>Была жалоба клиентки на опоздание с маникюром <span class="src" data-t="18.4">00:18</span></li></ul>
+      <h4>Решения</h4><ul><li>С понедельника между записями — запас 10 минут <span class="src" data-t="21.5">00:21</span></li><li>Запускаем акцию: второй визит со скидкой 15% <span class="src" data-t="26.8">00:26</span></li><li>Инвентаризация — в субботу после закрытия <span class="src" data-t="35">00:35</span></li></ul>
+      <h4>Задачи</h4><div class="scroll"><table class="t tasks" id="tasks"></table></div>
+      <div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div></div>
+    <div><span class="eyebrow">3 · Чат команды</span><div class="device"><div class="screen"><div class="app-head"><div class="av">Л</div><div><b>Лаванда · команда</b><small>7 участников</small></div></div><div class="chat" id="chat"></div></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal"><span class="eyebrow">Чем это лучше записи</span><h3 style="font:800 22px var(--font);letter-spacing:0">40 минут встречи → 1 экран текста</h3>
+    <ul class="incl" style="margin-top:14px"><li>Только решения и задачи — без пересказа разговора</li><li>У каждой задачи есть исполнитель и срок. Если не назвали — помечаю «⚠ назначить»</li><li>Ссылка на момент записи — легко проверить, что именно сказали</li><li>В конце месяца — сводка: что сделано, что зависло</li></ul></div>
+  <div class="card reveal"><span class="eyebrow">Было → стало</span><h3 style="font:800 22px var(--font);letter-spacing:0">Первая версия → эта</h3>
+    <ul class="incl" style="margin-top:14px"><li>Потерялся срок: «Анна делает пост до четверга» — теперь срок в задаче</li><li>Задачи оформлены таблицей: кто, что, к какому сроку</li><li>Отмечено, что на инвентаризацию никто не назначен</li><li>Добавил готовое сообщение для чата команды</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Подписка на месяц</span><h2 class="split">Три пакета</h2></div><p>Оплата помесячно, отменить можно в любой момент. Записи — голосовое, Zoom, Google Meet.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>Еженедельно</h3><div class="pr">$30 <small>/ мес</small></div><ul class="incl"><li>До 4 встреч в месяц, до 60 минут</li><li>Протокол: решения, задачи, сроки</li><li>Протокол в тот же день</li><li class="no">Сообщение в чат и контроль задач</li></ul></div>
+    <div class="tier best"><h3>Каждая встреча</h3><div class="pr">$80 <small>/ мес</small></div><ul class="incl"><li>До 20 встреч в месяц</li><li>Протокол + готовое сообщение в Telegram-чат команды</li><li>Задачи в общей таблице</li><li>Сводка за месяц: сделано / зависло</li></ul></div>
+    <div class="tier"><h3>С контролем задач</h3><div class="pr">$150 <small>/ мес</small></div><ul class="incl"><li>Всё из «Каждой встречи»</li><li>Напоминания исполнителям накануне срока</li><li>Еженедельный отчёт руководителю</li><li>Протоколы на русском и румынском</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>3 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Запись</h3><p>Включаете диктофон на телефоне или запись в Zoom и пересылаете файл мне в Telegram.</p></div></div>
+      <div class="step"><div><h3>Протокол</h3><p>Расшифровываю, выделяю решения и задачи, сверяю сроки по записи.</p></div></div>
+      <div class="step"><div><h3>Рассылка</h3><p>Отправляю вам протокол и готовое сообщение для чата команды.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>А если на встрече говорят все сразу?</summary><p>Разберу по голосам. Если не понятно, кто взял задачу, помечаю «⚠ уточнить», а не угадываю.</p></details>
+      <details><summary>Можно разово, без подписки?</summary><p>Да, разовая расшифровка и конспект — услуга №56, от $10.</p></details>
+      <details><summary>Кто увидит записи?</summary><p>Только я. Записи удаляю после сдачи протокола, могу подписать соглашение о неразглашении.</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="исходные данные/планёрка салона.wav">запись планёрки</a> · <a href="планёрка салона — конспект.md">протокол (Markdown)</a> · <a href="планёрка салона — расшифровка.txt">расшифровка</a> · <a href="старая версия/планёрка салона — конспект.md">первая версия</a></p>
+  <div class="cta reveal zoom"><div><h2>Хотите, чтобы решения не терялись?</h2><p>От $30 в месяц. Пришлите запись одной встречи — первый протокол сделаю бесплатно.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: салон и сотрудники вымышленные. © Pavel Andreev</footer>
+
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id), au = $('au');
+// тайм-коды — по паузам в записи
+const L = [[0, 'Доброе утро всем. Начинаем планёрку салона «Лаванда».'], [5.4, 'Первое. На неделе у нас 42 записи. Пятница заполнена полностью.'],
+  [11.7, 'Второе. Ольга, на тебе две новые клиентки на окрашивание в среду. Проверь краску заранее.'], [18.4, 'Третье. Была жалоба на опоздание с маникюром.'],
+  [21.5, 'Поэтому с понедельника между записями ставим 10 минут запаса.'], [26.8, 'Четвёртое. Запускаем акцию: второй визит со скидкой 15%.'],
+  [31.7, 'Анна делает пост до четверга.'], [35, 'И последнее. В субботу инвентаризация после закрытия. Нужны два человека.'], [39.5, 'Вопросы есть? Тогда всем хорошего дня.']];
+const END = 42.2, fmt = t => `00:${String(Math.floor(t)).padStart(2, '0')}`;
+const T = [{who: 'Ольга', what: 'Проверить краску для двух новых клиенток на окрашивание', when: 'до среды', t: 11.7},
+  {who: 'Анна', what: 'Подготовить пост об акции «второй визит −15%»', when: 'до четверга', t: 31.7},
+  {who: 'Администратор (уточнить)', what: 'Ставить 10 минут запаса между записями', when: 'с понедельника', t: 21.5},
+  {who: '⚠ назначить', what: 'Два человека на инвентаризацию после закрытия', when: 'суббота', t: 35}];
+$('lines').innerHTML = L.map(([t, s], i) => `<p data-t="${t}" data-i="${i}"><time>${fmt(t)}</time>${s}</p>`).join('');
+$('tasks').innerHTML = '<tr><th></th><th>Кто</th><th>Что</th><th>Срок</th></tr>' + T.map((x, i) => `<tr data-i="${i}"><td><input type="checkbox" aria-label="Выполнено: ${x.what}"></td><td class="who">${x.who}</td><td>${x.what} <span class="src" data-t="${x.t}">${fmt(x.t)}</span></td><td style="white-space:nowrap">${x.when}</td></tr>`).join('');
+const prog = () => { const d = $('tasks').querySelectorAll('input:checked').length; $('pt').textContent = `Выполнено ${d} из ${T.length}`; $('pb').style.width = d / T.length * 100 + '%';
+  $('tasks').querySelectorAll('tr[data-i]').forEach(r => r.classList.toggle('done', r.querySelector('input').checked)); };
+$('tasks').onchange = () => { prog(); const d = $('tasks').querySelectorAll('input:checked').length; if (d === T.length) toast('Все задачи планёрки выполнены 🎉'); };
+document.addEventListener('click', e => { const el = e.target.closest('[data-t]'); if (el && !e.target.matches('input')) { au.currentTime = +el.dataset.t + 0.05; au.play().catch(() => {}); } });
+// «волна» по паузам: высота столбиков — псевдослучайная, но стабильная
+$('wave').innerHTML = Array.from({length: 84}, (_, i) => `<i style="height:${18 + Math.abs(Math.sin(i * 1.7) * Math.cos(i * .37)) * 82}%"></i>`).join('');
+$('wave').onclick = e => { const r = $('wave').getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * END; au.play().catch(() => {}); };
+au.addEventListener('timeupdate', () => { const p = au.currentTime / END, i = L.findLastIndex(l => l[0] <= au.currentTime);
+  [...$('wave').children].forEach((w, j) => w.classList.toggle('p', j / 84 < p));
+  $('lines').querySelectorAll('p').forEach(x => x.classList.toggle('on', +x.dataset.i === i)); });
+// сообщение в чат команды
+const MSG = `📋 Планёрка, понедельник\n\n✅ Решили:\n• между записями — запас 10 минут\n• акция: второй визит −15%\n• инвентаризация в субботу после закрытия\n\n📌 Задачи:\n${T.map(x => `• ${x.who} — ${x.what.toLowerCase()} (${x.when})`).join('\n')}`;
+const chat = async () => { const c = $('chat'); c.innerHTML = '<div class="sys">Сегодня</div>'; await new Promise(r => setTimeout(r, 700));
+  c.insertAdjacentHTML('beforeend', `<div class="bub me">${MSG}<small>12:40 ✓✓</small></div>`); await new Promise(r => setTimeout(r, 1300));
+  c.insertAdjacentHTML('beforeend', '<div class="bub bot"><b>Ольга</b>\nКраску проверю сегодня 👍<small>12:43</small></div>'); await new Promise(r => setTimeout(r, 1200));
+  c.insertAdjacentHTML('beforeend', '<div class="bub bot"><b>Анна</b>\nПост пришлю в среду на согласование<small>12:45</small></div>'); await new Promise(r => setTimeout(r, 1200));
+  c.insertAdjacentHTML('beforeend', '<div class="bub bot"><b>Ион</b>\nНа инвентаризацию могу я<small>12:51</small></div>'); c.scrollTop = c.scrollHeight; };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { chat(); o.disconnect(); } }).observe($('chat'));
+prog();
+console.assert(T.every(x => x.when) && L.length === 9, 'у каждой задачи есть срок');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

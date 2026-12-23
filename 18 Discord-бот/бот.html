@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Discord-бот: модерация, роли, мини-игры — Pavel Andreev</title>
+<meta name="description" content="Discord-бот для игрового сообщества: удаляет спам, выдаёт роли по реакции, играет с участниками.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#5865f2;--a2:#eb459e;--c1:#3b2a8a;--c2:#7a1f5c;--c3:#1e3a8a}
+.dc{display:grid;grid-template-columns:72px 220px 1fr 220px;height:620px;border-radius:22px;overflow:hidden;background:#313338;color:#dbdee1;font-family:"Manrope",system-ui,sans-serif;box-shadow:0 50px 100px -40px #000c}
+.srv{background:#1e1f22;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0}
+.srv i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#313338;font-style:normal;font-size:22px;transition:border-radius .2s}
+.srv i.on,.srv i:hover{border-radius:16px;background:var(--a)}
+.chs{background:#2b2d31;padding:14px 8px;font-size:14.5px}
+.chs h4{margin:0 8px 14px;color:#fff;font-size:15px}
+.chs small{display:block;margin:14px 8px 6px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#949ba4;text-transform:uppercase}
+.chs button{display:block;width:100%;text-align:left;border:0;background:none;color:#949ba4;font:600 14.5px var(--font);padding:7px 10px;border-radius:6px;cursor:pointer}
+.chs button.on{background:#404249;color:#fff}.chs button:hover{background:#35373c;color:#dbdee1}
+.main{display:flex;flex-direction:column;min-width:0}
+.main .top{padding:13px 16px;border-bottom:1px solid #1f2023;font-weight:800;color:#fff}
+.feed{flex:1;overflow:auto;padding:12px 0;scroll-behavior:smooth}
+.m{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:5px 16px;animation:bpop .3s}
+.m:hover{background:#2e3035}
+.m .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#5865f2}
+.m b{color:#fff;font-weight:800}.m b.bot::after{content:"БОТ";margin-left:6px;font-size:10px;background:var(--a);color:#fff;border-radius:4px;padding:1px 5px;vertical-align:2px}
+.m time{font-size:12px;color:#949ba4;margin-left:6px}
+.m p{margin:2px 0 0;font-size:15px;line-height:1.4;word-wrap:break-word}
+.m.del p{color:#f23f43;text-decoration:line-through;opacity:.6}
+.emb{margin-top:6px;border-left:4px solid var(--a);background:#2b2d31;border-radius:6px;padding:10px 14px;max-width:420px}
+.emb.ok{border-color:#23a55a}.emb.mod{border-color:#f23f43}
+.coin{display:inline-block;font-size:40px;animation:flip 1.1s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:rotateY(0) translateY(0)}50%{transform:rotateY(900deg) translateY(-20px)}to{transform:rotateY(1800deg)}}
+.reacts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.reacts button{border:1px solid #3f4147;background:#2b2d31;color:#dbdee1;border-radius:8px;padding:4px 10px;font:700 14px var(--font);cursor:pointer}
+.reacts button.on{border-color:var(--a);background:#5865f233}
+.inp{margin:0 16px 16px;display:flex;gap:8px;background:#383a40;border-radius:10px;padding:4px 6px 4px 14px}
+.inp input{flex:1;min-width:0;border:0;background:none;color:#dbdee1;font:15px var(--font);outline:none;padding:10px 0}
+.inp button{border:0;background:none;color:#b5bac1;font-size:18px;cursor:pointer}
+.cmds{display:flex;gap:6px;padding:0 16px 10px;flex-wrap:wrap}
+.cmds button{border:0;background:#2b2d31;color:#c9cdfb;border-radius:8px;padding:6px 10px;font:700 13px ui-monospace,Consolas,monospace;cursor:pointer}
+.mem{background:#2b2d31;padding:14px 10px;font-size:14px;overflow:auto}
+.mem small{display:block;margin:6px 8px 8px;font-size:11.5px;font-weight:800;color:#949ba4;text-transform:uppercase}
+.mem div{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px}
+.mem div i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#404249;position:relative}
+.mem div i::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#23a55a;border:2px solid #2b2d31}
+.role{font-size:11px;font-weight:800;border-radius:5px;padding:1px 6px;margin-left:auto}
+@media (max-width:1000px){.dc{grid-template-columns:1fr;height:640px}.srv,.mem{display:none}.chs{display:flex;gap:4px;overflow-x:auto;padding:8px}.chs h4,.chs small{display:none}.chs button{width:auto;flex:none}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Discord-бот: модерация, роли, мини-игры — Pavel Andreev">
+<meta property="og:description" content="Discord-бот для игрового сообщества: удаляет спам, выдаёт роли по реакции, играет с участниками.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body class="dark">
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🎮 Discord-бот</span><span class="chip">Пример 18</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · игровое сообщество «Пиксель»</span>
+    <h1 class="split">Бот, который держит порядок и развлекает сервер</h1>
+    <p class="lead reveal">5 000 участников, 3 модератора, которые не успевают. Бот удаляет спам и мат за долю секунды, сам выдаёт роли по реакции и проводит мини-игры, чтобы в чате было живо. Попробуйте ниже — это настоящий интерфейс Discord.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>&lt;<span data-count="1">1</span> с</b><span>на удаление спама</span></div>
+      <div class="kpi"><b>−<span data-count="70">70</span>%</b><span>работы модераторов</span></div>
+      <div class="kpi"><b><span data-count="4">4</span></b><span>роли выдаются сами</span></div>
+      <div class="kpi"><b><span data-count="4">4</span> дня</b><span>до запуска</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=70" alt="Игровая комната" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Попробуйте</span><h2 class="split">Вы — участник сервера «Пиксель»</h2></div><p>Нажмите команду, напишите слово «казино» в чат или поставьте реакцию в канале #роли — посмотрите, что сделает бот.</p></div>
+  <div class="dc reveal">
+    <div class="srv"><i class="on">🎮</i><i>🏆</i><i>🎨</i><i>＋</i></div>
+    <div class="chs" id="chs"><h4>Пиксель</h4><small>Текстовые каналы</small>
+      <button class="on" data-c="general"># общий</button><button data-c="roles"># роли</button><button data-c="rules"># правила</button></div>
+    <div class="main"><div class="top" id="ctitle"># общий</div><div class="feed" id="feed"></div>
+      <div class="cmds" id="cmds"><button>!coin</button><button>!roll</button><button>!help</button><button>купи казино тут</button></div>
+      <form class="inp" id="f"><input id="msg" placeholder="Написать в #общий" autocomplete="off" aria-label="Сообщение"><button aria-label="Отправить">➤</button></form></div>
+    <div class="mem"><small>В сети — 4</small>
+      <div><i>🦊</i>Вы<span class="role" id="myroles"></span></div><div><i>🐺</i>Alex_Pro<span class="role" style="background:#f23f4333;color:#f87171">Модер</span></div>
+      <div><i>🐸</i>Kira</div><div><i>🤖</i>Пиксель-бот<span class="role" style="background:#5865f233;color:#a5b4fc">БОТ</span></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="term reveal left"><div class="dots"><i></i><i></i><i></i></div><pre><span class="m"># bot.py — фрагмент: модерация и роли (discord.py)</span>
+<span class="b">@bot.event</span>
+<span class="b">async def</span> on_message(message):
+    <span class="b">if</span> any(w <span class="b">in</span> message.content.lower() <span class="b">for</span> w <span class="b">in</span> banned_words):
+        <span class="b">await</span> message.delete()
+        <span class="b">await</span> message.channel.send(
+            <span class="y">f"{message.author.mention} пост удалён"</span>, delete_after=<span class="g">5</span>)
+
+<span class="b">@bot.event</span>
+<span class="b">async def</span> on_raw_reaction_add(payload):
+    role = discord.utils.get(guild.roles, name=role_name)
+    <span class="b">await</span> member.add_roles(role)</pre></div>
+  <div class="card reveal right">
+    <span class="eyebrow">Что вы получаете</span><h3>Бот под ваш сервер</h3>
+    <ul style="list-style:none;padding:0;margin:0 0 14px;display:grid;gap:9px">
+      <li>✅ Фильтр слов и ссылок — список правите сами</li><li>✅ Роли по реакции: игры, регион, уведомления</li><li>✅ Мини-игры: монетка, кубик, викторина</li>
+      <li>✅ Приветствие новичков и лог действий для модераторов</li><li>✅ Запуск на сервере 24/7 и инструкция</li>
+    </ul>
+    <a href="bot.py" style="font-weight:800;color:var(--a);text-decoration:none">📄 Посмотреть код бота →</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Наведите порядок на сервере</h2><p>Discord-бот — от $30 и от 4 дней. Модерация, роли, игры, уведомления о стримах — по вашему списку.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: сообщество вымышленное. © Pavel Andreev</footer>
+
+<script>
+const feed = document.getElementById('feed'), esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t = () => new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
+const BOT = ['🤖', 'Пиксель-бот', true], ME = ['🦊', 'Вы'];
+const post = ([av, name, bot], html, cls = '') => { feed.insertAdjacentHTML('beforeend', `<div class="m ${cls}"><span class="av" style="${bot ? '' : 'background:#404249'}">${av}</span><div><b class="${bot ? 'bot' : ''}">${name}</b><time>сегодня в ${t()}</time><p>${html}</p></div></div>`); feed.scrollTop = 1e6; return feed.lastElementChild; };
+const BANNED = ['казино', 'спам', 'дешёвые голоса', 'bit.ly'];
+const myRoles = new Set(), ROLES = {'⭐': ['Участник', '#fbbf24'], '🎮': ['Геймер', '#34d399'], '🎨': ['Художник', '#f472b6'], '🔔': ['Новости', '#60a5fa']};
+const drawRoles = () => { document.getElementById('myroles').innerHTML = [...myRoles].map(e => `<span style="color:${ROLES[e][1]}">${ROLES[e][0]} </span>`).join(''); };
+const CH = {
+  general: () => { post(['🐺', 'Alex_Pro'], 'Всем привет! Вечером турнир, кто с нами? 🏆'); post(['🐸', 'Kira'], 'Я в деле!'); post(BOT, 'Добро пожаловать в «Пиксель», <b style="color:#c9cdfb">@Вы</b>! Загляните в <b>#роли</b>, чтобы выбрать игры 👋'); },
+  roles: () => { const m = post(BOT, '<div class="emb"><b>Выберите роли</b><br>⭐ Участник · 🎮 Геймер · 🎨 Художник · 🔔 Новости<br><small style="opacity:.7">Нажмите реакцию — роль появится справа у вас в профиле</small></div>');
+    m.querySelector('p').insertAdjacentHTML('beforeend', `<div class="reacts">${Object.keys(ROLES).map(e => `<button data-e="${e}" class="${myRoles.has(e) ? 'on' : ''}">${e} ${myRoles.has(e) ? 2 : 1}</button>`).join('')}</div>`); },
+  rules: () => post(BOT, '<div class="emb mod"><b>Правила сервера</b><br>1. Без оскорблений и спама<br>2. Без рекламы и ссылок-сокращалок<br>3. Нарушение — удаление, повтор — мут на час</div>')
+};
+let cur = 'general';
+const open = ch => { cur = ch; feed.innerHTML = ''; document.querySelectorAll('#chs button').forEach(b => b.classList.toggle('on', b.dataset.c === ch));
+  document.getElementById('ctitle').textContent = '# ' + {general: 'общий', roles: 'роли', rules: 'правила'}[ch]; document.getElementById('msg').placeholder = 'Написать в ' + document.getElementById('ctitle').textContent; CH[ch](); };
+document.getElementById('chs').onclick = e => { const b = e.target.closest('button'); if (b) open(b.dataset.c); };
+feed.addEventListener('click', e => { const b = e.target.closest('.reacts button'); if (!b) return; const em = b.dataset.e;
+  if (myRoles.has(em)) { myRoles.delete(em); b.classList.remove('on'); b.textContent = em + ' 1'; toast(`Роль «${ROLES[em][0]}» снята`); }
+  else { myRoles.add(em); b.classList.add('on'); b.textContent = em + ' 2'; toast(`Бот выдал роль «${ROLES[em][0]}» ✓`); }
+  drawRoles(); });
+const send = text => {
+  if (!text) return; if (cur === 'rules') open('general');
+  const m = post(ME, esc(text));
+  if (BANNED.some(w => text.toLowerCase().includes(w))) {
+    setTimeout(() => { m.classList.add('del'); post(BOT, `<div class="emb mod">🛡 <b>Сообщение удалено</b> — запрещённое слово или ссылка. Это предупреждение 1 из 3.</div>`); setTimeout(() => m.remove(), 1800); }, 500); return; }
+  const cmd = text.trim().toLowerCase();
+  setTimeout(() => {
+    if (cmd === '!coin') { const r = Math.random() < .5 ? 'Орёл' : 'Решка'; post(BOT, `<div class="emb ok"><span class="coin">🪙</span><br>Монетка крутится… <b>${r}</b>!</div>`); }
+    else if (cmd === '!roll') post(BOT, `<div class="emb ok">🎲 Выпало <b>${1 + Math.floor(Math.random() * 6)}</b> из 6</div>`);
+    else if (cmd === '!help') post(BOT, '<div class="emb"><b>Команды</b><br><code>!coin</code> — монетка · <code>!roll</code> — кубик · <code>!help</code> — помощь<br>Роли — в канале #роли</div>');
+  }, 450);
+};
+document.getElementById('f').onsubmit = e => { e.preventDefault(); const i = document.getElementById('msg'); send(i.value.trim().slice(0, 200)); i.value = ''; };
+document.getElementById('cmds').onclick = e => { const b = e.target.closest('button'); if (b) send(b.textContent); };
+open('general');
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Перевод документов и локализация сайтов — Pavel Andreev</title>
+<meta name="description" content="Русский ↔ английский ↔ румынский. Перевод, который звучит естественно, и сайт, адаптированный под язык: кнопки, цены, даты. Живое сравнение.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#1d4ed8;--a2:#0ea5e9;--c1:#dbeafe;--c2:#e0f2fe;--c3:#eff6ff}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card-solid)}
+.par>div{min-width:0}
+.par .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:800;font-size:13.5px;background:#0000000a;border-bottom:1px solid var(--line)}
+.par .col+.col{border-left:1px solid var(--line)}
+.par p{margin:0;padding:12px 18px;font-size:15px;line-height:1.6;transition:background .25s;cursor:default}
+.par p.h{font-weight:800;font-size:17px}
+.par p.on{background:color-mix(in srgb,var(--a) 10%,transparent)}
+.par .term{border-bottom:2px dotted var(--a);cursor:help}
+.gl{display:grid;gap:8px}
+.gl div{display:grid;grid-template-columns:1fr 24px 1fr;gap:8px;align-items:center;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.gl div span:nth-child(2){opacity:.4;text-align:center}
+.gl s{opacity:.55;font-size:12.5px;display:block}
+.site{border-radius:22px;overflow:hidden;background:#1c120c;color:#f8efe6;box-shadow:0 40px 80px -40px #000a}
+.site .bar{display:flex;gap:6px;padding:10px 14px;background:#2a1d14}.site .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.site .bar i+i{background:#febc2e}.site .bar i+i+i{background:#28c840}
+.site .bar span{margin-left:10px;font:600 12px ui-monospace,Consolas,monospace;opacity:.6}
+.site nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;flex-wrap:wrap}
+.site nav b{font:800 17px var(--display)}
+.site nav div{display:flex;gap:16px;font-size:14px;opacity:.85;flex-wrap:wrap}
+.site .lang{display:flex;gap:4px;background:#ffffff1a;border-radius:99px;padding:3px}
+.site .lang button{border:0;background:none;color:#fff;font:800 12px var(--font);padding:5px 10px;border-radius:99px;cursor:pointer}
+.site .lang button[aria-pressed=true]{background:#d4a373;color:#1c120c}
+.site .hero2{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;padding:12px 22px 26px;align-items:center}
+.site .hero2>*{min-width:0}
+.site h3{font:800 clamp(24px,3vw,38px)/1.08 var(--display);margin:0 0 12px;letter-spacing:-.02em}
+.site ul{margin:0 0 16px;padding-left:18px;font-size:14.5px;opacity:.9}
+.site .cta2{display:inline-block;background:#d4a373;color:#1c120c;font-weight:800;padding:12px 20px;border-radius:99px;font-size:15px}
+.site .pricecard{background:#ffffff12;border-radius:18px;padding:16px;font-size:14px}
+.site .pricecard div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ffffff1a}
+.site img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:10px;background:#3a2a20}
+.lenm{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;font-weight:700}
+.lenm span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+@media (max-width:900px){.par{grid-template-columns:minmax(0,1fr)}.par .col+.col{border-left:0;border-top:1px solid var(--line)}.site .hero2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Перевод документов и локализация сайтов — Pavel Andreev">
+<meta property="og:description" content="Русский ↔ английский ↔ румынский. Перевод, который звучит естественно, и сайт, адаптированный под язык: кнопки, цены, даты. Живое сравнение.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🌍 Перевод и локализация</span><span class="chip">Пример 58 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Русский · English · Română</span>
+    <h1 class="split">Перевод, который не звучит как перевод</h1>
+    <p class="lead reveal">Документы, статьи, презентации и сайты — на английский и румынский. Перевожу смысл, а не слова: «средний чек» становится «average order value», а не «average check». Для сайта адаптирую кнопки, цены, даты и проверяю, что всё помещается.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b>3</b><span>языка: RU, EN, RO</span></div>
+      <div class="kpi"><b data-count="6">0</b><span>терминов в глоссарии примера</span></div>
+      <div class="kpi"><b>Word</b><span>оформление сохраняется</span></div>
+      <div class="kpi"><b>2 дня</b><span>срок от заявки</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=70" alt="Карта мира" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Документ</span><h2 class="split">Оригинал и перевод — абзац к абзацу</h2></div><p>Наведите на абзац — подсветится пара. Подчёркнутые термины — наведите, чтобы увидеть, почему выбран такой перевод.</p></div>
+  <div class="par reveal" id="par"><div class="col"><div class="hd">🇷🇺 Оригинал <span class="muted">статья, 1 стр.</span></div></div><div class="col"><div class="hd">🇬🇧 English <span class="muted">естественный американский</span></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal"><span class="eyebrow">Глоссарий</span><h3 style="font:800 22px var(--font);letter-spacing:0">Как перевёл термины — и почему</h3><p class="muted">Глоссарий прикладываю к каждому заказу: следующие документы будут звучать одинаково.</p><div class="gl" id="gl"></div></div>
+  <div class="card reveal"><span class="eyebrow">Было → стало</span><h3 style="font:800 22px var(--font);letter-spacing:0">Первая версия → эта</h3>
+    <ul class="incl" style="margin-top:14px"><li>В английском файле осталась русская строка «статья — ИИ для малого бизнеса — английский» — убрал</li><li>Кальки «average check», «Excel troubles», «Artificial Intelligence» с большой буквы — заменил естественными формулировками</li><li>Оформил документ: стили заголовков, выноска с выводом</li><li>Добавил подзаголовок для англоязычного читателя</li></ul></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Локализация сайта</span><h2 class="split">Переключите язык сайта</h2></div><p>Локализация — это не только текст: цена «35 лей» превращается в «35 MDL», часы работы — в «8 am – 9 pm», а кнопка не должна вылезать за край.</p></div>
+  <div class="site reveal" id="site"></div>
+  <div class="lenm reveal" id="lenm"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что вы покупаете</span><h2 class="split">Три пакета</h2></div><p>Цена фиксируется до начала работы. Срок — от 2 дней.</p></div>
+  <div class="tiers" data-stagger>
+    <div class="tier"><h3>Документ</h3><div class="pr">$10 <small>– 20</small></div><ul class="incl"><li>До 1 800 знаков (~1 страница)</li><li>RU ↔ EN или RU ↔ RO</li><li>Оформление Word сохраняется</li><li class="no">Глоссарий терминов</li></ul></div>
+    <div class="tier best"><h3>Пакет документов</h3><div class="pr">$60</div><ul class="incl"><li>До 10 страниц</li><li>Глоссарий — единые термины во всех файлах</li><li>Word, PDF, презентации</li><li>Вычитка носителем стиля: без калек</li></ul></div>
+    <div class="tier"><h3>Локализация сайта</h3><div class="pr">$200</div><ul class="incl"><li>Сайт до 10 страниц на 1 язык</li><li>Тексты, меню, кнопки, формы, мета-теги</li><li>Цены, даты, единицы — по правилам языка</li><li>Проверка вёрстки: ничего не обрезано</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="reveal"><span class="eyebrow">Как работаем</span><h2>3 шага</h2>
+    <div class="steps" style="grid-template-columns:1fr;margin-top:18px">
+      <div class="step"><div><h3>Файл и цель</h3><p>Для кого перевод: клиенты в США, партнёры в Румынии, грант, тендер. От этого зависит стиль.</p></div></div>
+      <div class="step"><div><h3>Перевод и глоссарий</h3><p>Перевожу, согласую спорные термины с вами.</p></div></div>
+      <div class="step"><div><h3>Готовые файлы</h3><p>В том же формате, что оригинал. Для сайта — проверяю на телефоне и компьютере.</p></div></div>
+    </div></div>
+  <div class="reveal"><span class="eyebrow">Вопросы</span><h2>Частые вопросы</h2>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>Это машинный перевод?</summary><p>Черновик делает нейросеть, но каждую фразу я вычитываю и переписываю, чтобы звучало естественно. Видно по примеру выше.</p></details>
+      <details><summary>Нотариальный перевод делаете?</summary><p>Нет, только перевод без заверения. Для нотариуса нужен присяжный переводчик.</p></details>
+      <details><summary>А перевод видео?</summary><p>Субтитры и перевод — услуга №44, дубляж голосом — услуга №45.</p></details>
+    </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="reveal">📎 Файлы примера: <a href="статья — ИИ для малого бизнеса — английский.docx">перевод (Word)</a> · <a href="исходные данные/статья — ИИ для малого бизнеса.txt">оригинал</a> · <a href="старая версия/статья — ИИ для малого бизнеса — английский.docx">первая версия</a></p>
+  <div class="cta reveal zoom"><div><h2>Нужен перевод или сайт на другом языке?</h2><p>От $10 и от 2 дней. Пришлите файл или ссылку — назову цену за 15 минут.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: кофейня вымышленная. © Pavel Andreev</footer>
+
+<script src="kit.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const G = {'средний чек': ['average order value', 'average check', '«Check» в США — это сам счёт. Бизнес говорит «average order value» (AOV).'],
+  'касса': ['POS system', 'cash register', 'Речь о выгрузке данных — значит, программа кассы, а не ящик для денег.'],
+  'Excel-мучений': ['spreadsheet pain', 'Excel troubles', 'Сохранил шутливый тон оригинала, а не перевёл дословно.'],
+  'в стиле бизнеса': ['in your brand’s voice', 'in your business style', 'Устойчивое маркетинговое выражение.'],
+  'записывает клиента': ['books appointments', 'books clients', 'Для салона записывают на услугу, а не «бронируют клиента».'],
+  'берёт эту рутину на себя': ['take this routine off your plate', 'takes over this routine', 'Разговорное «off your plate» — так говорят владельцу бизнеса, а не в учебнике.']};
+const RU = ['Пять способов, как ИИ экономит время малому бизнесу', 'Владелец небольшой кофейни или салона тратит до трети рабочего дня на рутину: ответы в мессенджерах, запись клиентов, отчёты и посты. Искусственный интеллект берёт эту рутину на себя — и это уже не дорого.',
+  '1. Ответы клиентам 24/7. ИИ-администратор в Telegram или Instagram отвечает на вопросы о ценах и часах работы и записывает клиента, даже ночью.', '2. Посты и контент-план. За полчаса ИИ готовит план публикаций на месяц и черновики постов в стиле бизнеса.',
+  '3. Отчёты без Excel-мучений. Выгрузка из кассы превращается в понятный отчёт: выручка по дням, лучшие товары, средний чек.', '4. Ответы на отзывы. ИИ пишет вежливые ответы на каждый отзыв в Google — владелец только проверяет и публикует.',
+  '5. Видео для соцсетей. Из одного длинного видео ИИ нарезает короткие ролики с субтитрами для Reels и Shorts.', 'Начать проще всего с одной задачи, которая отнимает больше всего времени, и через месяц посчитать сэкономленные часы.'];
+const EN = ['Five Ways AI Saves Time for Small Businesses', 'The owner of a small coffee shop or beauty salon can spend up to a third of the working day on routine: answering messages, booking clients, preparing reports and writing posts. Artificial intelligence can take this routine off your plate — and it is no longer expensive.',
+  '1. Answering customers 24/7. An AI assistant in Telegram or Instagram answers questions about prices and opening hours and books appointments — even at night.', '2. Posts and a content plan. In half an hour, AI drafts a month-long publishing plan and post drafts in your brand’s voice.',
+  '3. Reports without spreadsheet pain. A sales export from your POS system turns into a clear report: revenue by day, best-selling items and average order value.', '4. Replies to reviews. AI writes a polite reply to every Google review — the owner just checks it and hits publish.',
+  '5. Social media videos. AI cuts one long video into short clips with subtitles for Reels and Shorts.', 'Where to start: pick the one task that takes up most of your time — and after a month, count the hours you have saved.'];
+const mark = (s, side) => Object.entries(G).reduce((t, [ru, [en, , why]]) => { const k = side ? en.split(' — ')[0] : ru; return t.replace(k, `<span class="term" title="${ru} → ${en.split(' — ')[0]}: ${why}">${k}</span>`); }, s);
+const cols = $('par').querySelectorAll('.col');
+cols[0].insertAdjacentHTML('beforeend', RU.map((p, i) => `<p data-i="${i}" class="${i ? '' : 'h'}">${mark(p, 0)}</p>`).join(''));
+cols[1].insertAdjacentHTML('beforeend', EN.map((p, i) => `<p data-i="${i}" class="${i ? '' : 'h'}" lang="en">${mark(p, 1)}</p>`).join(''));
+const hi = i => $('par').querySelectorAll('p').forEach(p => p.classList.toggle('on', p.dataset.i === i));
+$('par').addEventListener('mouseover', e => { const p = e.target.closest('p'); hi(p ? p.dataset.i : null); });
+$('par').addEventListener('mouseleave', () => hi(null));
+$('par').addEventListener('click', e => { const p = e.target.closest('p'); hi(p ? p.dataset.i : null); });
+$('gl').innerHTML = Object.entries(G).map(([ru, [en, bad, why]]) => `<div title="${why}"><b>${ru}</b><span>→</span><span><b lang="en">${en.split(' — ')[0]}</b><s lang="en">${bad}</s></span></div>`).join('');
+// мини-сайт кофейни на трёх языках
+const S = {ru: {url: 'zernoipar.md', nav: ['Меню', 'О нас', 'Контакты'], h: 'Кофе из зерна, которое мы обжарили на этой неделе', li: ['Завтраки до 12:00', 'Розетки и Wi-Fi у каждого стола', 'Кофе с собой'], btn: 'Построить маршрут', hours: 'Каждый день 8:00–21:00', pr: [['Капучино', '35 лей'], ['Флэт уайт', '40 лей'], ['Сырники', '55 лей']], date: '14.12.2026'},
+  en: {url: 'zernoipar.md/en', nav: ['Menu', 'About', 'Contact'], h: 'Coffee from beans we roasted this week', li: ['Breakfast until noon', 'Power outlets and Wi-Fi at every table', 'Coffee to go'], btn: 'Get directions', hours: 'Open daily 8 am – 9 pm', pr: [['Cappuccino', '35 MDL'], ['Flat white', '40 MDL'], ['Cottage cheese pancakes', '55 MDL']], date: 'Dec 14, 2026'},
+  ro: {url: 'zernoipar.md/ro', nav: ['Meniu', 'Despre noi', 'Contact'], h: 'Cafea din boabe prăjite chiar săptămâna aceasta', li: ['Mic dejun până la ora 12:00', 'Prize și Wi-Fi la fiecare masă', 'Cafea la pachet'], btn: 'Cum ajungi', hours: 'Zilnic 8:00–21:00', pr: [['Cappuccino', '35 lei'], ['Flat white', '40 lei'], ['Clătite cu brânză', '55 lei']], date: '14.12.2026'}};
+let L = 'en';
+const site = () => { const s = S[L];
+  $('site').innerHTML = `<div class="bar"><i></i><i></i><i></i><span>${s.url}</span></div><nav><b>Зерно и Пар</b><div>${s.nav.map(n => `<span>${n}</span>`).join('')}</div><div class="lang">${['ru', 'en', 'ro'].map(k => `<button aria-pressed="${k === L}" data-l="${k}">${k.toUpperCase()}</button>`).join('')}</div></nav>
+    <div class="hero2 fade-in" lang="${L}"><div><h3>${s.h}</h3><ul>${s.li.map(x => `<li>${x}</li>`).join('')}</ul><span class="cta2">${s.btn}</span><p style="opacity:.7;font-size:13.5px;margin:14px 0 0">${s.hours} · ${s.date}</p></div>
+    <div><img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy"><div class="pricecard">${s.pr.map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div></div></div>`;
+  $('lenm').innerHTML = ['ru', 'en', 'ro'].map(k => `<span style="${k === L ? 'border-color:var(--a);color:var(--a)' : ''}">${k.toUpperCase()}: заголовок ${S[k].h.length} знаков</span>`).join('') + '<span>RO длиннее EN на ' + Math.round((S.ro.h.length / S.en.h.length - 1) * 100) + '% — проверяю, что кнопки и заголовки помещаются</span>';
+};
+$('site').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { L = b.dataset.l; site(); } };
+site();
+console.assert(RU.length === EN.length, 'абзацы оригинала и перевода совпадают');
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

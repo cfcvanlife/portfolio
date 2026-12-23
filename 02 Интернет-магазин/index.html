@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ЭкоДом — эко-товары для дома с доставкой по Молдове</title>
+<meta name="description" content="ЭкоДом: бамбук, стекло, лён и натуральная косметика для дома. Скидки дня, доставка по Молдове за 1–2 дня, оплата картой maib.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css">
+<style>
+:root{--a:#1c8a4e;--a2:#0e4d2c;--hot:#ff5a1f;--ink:#14201a;--bg:#f4f6f2;--font:"Manrope",system-ui,sans-serif;--c1:#a8e6c1;--c2:#ffd2b0;--c3:#d9e98a}
+section{padding:34px 0}
+.promo{background:var(--a2);color:#e9f7ee;font-size:13px;font-weight:600;padding:8px 0}
+.promo .marquee>div{gap:60px}
+header.top{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 1px 0 #0000000d}
+.top .wrap{display:flex;align-items:center;gap:18px;height:74px}
+.logo{font-weight:800;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo i{font-style:normal;display:inline-block;animation:leaf 4s ease-in-out infinite}
+@keyframes leaf{50%{transform:rotate(-14deg) scale(1.1)}}
+.search{flex:1;position:relative;display:flex}
+.search input{flex:1;height:48px;border-radius:14px 0 0 14px;border:2px solid var(--a);padding:0 18px;font:inherit;outline:0;min-width:0}
+.search button{height:48px;padding:0 22px;border:0;border-radius:0 14px 14px 0;background:var(--a);color:#fff;font-weight:700;cursor:pointer;font-size:16px}
+.sugg{position:absolute;top:54px;left:0;right:0;background:#fff;border-radius:14px;box-shadow:0 20px 40px #0002;overflow:hidden;display:none;z-index:5}
+.sugg.on{display:block}.sugg button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:10px 16px;font:inherit;cursor:pointer;text-align:left}
+.sugg button:hover{background:#f1f6f2}.sugg img{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.icon-btn{position:relative;border:0;background:none;cursor:pointer;font-size:26px;padding:6px;line-height:1}
+.icon-btn .n{position:absolute;top:-2px;right:-6px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.bump{animation:bump .5s}@keyframes bump{40%{transform:scale(1.35)}}
+.where{font-size:13px;line-height:1.2;white-space:nowrap}.where b{display:block}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:#fff;border-radius:99px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0000000d;transition:all .2s}
+.chip.on,.chip:hover{background:var(--ink);color:#fff}
+
+.heroes{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.slider{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:2.1/1;background:#cfe3d4}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.slide.on{opacity:1}.slide.on img{animation:kb 9s ease-out both}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide .txt{position:absolute;inset:0;padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(90deg,#0b2a18dd,#0b2a1800 70%)}
+.slide h2{font-size:clamp(26px,4vw,52px);max-width:480px}
+.slide.on .txt>*{animation:up .8s both}.slide.on .txt>*:nth-child(2){animation-delay:.12s}.slide.on .txt>*:nth-child(3){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:#fff8;cursor:pointer;transition:width .3s;padding:0}
+.dots button.on{width:30px;background:#fff}
+.side{display:grid;gap:18px}
+.deal{border-radius:26px;padding:22px;color:#fff;position:relative;overflow:hidden}
+.deal.flash{background:linear-gradient(135deg,#ff5a1f,#ff2f6d)}
+.deal.wheel{background:linear-gradient(135deg,#1c8a4e,#0e4d2c);cursor:pointer;border:0;text-align:left;font:inherit;color:#fff}
+.deal h3{margin:0 0 6px}
+.timer{display:flex;gap:6px;margin-top:10px}
+.timer span{background:#0003;border-radius:10px;padding:8px 10px;font-weight:800;font-size:22px;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.deal .big{position:absolute;right:-10px;bottom:-24px;font-size:110px;opacity:.25;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(8deg)}}
+
+.row-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.row-head h2{font-size:clamp(24px,3vw,34px);margin:0;display:flex;align-items:center;gap:12px}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:16px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.hscroll>*{scroll-snap-align:start}
+.sold{height:8px;border-radius:99px;background:#ffe0d3;overflow:hidden;margin-top:8px}
+.sold i{display:block;height:100%;background:linear-gradient(90deg,#ff5a1f,#ff2f6d);border-radius:inherit;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.in .sold i,.sold.go i{width:var(--w)}
+
+.grid.products{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:#fff;border-radius:20px;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:box-shadow .3s,transform .3s}
+.card:hover{box-shadow:0 24px 50px -24px #0e4d2c55;transform:translateY(-4px)}
+.card .ph{aspect-ratio:1;cursor:zoom-in}
+.card .off{position:absolute;top:12px;left:12px;background:var(--hot);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:99px;z-index:2}
+.card .fav{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:#fffd;cursor:pointer;font-size:18px;z-index:2;transition:transform .2s}
+.card .fav.on{animation:bump .5s}.card .fav:active{transform:scale(.85)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:15px;font-weight:700;margin:0;line-height:1.3;font-family:inherit;letter-spacing:0}
+.stars{color:#f5a623;font-size:13px}.stars small{color:#7a857e}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price b{font-size:22px;font-weight:800;color:var(--hot)}.price s{color:#97a19a;font-size:14px}
+.add{margin-top:8px;height:42px;border-radius:12px;border:0;background:var(--a);color:#fff;font-weight:700;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .15s}
+.add:hover{background:var(--a2)}.add:active{transform:scale(.96)}
+.tag-fast{font-size:12px;color:var(--a);font-weight:700}
+.sortbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sortbar select{font:inherit;padding:10px 14px;border-radius:12px;border:1.5px solid #0000001a;background:#fff}
+.empty{grid-column:1/-1;text-align:center;padding:40px;opacity:.7}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust div{background:#fff;border-radius:20px;padding:20px;display:flex;gap:14px;align-items:center}
+.trust big{font-size:30px}
+
+/* корзина */
+.veil{position:fixed;inset:0;background:#0007;opacity:0;pointer-events:none;transition:opacity .35s;z-index:200}
+.veil.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:201;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid #0000000f}
+.drawer .items{flex:1;overflow:auto;padding:10px 22px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed #0000001a;animation:up .35s both}
+.line img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.qty{display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid #0000001f;background:#fff;cursor:pointer;font-weight:800}
+.drawer footer{padding:18px 22px;border-top:1px solid #0000000f;display:grid;gap:12px}
+.ship{font-size:13px}.ship .sold{background:#dcefe2}.ship .sold i{background:var(--a);width:var(--w)}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800}
+.x{border:0;background:#f1f3f0;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:18px}
+
+.modal{position:fixed;left:50%;top:50%;width:min(860px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:26px;z-index:202;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.qv{display:grid;grid-template-columns:1fr 1fr}
+.qv .ph{aspect-ratio:1}.qv .inf{padding:28px;display:flex;flex-direction:column;gap:12px}
+.checkout{padding:28px;display:grid;gap:14px;max-width:520px;width:min(520px,94vw)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay label{border:2px solid #0000001a;border-radius:14px;padding:14px;cursor:pointer;font-weight:700;display:flex;gap:8px;align-items:center}
+.pay label:has(input:checked){border-color:var(--a);background:#eef8f1}
+
+/* колесо скидок */
+.wheel-box{padding:30px;text-align:center;width:min(440px,94vw)}
+.wh{width:min(300px,70vw);aspect-ratio:1;margin:20px auto;position:relative}
+.wh .disc{width:100%;height:100%;border-radius:50%;border:8px solid #fff;box-shadow:0 0 0 4px var(--a),0 20px 40px #0003;
+  background:conic-gradient(#ff5a1f 0 60deg,#ffd23f 0 120deg,#1c8a4e 0 180deg,#ff2f6d 0 240deg,#3aa0ff 0 300deg,#8a5cff 0 360deg);
+  transition:transform 4.2s cubic-bezier(.12,.75,.1,1);position:relative}
+.wh .disc span{position:absolute;left:50%;top:50%;transform-origin:0 0;font-weight:800;color:#fff;font-size:18px;text-shadow:0 1px 3px #0006}
+.wh::after{content:"▼";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:34px;color:var(--ink)}
+.fly{position:fixed;width:60px;height:60px;border-radius:14px;object-fit:cover;z-index:300;pointer-events:none;transition:all .8s cubic-bezier(.5,-.3,.7,1)}
+
+footer.site{background:var(--ink);color:#cfdcd3;padding:40px 0;margin-top:40px;font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+@media (max-width:900px){.heroes{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.where{display:none}.qv{grid-template-columns:1fr}}
+@media (max-width:560px){.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}.search{order:3;flex-basis:100%}.logo{margin-right:auto}
+  .side{grid-template-columns:1fr}.slider{aspect-ratio:1.3/1}.grid.products{grid-template-columns:1fr 1fr;gap:10px}.card .body{padding:10px 12px 12px}.price b{font-size:18px}.trust{grid-template-columns:1fr}.search button{padding:0 14px}}
+</style><!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ЭкоДом — эко-товары для дома с доставкой по Молдове">
+<meta property="og:description" content="ЭкоДом: бамбук, стекло, лён и натуральная косметика для дома. Скидки дня, доставка по Молдове за 1–2 дня, оплата картой maib.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1566707675793-3ec9e5590bb6?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head><body><div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="leaves" aria-hidden="true"></canvas>
+<div class="promo"><div class="marquee" style="--speed:40s"><div><span>🚚 Бесплатная доставка от 500 лей</span><span>🎁 −15% на первый заказ по коду ECO15</span><span>💳 Оплата картой maib или при получении</span><span>♻ Возврат 14 дней без вопросов</span></div></div></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><i>🌿</i>ЭкоДом</a>
+  <div class="where">Доставка в<b>Кишинёв ▾</b></div>
+  <form class="search" role="search" onsubmit="event.preventDefault();doSearch(q.value)">
+    <input id="q" type="search" placeholder="Найти: щётка, свеча, полотенце…" autocomplete="off" aria-label="Поиск товаров">
+    <button>Найти</button><div class="sugg" id="sugg"></div>
+  </form>
+  <button class="icon-btn" id="favBtn" aria-label="Избранное">♡<span class="n" id="favN">0</span></button>
+  <button class="icon-btn" id="cartBtn" aria-label="Корзина">🛒<span class="n" id="cartN">0</span></button>
+</div>
+<div class="wrap"><div class="chips" id="chips"></div></div></header>
+
+<main class="wrap">
+<section style="padding-top:18px"><div class="heroes">
+  <div class="slider" id="slider">
+    <div class="slide on"><img src="https://images.unsplash.com/photo-1566707675793-3ec9e5590bb6?auto=format&fit=crop&w=1300&q=70" alt="Растения и эко-товары" fetchpriority="high"><div class="txt"><span class="eyebrow" style="color:#bdf5cf">Неделя зелени</span><h2>Растения в горшках −30%</h2><a class="btn" href="#all" style="align-self:flex-start" onclick="setCat('Растения')">Смотреть</a></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1633878353697-f751870d1d76?auto=format&fit=crop&w=1300&q=70" alt="Бамбуковая посуда"><div class="txt"><span class="eyebrow" style="color:#bdf5cf">Без пластика</span><h2>Кухня из бамбука и стекла</h2><a class="btn" href="#all" style="align-self:flex-start" onclick="setCat('Кухня')">В каталог</a></div></div>
+    <div class="slide"><img src="https://images.unsplash.com/photo-1574421233376-06f2ccf017f7?auto=format&fit=crop&w=1300&q=70" alt="Льняные полотенца"><div class="txt"><span class="eyebrow" style="color:#bdf5cf">Новинка</span><h2>Лён и хлопок для ванной</h2><a class="btn" href="#all" style="align-self:flex-start" onclick="setCat('Ванная')">Выбрать</a></div></div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="side">
+    <div class="deal flash"><h3>⚡ Молния-скидки</h3><small>До −50%, пока идёт таймер</small><div class="timer" id="timer"><span>00</span><span>00</span><span>00</span></div><span class="big">⚡</span></div>
+    <button class="deal wheel" id="wheelBtn"><h3>🎡 Крутите колесо</h3><small>Гарантированный купон от 5% до 25%</small><span class="big">🎁</span></button>
+  </div>
+</div></section>
+
+<section><div class="row-head"><h2>⚡ Молния-скидки</h2><small class="muted">обновляются каждый день в 00:00</small></div>
+  <div class="hscroll" id="flash"></div></section>
+
+<section id="all"><div class="row-head"><h2 id="allTitle">Все товары</h2>
+  <div class="sortbar"><select id="sort" aria-label="Сортировка"><option value="pop">Популярные</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="off">Самые большие скидки</option></select></div></div>
+  <div class="grid products" id="grid"></div></section>
+
+<section><div class="trust" data-stagger>
+  <div><big>🚚</big><span><b>1–2 дня</b><br><small class="muted">по всей Молдове</small></span></div>
+  <div><big>💳</big><span><b>Карта maib</b><br><small class="muted">или наличными курьеру</small></span></div>
+  <div><big>♻</big><span><b>Возврат 14 дней</b><br><small class="muted">без вопросов</small></span></div>
+  <div><big>💬</big><span><b>Поддержка 24/7</b><br><small class="muted">Telegram и Viber</small></span></div>
+</div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div><b>ЭкоДом</b> — товары без пластика для дома</div><div>© 2026 · демо-проект D.A.R. · цены в леях</div></div></footer>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина"><header><h3 style="margin:0">Корзина</h3><button class="x" data-close aria-label="Закрыть">✕</button></header>
+  <div class="items" id="items"></div>
+  <footer><div class="ship" id="ship"></div><div class="total"><span>Итого</span><span id="total">0 лей</span></div><button class="btn" id="toCheckout" style="justify-content:center">Оформить заказ</button></footer></aside>
+<div class="modal" id="qv"></div>
+<div class="modal" id="co"><form class="checkout" id="coForm"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Оформление</h3><button type="button" class="x" data-close aria-label="Закрыть">✕</button></div>
+  <label class="field">Имя и фамилия<input required autocomplete="name"></label>
+  <label class="field">Телефон<input required type="tel" autocomplete="tel" pattern="[\d\s+()-]{8,}" placeholder="+373 ..."></label>
+  <label class="field">Город<select><option>Кишинёв</option><option>Бельцы</option><option>Кагул</option><option>Унгены</option><option>Комрат</option><option>Другой</option></select></label>
+  <label class="field">Адрес<input required autocomplete="street-address" placeholder="Улица, дом, квартира"></label>
+  <div class="pay"><label><input type="radio" name="pay" checked> 💳 Карта maib</label><label><input type="radio" name="pay"> 💵 При получении</label></div>
+  <button class="btn" style="justify-content:center" id="coSum">Оплатить</button>
+  <small class="muted">Демо: оплата не проводится. В рабочем магазине — платёжная страница maib.</small></form></div>
+<div class="modal" id="wheel"><div class="wheel-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">Колесо скидок</h3><button class="x" data-close aria-label="Закрыть">✕</button></div>
+  <div class="wh"><div class="disc" id="disc"></div></div><button class="btn" id="spin">Крутить!</button><p id="won" style="font-weight:800;min-height:1.6em"></p></div></div>
+
+<script src="kit.js"></script>
+<script>
+const U=(id,w=500)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const P=[
+ {id:1,n:'Бамбуковые зубные щётки, набор 4 шт',c:'Ванная',p:89,o:149,r:4.8,k:1240,img:'1553691158-91a7f9183156'},
+ {id:2,n:'Стеклянные банки с крышкой, 3 шт',c:'Кухня',p:229,o:320,r:4.9,k:860,img:'1563391506244-af91a410fcc9'},
+ {id:3,n:'Мыло ручной работы, 5 ароматов',c:'Ванная',p:175,o:250,r:4.7,k:530,img:'1775210603565-37cc9269326f'},
+ {id:4,n:'Эко-сумка шоппер из хлопка',c:'Дом и уют',p:79,o:120,r:4.6,k:2100,img:'1544816155-12df9643f363'},
+ {id:5,n:'Соевая свеча «Лаванда», 40 ч',c:'Дом и уют',p:159,o:199,r:4.9,k:980,img:'1603905179139-db12ab535ca9'},
+ {id:6,n:'Льняные полотенца, набор 3 шт',c:'Ванная',p:389,o:520,r:4.8,k:410,img:'1574421233376-06f2ccf017f7'},
+ {id:7,n:'Фикус в керамическом горшке',c:'Растения',p:299,o:430,r:4.7,k:350,img:'1592150621744-aca64f48394a'},
+ {id:8,n:'Деревянные кухонные лопатки, 5 шт',c:'Кухня',p:145,o:210,r:4.8,k:770,img:'1594761077961-cadd185540a4'},
+ {id:9,n:'Эко-спрей для уборки без хлора',c:'Уборка',p:69,o:95,r:4.5,k:1530,img:'1550572017-4b7a301b9d81'},
+ {id:10,n:'Бамбуковые приборы в чехле',c:'Кухня',p:119,o:180,r:4.7,k:640,img:'1633878353628-5fc8b983325c'},
+ {id:11,n:'Мёд липовый в стекле, 500 г',c:'Кухня',p:135,o:160,r:5.0,k:290,img:'1645871317023-00ca188755de'},
+ {id:12,n:'Кружка из керамики ручной работы',c:'Дом и уют',p:149,o:220,r:4.8,k:820,img:'1588959570943-b686e76e5c4c'},
+ {id:13,n:'Набор растений для подоконника',c:'Растения',p:459,o:690,r:4.6,k:210,img:'1601985705806-5b9a71f6004f'},
+ {id:14,n:'Многоразовые салфетки для уборки',c:'Уборка',p:59,o:99,r:4.6,k:1880,img:'1591625591034-75d303d2e1a4'},
+];
+const $=s=>document.querySelector(s), lei=n=>n.toLocaleString('ru-RU')+' лей', off=p=>Math.round((1-p.p/p.o)*100);
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+let cat='Все', query='', cart=JSON.parse(localStorage.getItem('eco-cart')||'{}'), favs=new Set(JSON.parse(localStorage.getItem('eco-fav')||'[]'));
+const save=()=>{localStorage.setItem('eco-cart',JSON.stringify(cart));localStorage.setItem('eco-fav',JSON.stringify([...favs]));};
+
+function card(p,flash){return `<article class="card"><span class="off">−${off(p)}%</span><button class="fav ${favs.has(p.id)?'on':''}" data-fav="${p.id}" aria-label="В избранное">${favs.has(p.id)?'❤':'♡'}</button>
+ <div class="ph" data-qv="${p.id}"><img loading="lazy" src="${U(p.img)}" alt="${p.n}"></div><div class="body"><h3>${p.n}</h3>
+ <div class="stars">${stars(p.r)} <small>${p.r} · ${p.k.toLocaleString('ru-RU')}</small></div>
+ ${flash?`<div class="sold go" style="--w:${40+p.id*4%55}%"><i></i></div><small class="muted">продано ${40+p.id*4%55}%</small>`:'<span class="tag-fast">🚚 Завтра у вас</span>'}
+ <div class="price"><b>${lei(p.p)}</b><s>${lei(p.o)}</s></div><button class="add" data-add="${p.id}">В корзину</button></div></article>`;}
+function render(){
+  let list=P.filter(p=>(cat==='Все'||p.c===cat)&&p.n.toLowerCase().includes(query));
+  const s=$('#sort').value; list.sort(s==='asc'?(a,b)=>a.p-b.p:s==='desc'?(a,b)=>b.p-a.p:s==='off'?(a,b)=>off(b)-off(a):(a,b)=>b.k-a.k);
+  $('#allTitle').textContent=query?`Поиск: «${query}»`:cat==='Все'?'Все товары':cat;
+  $('#grid').innerHTML=list.length?list.map(p=>card(p)).join(''):'<div class="empty">Ничего не нашли 🌱 Попробуйте другое слово</div>';
+  [...$('#grid').children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:450,delay:i*40,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+}
+function setCat(c){cat=c;query='';$('#q').value='';document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===c));render();}
+window.setCat=setCat;
+$('#chips').innerHTML=['Все','Кухня','Ванная','Уборка','Дом и уют','Растения'].map(c=>`<button class="chip ${c==='Все'?'on':''}" data-c="${c}">${{Все:'🔥',Кухня:'🍽',Ванная:'🛁',Уборка:'🧽','Дом и уют':'🕯',Растения:'🪴'}[c]} ${c}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('.chip');if(b){setCat(b.dataset.c);$('#all').scrollIntoView({behavior:'smooth'});}};
+$('#sort').onchange=render;
+$('#flash').innerHTML=[...P].sort((a,b)=>off(b)-off(a)).slice(0,8).map(p=>card(p,true)).join('');
+
+// поиск с подсказками
+const q=$('#q'),sg=$('#sugg');
+window.doSearch=v=>{query=v.trim().toLowerCase();cat='Все';sg.classList.remove('on');document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c==='Все'));render();$('#all').scrollIntoView({behavior:'smooth'});};
+q.oninput=()=>{const v=q.value.trim().toLowerCase();const m=v?P.filter(p=>p.n.toLowerCase().includes(v)).slice(0,5):[];
+  sg.innerHTML=m.map(p=>`<button type="button" data-qv="${p.id}"><img src="${U(p.img,80)}" alt="">${p.n}<b style="margin-left:auto;color:var(--hot)">${lei(p.p)}</b></button>`).join('');sg.classList.toggle('on',m.length>0);};
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))sg.classList.remove('on');});
+
+// корзина
+function count(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cartN').textContent=n;$('#favN').textContent=favs.size;return n;}
+function drawCart(){
+  const ids=Object.keys(cart);let sum=0;
+  $('#items').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id);sum+=p.p*cart[id];return `<div class="line"><img src="${U(p.img,120)}" alt=""><div><b style="font-size:14px">${p.n}</b><br><div class="qty"><button data-dec="${id}" aria-label="Меньше">−</button><b>${cart[id]}</b><button data-inc="${id}" aria-label="Больше">+</button></div></div><b>${lei(p.p*cart[id])}</b></div>`;}).join(''):'<p class="empty">Корзина пуста — самое время добавить что-то зелёное 🌿</p>';
+  const left=Math.max(0,500-sum);
+  $('#ship').innerHTML=(left?`До бесплатной доставки ещё <b>${lei(left)}</b>`:'🎉 Доставка бесплатно!')+`<div class="sold"><i style="--w:${Math.min(100,sum/5)}%"></i></div>`;
+  $('#total').textContent=lei(sum);$('#coSum').textContent='Оплатить '+lei(sum+(left?50:0));$('#toCheckout').disabled=!ids.length;count();save();
+}
+function flyTo(img){if(!img)return;const r=img.getBoundingClientRect(),t=$('#cartBtn').getBoundingClientRect(),f=img.cloneNode();f.className='fly';
+  Object.assign(f.style,{left:r.left+r.width/2-30+'px',top:r.top+r.height/2-30+'px'});document.body.append(f);
+  requestAnimationFrame(()=>Object.assign(f.style,{left:t.left+'px',top:t.top+'px',width:'20px',height:'20px',opacity:.4}));
+  setTimeout(()=>{f.remove();const b=$('#cartBtn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');},800);}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');if(a){const id=a.dataset.add;cart[id]=(cart[id]||0)+1;flyTo(a.closest('.card,.modal')?.querySelector('img'));drawCart();a.textContent='✓ В корзине';setTimeout(()=>a.textContent='В корзину',1200);}
+  const f=e.target.closest('[data-fav]');if(f){const id=+f.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);f.classList.toggle('on');f.textContent=favs.has(id)?'❤':'♡';count();save();}
+  const v=e.target.closest('[data-qv]');if(v)openQV(+v.dataset.qv);
+  const inc=e.target.closest('[data-inc]'),dec=e.target.closest('[data-dec]');
+  if(inc){cart[inc.dataset.inc]++;drawCart();} if(dec){const id=dec.dataset.dec;--cart[id]||delete cart[id];drawCart();}
+  if(e.target.closest('[data-close]')||e.target.id==='veil')closeAll();
+});
+const open=el=>{closeAll();el.classList.add('on');$('#veil').classList.add('on');};
+function closeAll(){document.querySelectorAll('.drawer.on,.modal.on,.veil.on').forEach(x=>x.classList.remove('on'));}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();});
+$('#cartBtn').onclick=()=>{drawCart();open($('#drawer'));};
+$('#favBtn').onclick=()=>{if(!favs.size)return toast('Нажмите ♡ на товаре — он появится здесь');query='';cat='Все';$('#grid').innerHTML=P.filter(p=>favs.has(p.id)).map(p=>card(p)).join('');$('#allTitle').textContent='Избранное';$('#all').scrollIntoView({behavior:'smooth'});};
+function openQV(id){const p=P.find(x=>x.id===id);$('#qv').innerHTML=`<div class="qv"><div class="ph"><img src="${U(p.img,900)}" alt="${p.n}"></div><div class="inf"><div style="display:flex;justify-content:space-between;gap:10px"><span class="eyebrow">${p.c}</span><button class="x" data-close aria-label="Закрыть">✕</button></div><h2 style="font-size:28px">${p.n}</h2><div class="stars">${stars(p.r)} <small>${p.r} · ${p.k} отзывов</small></div><div class="price"><b style="font-size:34px">${lei(p.p)}</b><s>${lei(p.o)}</s><span class="off" style="position:static;background:var(--hot);color:#fff;padding:4px 10px;border-radius:99px;font-weight:800">−${off(p)}%</span></div><p class="muted">Натуральные материалы, без пластика в упаковке. Доставим завтра по Кишинёву, по Молдове — за 1–2 дня.</p><button class="add" data-add="${p.id}" style="height:52px;font-size:17px">В корзину</button></div></div>`;open($('#qv'));}
+$('#toCheckout').onclick=()=>open($('#co'));
+$('#coForm').onsubmit=e=>{e.preventDefault();cart={};drawCart();closeAll();toast('Заказ №'+(1000+Math.floor(Math.random()*9000))+' принят! SMS с трекингом придёт сегодня ✓');};
+
+// слайдер
+const slides=[...document.querySelectorAll('.slide')];let cur=0;
+$('#dots').innerHTML=slides.map((_,i)=>`<button aria-label="Слайд ${i+1}" class="${i?'':'on'}"></button>`).join('');
+const go=i=>{cur=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('on',j===cur));[...$('#dots').children].forEach((d,j)=>d.classList.toggle('on',j===cur));};
+$('#dots').onclick=e=>{const i=[...$('#dots').children].indexOf(e.target);if(i>=0){go(i);clearInterval(auto);auto=setInterval(()=>go(cur+1),5000);}};
+let auto=setInterval(()=>go(cur+1),5000);
+
+// таймер до полуночи
+setInterval(function t(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let s=Math.floor((m-n)/1000);
+  $('#timer').innerHTML=[s/3600,s%3600/60,s%60].map(v=>`<span>${String(Math.floor(v)).padStart(2,'0')}</span>`).join('');return t;}(),1000);
+
+// колесо
+const prizes=['5%','10%','15%','20%','25%','10%'];
+$('#disc').innerHTML=prizes.map((p,i)=>`<span style="transform:rotate(${i*60+30-90}deg) translate(28%) ">${p}</span>`).join('');
+$('#wheelBtn').onclick=()=>open($('#wheel'));
+let turns=0;$('#spin').onclick=()=>{const i=Math.floor(Math.random()*6);turns+=5;
+  $('#disc').style.transform=`rotate(${turns*360+(360-(i*60+30))}deg)`;$('#spin').disabled=true;$('#won').textContent='';
+  setTimeout(()=>{$('#won').textContent=`🎉 Ваш купон −${prizes[i]}: ECO${prizes[i].replace('%','')} — назовите код при оформлении`;$('#spin').disabled=false;},4300);};
+
+render();count();
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body></html>

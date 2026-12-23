@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-помощник мастера: посты и ответы клиентам за 5 минут — презентация занятия</title>
+<meta name="description" content="Практическое занятие для мастеров салона красоты: как писать посты и отвечать клиентам с помощью ИИ. Программа, результат, форматы и цены.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--a:#8b5cf6;--a2:#ec4899;--a3:#f59e0b;--ink:#1d1530;--bg:#fbf8ff;--mut:#6b6080;--line:#1d153014;
+  --h1:max(30px,4.9cqw);--h2:max(24px,3.3cqw);--h3:max(17px,1.75cqw);--p:max(15px,1.45cqw);--s:max(13px,1.12cqw);--pad:5cqw}
+html,body{margin:0;height:100%}
+body{font-family:"Manrope",system-ui,sans-serif;background:radial-gradient(80% 90% at 15% 10%,#3b1d6e,#140f24 60%);color:var(--ink);overflow:hidden}
+.deck{position:fixed;inset:0 0 64px;display:grid;place-items:center}
+.slide{container-type:inline-size;position:absolute;width:min(calc(100vw - 48px),calc((100vh - 110px) * 16 / 9));aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:var(--bg);
+  box-shadow:0 40px 100px -30px #000c;opacity:0;visibility:hidden;transform:scale(.965) translateY(10px);transition:opacity .55s,transform .55s cubic-bezier(.2,.8,.2,1),visibility .55s}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.in{position:absolute;inset:0;padding:var(--pad) calc(var(--pad) * 1.15);display:flex;flex-direction:column;gap:2cqw}
+.blob{position:absolute;border-radius:50%;filter:blur(5cqw);opacity:.45;pointer-events:none}
+h1,h2,h3{font-family:"Unbounded","Manrope",sans-serif;margin:0;letter-spacing:-.02em;line-height:1.08}
+h1{font-size:var(--h1)}h2{font-size:var(--h2)}h3{font-size:var(--h3);line-height:1.2}
+p{margin:0;font-size:var(--p);line-height:1.5}
+.k{font-size:var(--s);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--a)}
+.mut{color:var(--mut)}
+.grad{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.an{opacity:0;transform:translateY(2.2cqw);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 95ms + 200ms)}
+.slide.on .an{opacity:1;transform:none}
+.foot{position:absolute;left:calc(var(--pad) * 1.15);right:calc(var(--pad) * 1.15);bottom:2.2cqw;display:flex;justify-content:space-between;font-size:max(11px,.95cqw);color:var(--mut);font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:2.2cqw}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+.card{background:#fff;border-radius:2cqw;padding:2cqw;box-shadow:0 1.6cqw 4cqw -2.5cqw #3b1d6e55;border:1px solid var(--line)}
+.card p{font-size:var(--s);color:var(--mut);margin-top:.6cqw}
+.ic{width:4.4cqw;height:4.4cqw;min-width:44px;min-height:44px;border-radius:1.3cqw;display:grid;place-items:center;font-size:max(22px,2.3cqw);background:linear-gradient(135deg,#8b5cf622,#ec489922);margin-bottom:1.1cqw}
+.photo{border-radius:2.2cqw;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--a2))}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.big{font-family:"Unbounded",sans-serif;font-weight:800;font-size:max(30px,4.2cqw);line-height:1}
+/* обложка */
+.cover{background:linear-gradient(120deg,#1d1530 0%,#3b1d6e 55%,#7a2a6e 100%);color:#fff}
+.cover .mut{color:#d9cdf5}
+.cover .tags{display:flex;gap:1cqw;flex-wrap:wrap}
+.cover .tags span{font-size:var(--s);font-weight:700;padding:.7cqw 1.4cqw;border-radius:99px;background:#ffffff1f;border:1px solid #ffffff2e}
+/* программа */
+.tl{display:grid;gap:1cqw}
+.tl div{display:grid;grid-template-columns:7cqw 1fr auto;align-items:center;gap:1.6cqw;background:#fff;border-radius:1.4cqw;padding:1.2cqw 1.6cqw;border:1px solid var(--line)}
+.tl b{font-family:"Unbounded";font-size:max(15px,1.5cqw);color:var(--a)}
+.tl span{font-size:var(--p);font-weight:700}.tl em{font-style:normal;font-size:var(--s);color:var(--mut)}
+.bar{height:.7cqw;min-height:6px;border-radius:9px;background:#8b5cf61f;overflow:hidden;grid-column:1/-1;margin-top:-.2cqw}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--a2));transition:width 1.2s .6s}
+.slide.on .bar i{width:var(--w)}
+/* формула */
+.pr{font-size:max(16px,1.75cqw);line-height:1.75;background:#fff;border-radius:2cqw;padding:2.2cqw 2.6cqw;border:1px solid var(--line)}
+.pr mark{border-radius:.5cqw;padding:.1cqw .5cqw;color:inherit}
+.m1{background:#ddd6fe}.m2{background:#fbcfe8}.m3{background:#fde68a}.m4{background:#bbf7d0}.m5{background:#bae6fd}
+.legend{display:flex;gap:1cqw;flex-wrap:wrap}.legend span{font-size:var(--s);font-weight:800;padding:.6cqw 1.2cqw;border-radius:99px}
+/* было/стало */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
+.ba .card{display:flex;flex-direction:column;gap:1cqw;overflow:hidden}
+.q{font-family:ui-monospace,Consolas,monospace;font-size:var(--s);background:#f4f1fa;border-radius:1cqw;padding:1cqw 1.3cqw}
+.out{font-size:max(13px,1.18cqw);line-height:1.5;white-space:pre-line}
+.lbl{font-size:var(--s);font-weight:800;padding:.4cqw 1cqw;border-radius:99px;align-self:flex-start}
+.bad{background:#fee2e2;color:#b91c1c}.good{background:#dcfce7;color:#15803d}
+/* переписка */
+.chat{display:flex;flex-direction:column;gap:1cqw;background:#e9e3f5;border-radius:2cqw;padding:2cqw}
+.b{max-width:85%;padding:1cqw 1.4cqw;border-radius:1.6cqw;font-size:max(13px,1.2cqw);line-height:1.45;background:#fff}
+.b.me{align-self:flex-end;background:#8b5cf6;color:#fff}
+.b small{display:block;font-size:max(10px,.85cqw);font-weight:800;opacity:.6;margin-bottom:.3cqw;text-transform:uppercase;letter-spacing:.06em}
+.b ins{text-decoration:none;background:#fde68a;border-radius:.4cqw;padding:0 .3cqw;color:var(--ink)}
+/* календарь */
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw}
+.cal div{border-radius:1.2cqw;padding:1cqw 1.2cqw;font-size:max(12px,1.08cqw);font-weight:700;line-height:1.35}
+.cal b{display:block;font-size:max(10px,.85cqw);opacity:.65;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.3cqw}
+.t1{background:#ede9fe}.t2{background:#fce7f3}.t3{background:#fef3c7}.t4{background:#dcfce7}.t5{background:#e0f2fe}
+/* безопасность */
+.ls{list-style:none;padding:0;margin:0;display:grid;gap:1cqw}
+.ls li{display:flex;gap:1.1cqw;align-items:flex-start;font-size:var(--p);font-weight:600}
+.ls li::before{content:"✕";flex:none;width:2.6cqw;height:2.6cqw;min-width:26px;min-height:26px;border-radius:.8cqw;display:grid;place-items:center;font-weight:800;background:#fee2e2;color:#dc2626;font-size:max(13px,1.2cqw)}
+.ls.yes li::before{content:"✓";background:#dcfce7;color:#16a34a}
+/* цены */
+.tier{display:flex;flex-direction:column;gap:1cqw;position:relative}
+.tier .big{color:var(--a)}
+.tier ul{margin:0;padding-left:1.2em;font-size:var(--s);display:grid;gap:.5cqw;color:var(--ink)}
+.tier.hit{background:linear-gradient(160deg,#3b1d6e,#7a2a6e);color:#fff;transform:translateY(-1cqw)}
+.tier.hit .big{color:#fff}.tier.hit p,.tier.hit ul{color:#eadff9}
+.tier .badge{position:absolute;top:-1.2cqw;right:1.6cqw;background:var(--a3);color:#1d1530;font-size:var(--s);font-weight:800;padding:.4cqw 1.1cqw;border-radius:99px}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
+.faq h3{font-family:"Manrope";font-weight:800;letter-spacing:0;font-size:max(16px,1.55cqw)}
+.cta-btn{display:inline-flex;align-items:center;gap:1cqw;align-self:flex-start;justify-self:start;font-size:var(--p);font-weight:800;color:#1d1530;background:#fff;padding:1.4cqw 2.6cqw;border-radius:99px;text-decoration:none;box-shadow:0 1cqw 3cqw -1cqw #000a}
+.dense .card{padding:1.4cqw 1.8cqw}.dense .ic{width:3.4cqw;height:3.4cqw;min-width:36px;min-height:36px;margin-bottom:.6cqw;font-size:max(18px,1.8cqw)}.dense .g3{gap:1.4cqw}
+/* управление */
+.ctl{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;color:#e9defc;font-weight:700;font-size:14px}
+.ctl button,.ctl a{border:0;background:#ffffff1a;color:#fff;height:40px;min-width:40px;padding:0 14px;border-radius:12px;font:700 14px "Manrope";cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ctl button:hover,.ctl a:hover{background:#ffffff33}
+.prog{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .5s;z-index:5}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff40;cursor:pointer;transition:.3s}.dots i.on{background:#fff;width:22px;border-radius:5px}
+/* телефон: слайды друг под другом */
+@media screen and (max-width:820px),screen and (max-height:440px){
+  body{overflow:auto;background:#140f24}
+  .deck{position:static;display:block;padding:12px 12px 80px}
+  .slide{position:relative;width:100%;aspect-ratio:auto;opacity:1;visibility:visible;transform:none;margin:0 0 14px;border-radius:18px}
+  .in{position:relative;padding:28px 22px 46px;gap:16px}
+  .an{opacity:1;transform:none}.bar i{width:var(--w)}
+  .g2,.g3,.g4,.ba,.faq{grid-template-columns:1fr!important}.cal{grid-template-columns:1fr 1fr}.tl div[style]{grid-template-columns:32px 1fr!important}
+  .tl div{grid-template-columns:62px 1fr}.tl em{grid-column:2}
+  .tier.hit{transform:none}.tier .badge{top:-12px}
+  .ctl,.prog{display:none}.hide-m{display:none!important}
+  .foot{bottom:14px}
+}
+@media print{
+  @page{size:13.333in 7.5in;margin:0}
+  body{background:#fff;overflow:visible}
+  .deck{position:static;display:block}
+  .slide{position:relative;width:13.333in;height:7.49in;aspect-ratio:auto;opacity:1;visibility:visible;transform:none;border-radius:0;box-shadow:none;break-inside:avoid;margin:0}
+  .an{opacity:1;transform:none;transition:none}.bar i{width:var(--w);transition:none}
+  .ctl,.prog{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){.slide,.an,.bar i{transition:none}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ИИ-помощник мастера: посты и ответы клиентам за 5 минут — презентация занятия">
+<meta property="og:description" content="Практическое занятие для мастеров салона красоты: как писать посты и отвечать клиентам с помощью ИИ. Программа, результат, форматы и цены.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516220362602-dba5272034e7?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide cover" aria-label="Слайд 1"><div class="in" style="justify-content:center">
+  <div class="blob" style="width:40cqw;height:40cqw;background:#ec4899;right:-8cqw;top:-12cqw"></div>
+  <div class="g2" style="align-items:center;grid-template-columns:1.25fr .75fr;position:relative">
+    <div style="display:grid;gap:2.2cqw">
+      <span class="k an" style="color:#f0abfc">Практическое занятие · салон «Лаванда»</span>
+      <h1 class="an" style="--i:1">ИИ-помощник мастера:<br><span class="grad" style="background-image:linear-gradient(90deg,#f0abfc,#fcd34d)">посты и ответы клиентам за 5 минут</span></h1>
+      <p class="mut an" style="--i:2">Научимся за 2 часа. Без технических знаний, с телефона, в бесплатных инструментах.</p>
+      <div class="tags an" style="--i:3"><span>⏱ 2 часа</span><span>📱 нужен только телефон</span><span>🎁 памятка + 30 шаблонов</span></div>
+    </div>
+    <div class="photo an hide-m" style="--i:2;aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1516220362602-dba5272034e7?auto=format&fit=crop&w=700&q=70" alt="Мастер салона красоты"></div>
+  </div>
+  <div class="foot" style="color:#cbb8ef"><span>Pavel Andreev · обучение ИИ-инструментам</span><span>← → листать</span></div>
+</div></section>
+
+<!-- 2 -->
+<section class="slide" aria-label="Слайд 2"><div class="in">
+  <div class="blob" style="width:30cqw;height:30cqw;background:#fbcfe8;right:-6cqw;top:-8cqw"></div>
+  <span class="k an">Знакомо?</span>
+  <h2 class="an" style="--i:1">Мастер отлично делает свою работу —<br>но тонет в переписке и соцсетях</h2>
+  <div class="g3" style="margin-top:auto;margin-bottom:auto">
+    <div class="card an" style="--i:2"><div class="big grad">1,5 ч</div><h3 style="margin-top:1cqw">в день — на переписку</h3><p>Одни и те же вопросы: «сколько стоит?», «есть окошко?», «можно перенести?»</p></div>
+    <div class="card an" style="--i:3"><div class="big grad">2 нед.</div><h3 style="margin-top:1cqw">между постами</h3><p>Нет времени и идей — страница «засыпает», новые клиенты не приходят.</p></div>
+    <div class="card an" style="--i:4"><div class="big grad">30 мин</div><h3 style="margin-top:1cqw">ждёт ответа клиент</h3><p>…и записывается к мастеру, который ответил быстрее.</p></div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>2</span></div>
+</div></section>
+
+<!-- 3 -->
+<section class="slide" aria-label="Слайд 3"><div class="in">
+  <span class="k an">Результат занятия</span>
+  <h2 class="an" style="--i:1">Через 2 часа вы будете уметь</h2>
+  <div class="g4" style="margin:auto 0">
+    <div class="card an" style="--i:2"><div class="ic">✍️</div><h3>Пост за 5 минут</h3><p>Для Instagram, Facebook, Telegram — в вашем стиле, с призывом записаться.</p></div>
+    <div class="card an" style="--i:3"><div class="ic">💬</div><h3>Ответ клиенту за 1 минуту</h3><p>Даже на сложное: жалоба, перенос, «почему так дорого».</p></div>
+    <div class="card an" style="--i:4"><div class="ic">🗓</div><h3>Контент-план на месяц</h3><p>12 идей постов за 10 минут — больше не думать «что выложить».</p></div>
+    <div class="card an" style="--i:5"><div class="ic">🔒</div><h3>Работать безопасно</h3><p>Что можно и что нельзя давать ИИ, чтобы не подвести клиентов.</p></div>
+  </div>
+  <p class="an mut" style="--i:6">Главное: вы уйдёте не с теорией, а с <b style="color:var(--ink)">готовыми постами и ответами для своей страницы</b>.</p>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>3</span></div>
+</div></section>
+
+<!-- 4 -->
+<section class="slide" aria-label="Слайд 4"><div class="in">
+  <div class="g2" style="grid-template-columns:.8fr 1.2fr;align-items:center;flex:1">
+    <div style="display:grid;gap:1.6cqw"><span class="k an">Программа</span><h2 class="an" style="--i:1">Как проходит занятие</h2>
+      <p class="mut an" style="--i:2">2 часа. Половина времени — практика на ваших реальных задачах: ваши услуги, ваши клиенты, ваша страница.</p></div>
+    <div class="tl">
+      <div class="an" style="--i:2"><b>10 мин</b><span>Что такое ИИ — простыми словами</span><em>без терминов</em></div>
+      <div class="an" style="--i:3"><b>15 мин</b><span>Бесплатные инструменты на телефоне</span><em>ставим вместе</em></div>
+      <div class="an" style="--i:4"><b>30 мин</b><span>Посты: формула хорошего запроса</span><em>3 поста</em></div>
+      <div class="an" style="--i:5"><b>25 мин</b><span>Ответы клиентам и сложные ситуации</span><em>5 ответов</em></div>
+      <div class="an" style="--i:6"><b>10 мин</b><span>Безопасность и данные клиентов</span><em>чек-лист</em></div>
+      <div class="an" style="--i:7"><b>30 мин</b><span>Практика + контент-план на месяц</span><em>ваш результат</em></div>
+    </div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>4</span></div>
+</div></section>
+
+<!-- 5 -->
+<section class="slide" aria-label="Слайд 5"><div class="in">
+  <span class="k an">Инструменты</span>
+  <h2 class="an" style="--i:1">Бесплатно и с телефона</h2>
+  <p class="mut an" style="--i:2">Работаем в том, что удобно вам. Платить за подписку не нужно — бесплатных версий хватает для постов и ответов.</p>
+  <div class="g4" style="margin:auto 0">
+    <div class="card an" style="--i:3"><div class="ic">🟢</div><h3>ChatGPT</h3><p>Самый известный. Хорош для постов и идей.</p><div class="bar" style="margin-top:1.4cqw"><i style="--w:90%"></i></div></div>
+    <div class="card an" style="--i:4"><div class="ic">🟠</div><h3>Claude</h3><p>Пишет живо и по-человечески. Отлично для ответов клиентам.</p><div class="bar" style="margin-top:1.4cqw"><i style="--w:88%"></i></div></div>
+    <div class="card an" style="--i:5"><div class="ic">🔵</div><h3>Gemini</h3><p>Встроен в Android и Google. Удобно, если всё в Google.</p><div class="bar" style="margin-top:1.4cqw"><i style="--w:80%"></i></div></div>
+    <div class="card an" style="--i:6"><div class="ic">🟣</div><h3>Copilot</h3><p>Бесплатно рисует картинки для сторис по описанию.</p><div class="bar" style="margin-top:1.4cqw"><i style="--w:72%"></i></div></div>
+  </div>
+  <div class="foot"><span>Полоска — насколько подходит для задач мастера</span><span>5</span></div>
+</div></section>
+
+<!-- 6 -->
+<section class="slide" aria-label="Слайд 6"><div class="in">
+  <span class="k an">Главный секрет</span>
+  <h2 class="an" style="--i:1">Формула хорошего запроса — 5 частей</h2>
+  <div class="legend an" style="--i:2"><span class="m1">1 · Роль</span><span class="m2">2 · Задача</span><span class="m3">3 · Детали</span><span class="m4">4 · Формат</span><span class="m5">5 · Тон</span></div>
+  <div class="pr an" style="--i:3"><mark class="m1">Ты — SMM-специалист салона красоты.</mark> <mark class="m2">Напиши пост для Instagram о кератиновом выпрямлении.</mark> <mark class="m3">Клиентки — женщины 25–45 лет из Кишинёва, цена 900 лей, до конца месяца скидка 15%.</mark> <mark class="m4">5 коротких абзацев, 3 эмодзи, в конце — призыв записаться в директ.</mark> <mark class="m5">Тон тёплый, как подруге, без канцелярита.</mark></div>
+  <p class="mut an" style="--i:4">Чем больше деталей о вас и клиенте — тем меньше потом править. В памятке — 30 готовых запросов, куда нужно только вставить свою услугу.</p>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>6</span></div>
+</div></section>
+
+<!-- 7 -->
+<section class="slide" aria-label="Слайд 7"><div class="in">
+  <span class="k an">Разница видна сразу</span>
+  <h2 class="an" style="--i:1">Один и тот же пост — два запроса</h2>
+  <div class="ba">
+    <div class="card an" style="--i:2"><span class="lbl bad">✕ Как пишут обычно</span><div class="q">напиши пост про кератин</div>
+      <div class="out mut">Кератиновое выпрямление — это инновационная процедура, которая позволяет сделать волосы гладкими и блестящими. Кератин — это белок, который является основным компонентом волос. Запишитесь на процедуру уже сегодня!</div>
+      <p style="margin-top:auto">Скучно, как из учебника. Нет цены, нет вас, нет повода записаться.</p></div>
+    <div class="card an" style="--i:3"><span class="lbl good">✓ По формуле</span><div class="q">Ты — SMM салона… кератин… 900 лей, −15%… тёплый тон</div>
+      <div class="out">Утро без утюжка — звучит как мечта? ☀️
+Кератин в «Лаванде» — это 3 месяца гладких волос, которые не пушатся даже в дождь.
+Делаем за 2,5 часа, а вы в это время пьёте кофе и листаете ленту ☕
+До конца месяца — 900 → 765 лей.
+Пишите «КЕРАТИН» в директ — подберём время 💜</div></div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>7</span></div>
+</div></section>
+
+<!-- 8 -->
+<section class="slide" aria-label="Слайд 8"><div class="in">
+  <div class="g2" style="flex:1;align-items:center;grid-template-columns:.95fr 1.05fr">
+    <div style="display:grid;gap:1.6cqw">
+      <span class="k an">Ответы клиентам</span><h2 class="an" style="--i:1">Сложное сообщение — спокойный ответ за минуту</h2>
+      <div class="tl" style="margin-top:1cqw">
+        <div class="an" style="--i:2;grid-template-columns:4cqw 1fr"><b>1</b><span>Копируете сообщение клиента без имени и телефона</span></div>
+        <div class="an" style="--i:3;grid-template-columns:4cqw 1fr"><b>2</b><span>Просите: «ответь вежливо, признай ошибку, предложи решение»</span></div>
+        <div class="an" style="--i:4;grid-template-columns:4cqw 1fr"><b>3</b><span>Добавляете своё — <ins style="text-decoration:none;background:#fde68a;border-radius:4px;padding:0 4px">имя и личную фразу</ins></span></div>
+      </div>
+    </div>
+    <div class="chat an" style="--i:3">
+      <div class="b"><small>Клиентка</small>Записалась на 15:00, мастер задержалась на 20 минут, я опоздала на работу. Очень неприятно.</div>
+      <div class="b me"><small>Ответ (ИИ + мастер)</small><ins>Мария</ins>, простите нас, пожалуйста — вы правы, так быть не должно. Мы ценим ваше время. В следующий визит дарим уход для волос, а я лично прослежу, чтобы вас приняли минута в минуту. <ins>Спасибо, что сказали прямо 💜</ins></div>
+      <div class="b" style="align-self:flex-start"><small>Клиентка</small>Спасибо, очень приятно. Тогда до среды!</div>
+    </div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>8</span></div>
+</div></section>
+
+<!-- 9 -->
+<section class="slide" aria-label="Слайд 9"><div class="in">
+  <span class="k an">10 минут — и месяц без «что выложить?»</span>
+  <h2 class="an" style="--i:1">Контент-план на месяц</h2>
+  <div class="cal an" style="--i:2;margin:auto 0">
+    <div class="t1"><b>Пн · неделя 1</b>До/после: окрашивание AirTouch</div><div class="t2"><b>Ср</b>3 ошибки в уходе после кератина</div><div class="t3"><b>Пт</b>Акция: свободные окна выходных</div><div class="t4"><b>Вс</b>Мастер за кадром: утро в салоне</div>
+    <div class="t5"><b>Пн · неделя 2</b>Отзыв клиентки + фото работы</div><div class="t1"><b>Ср</b>Тренды маникюра этого сезона</div><div class="t2"><b>Пт</b>Опрос: какой цвет на весну?</div><div class="t3"><b>Вс</b>Подарочный сертификат</div>
+    <div class="t4"><b>Пн · неделя 3</b>Как подготовиться к окрашиванию</div><div class="t5"><b>Ср</b>Знакомьтесь: мастер Анна</div><div class="t1"><b>Пт</b>До/после: брови</div><div class="t2"><b>Вс</b>Ответы на частые вопросы</div>
+  </div>
+  <div class="legend an" style="--i:3"><span class="t1">работы</span><span class="t2">советы</span><span class="t3">продажи</span><span class="t4">закулисье</span><span class="t5">доверие</span></div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>9</span></div>
+</div></section>
+
+<!-- 10 -->
+<section class="slide" aria-label="Слайд 10"><div class="in">
+  <span class="k an">Безопасность</span>
+  <h2 class="an" style="--i:1">ИИ — помощник, а не сейф</h2>
+  <div class="g2" style="margin:auto 0">
+    <div class="card an" style="--i:2"><h3 style="margin-bottom:1.4cqw;color:#dc2626">Никогда не вставляйте</h3>
+      <ul class="ls"><li>Имена, телефоны и фото клиентов</li><li>Пароли, коды из СМС, данные карт</li><li>Медицинские подробности: аллергии, болезни</li><li>Внутренние цифры салона: выручку, зарплаты</li></ul></div>
+    <div class="card an" style="--i:3"><h3 style="margin-bottom:1.4cqw;color:#16a34a">Можно и нужно</h3>
+      <ul class="ls yes"><li>Описание услуги, цены, акции</li><li>Текст сообщения — без имени и номера</li><li>Свой стиль: «пиши как я» + пример поста</li><li>Всегда перечитывать ответ перед отправкой</li></ul></div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>10</span></div>
+</div></section>
+
+<!-- 11 -->
+<section class="slide" aria-label="Слайд 11"><div class="in">
+  <div class="g2" style="flex:1;align-items:center">
+    <div style="display:grid;gap:1.6cqw">
+      <span class="k an">Практика</span><h2 class="an" style="--i:1">Уходите с готовым результатом</h2>
+      <ul class="ls yes an" style="--i:2"><li>3 поста для вашей страницы</li><li>5 ответов на сообщения ваших клиентов</li><li>Контент-план на месяц</li><li>Свой «шаблон стиля», чтобы ИИ писал как вы</li></ul>
+      <p class="mut an" style="--i:3">Домашнее задание на неделю — и разбор в чате поддержки.</p>
+    </div>
+    <div class="photo an hide-m" style="--i:2;aspect-ratio:4/3.4"><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=70" alt="Маникюр в салоне"></div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>11</span></div>
+</div></section>
+
+<!-- 12 -->
+<section class="slide dense" aria-label="Слайд 12"><div class="in">
+  <span class="k an">Что вы покупаете</span>
+  <h2 class="an" style="--i:1">Всё, что входит в обучение</h2>
+  <div class="g3" style="margin:auto 0">
+    <div class="card an" style="--i:2"><div class="ic">🎓</div><h3>Живое занятие 2 часа</h3><p>Онлайн или у вас в салоне. Объясняю на ваших услугах, отвечаю на любые вопросы.</p></div>
+    <div class="card an" style="--i:3"><div class="ic">📄</div><h3>Памятка PDF</h3><p>Формула запроса, безопасность и чек-лист — на одном листе, держать под рукой.</p></div>
+    <div class="card an" style="--i:4"><div class="ic">🧩</div><h3>30 готовых запросов</h3><p>Посты, сторис, ответы на типичные сообщения — под волосы, ногти, брови, косметологию.</p></div>
+    <div class="card an" style="--i:5"><div class="ic">🎥</div><h3>Запись занятия</h3><p>Чтобы пересмотреть или показать новому мастеру.</p></div>
+    <div class="card an" style="--i:6"><div class="ic">💬</div><h3>Чат поддержки 7 дней</h3><p>Присылаете свои посты и ответы — подсказываю, как сделать лучше.</p></div>
+    <div class="card an" style="--i:7"><div class="ic">✅</div><h3>Результат на занятии</h3><p>3 поста и 5 ответов клиентам готовы ещё до конца урока — не «потом попробую».</p></div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>12</span></div>
+</div></section>
+
+<!-- 13 -->
+<section class="slide" aria-label="Слайд 13"><div class="in">
+  <span class="k an">Форматы и цены</span>
+  <h2 class="an" style="--i:1">Выберите, как удобнее</h2>
+  <div class="g3" style="margin:auto 0;align-items:stretch">
+    <div class="card tier an" style="--i:2"><h3>Самостоятельно</h3><div class="big">$20</div><p>Для тех, кто любит разбираться сам</p>
+      <ul><li>Памятка PDF</li><li>30 готовых запросов</li><li>Запись занятия</li></ul></div>
+    <div class="card tier hit an" style="--i:3"><span class="badge">Чаще выбирают</span><h3>Личное занятие</h3><div class="big">$60</div><p>1 мастер, всё под ваши услуги</p>
+      <ul><li>Занятие 1,5–2 часа онлайн</li><li>Памятка + 30 запросов</li><li>Контент-план на месяц</li><li>Чат поддержки 7 дней</li></ul></div>
+    <div class="card tier an" style="--i:4"><h3>Для салона</h3><div class="big">$100</div><p>Группа до 6 мастеров</p>
+      <ul><li>Занятие 2 часа в салоне или онлайн</li><li>Памятка и запросы каждому</li><li>Запись для новых мастеров</li><li>Чат поддержки 7 дней</li></ul></div>
+  </div>
+  <div class="foot"><span>Не уверены, какой формат? Подскажу за 5 минут в Telegram</span><span>13</span></div>
+</div></section>
+
+<!-- 14 -->
+<section class="slide" aria-label="Слайд 14"><div class="in">
+  <span class="k an">Частые вопросы</span>
+  <h2 class="an" style="--i:1">Если сомневаетесь</h2>
+  <div class="faq" style="margin:auto 0">
+    <div class="card an" style="--i:2"><h3>Я совсем не дружу с техникой</h3><p>Это занятие как раз для вас. Всё делаем вместе, шаг за шагом, на вашем телефоне.</p></div>
+    <div class="card an" style="--i:3"><h3>Нужно ли платить за ИИ?</h3><p>Нет. Бесплатных версий хватает. Подписка — только если сами захотите больше.</p></div>
+    <div class="card an" style="--i:4"><h3>А если ИИ напишет ерунду?</h3><p>Научу проверять и править за минуту. ИИ пишет черновик — последнее слово за вами.</p></div>
+    <div class="card an" style="--i:5"><h3>Клиенты поймут, что пишет робот?</h3><p>Нет, если добавлять свой стиль. Покажу, как научить ИИ писать вашими словами.</p></div>
+  </div>
+  <div class="foot"><span>ИИ-помощник мастера</span><span>14</span></div>
+</div></section>
+
+<!-- 15 -->
+<section class="slide cover" aria-label="Слайд 15"><div class="in" style="justify-content:center">
+  <div class="blob" style="width:44cqw;height:44cqw;background:#8b5cf6;left:-12cqw;bottom:-20cqw"></div>
+  <div style="display:grid;gap:2.2cqw;position:relative;max-width:62cqw">
+    <span class="k an" style="color:#f0abfc">Как записаться</span>
+    <h1 class="an" style="--i:1">Освободите 1,5 часа в день уже на этой неделе</h1>
+    <div class="tags an" style="--i:2"><span>1 · Напишите в Telegram</span><span>2 · Выберем формат и время</span><span>3 · Занятие + памятка сразу после</span></div>
+    <a class="cta-btn an" style="--i:3" href="https://t.me/cfcpavel" target="_blank" rel="noopener">✈️ Записаться в Telegram</a>
+  </div>
+  <div class="foot" style="color:#cbb8ef"><span>Pavel Andreev · сайты, боты, ИИ для бизнеса</span><span>15</span></div>
+</div></section>
+
+</main>
+
+<nav class="ctl" aria-label="Управление презентацией">
+  <button id="prev" aria-label="Назад">←</button>
+  <div class="dots" id="dots"></div>
+  <span id="cnt">1 / 15</span>
+  <button id="next" aria-label="Вперёд">→</button>
+  <button id="fs" aria-label="На весь экран">⛶</button>
+  <a href="презентация.pdf" download>⬇ PDF</a>
+  <a href="памятка.html" target="_blank">📄 Памятка</a>
+</nav>
+
+<script>
+const S = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots');
+dots.innerHTML = S.map((_, i) => `<i data-i="${i}" title="Слайд ${i + 1}"></i>`).join('');
+let cur = 0;
+const go = i => {
+  cur = Math.max(0, Math.min(S.length - 1, i));
+  S.forEach((s, j) => s.classList.toggle('on', j === cur));
+  [...dots.children].forEach((d, j) => d.classList.toggle('on', j === cur));
+  document.getElementById('cnt').textContent = `${cur + 1} / ${S.length}`;
+  document.getElementById('prog').style.width = (cur + 1) / S.length * 100 + '%';
+  history.replaceState(null, '', '#' + (cur + 1));
+};
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+dots.onclick = e => { if (e.target.dataset.i) go(+e.target.dataset.i); };
+document.getElementById('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0); if (e.key === 'End') go(S.length - 1);
+});
+let x0 = null;
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, {passive: true});
+addEventListener('touchend', e => { if (x0 === null || matchMedia('(max-width:820px)').matches) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+document.getElementById('deck').addEventListener('click', e => { if (matchMedia('(max-width:820px)').matches || e.target.closest('a,button')) return; go(cur + (e.clientX > innerWidth / 2 ? 1 : -1)); });
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

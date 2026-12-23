@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-администратор для салона: Instagram, WhatsApp, Telegram — Pavel Andreev</title>
+<meta name="description" content="ИИ отвечает клиентам за секунды в Instagram, WhatsApp и Telegram, записывает и передаёт сложные вопросы человеку.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#e1306c;--a2:#7c3aed;--c1:#ffd0e1;--c2:#e2d4ff;--c3:#ffe6c2;--chat-bg:#f4f1f8;--bub-out:#7c3aed;--bub-in:#fff}
+.bub.me{color:#fff}
+.inbox{display:grid;grid-template-columns:300px 1fr;height:600px;border-radius:28px;overflow:hidden;background:var(--card-solid);box-shadow:0 40px 90px -40px #0006;border:1px solid var(--line)}
+.list{border-right:1px solid var(--line);overflow:auto;background:#faf8fc}
+.list h4{margin:0;padding:18px 18px 10px;font:800 15px var(--font);display:flex;justify-content:space-between}
+.conv{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:12px 16px;cursor:pointer;font:inherit;color:inherit;border-left:3px solid transparent;transition:background .2s}
+.conv:hover{background:#0000000a}.conv.on{background:#7c3aed14;border-left-color:var(--a2)}
+.conv .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;position:relative;background:#eee}
+.conv .av s{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;text-decoration:none;color:#fff;border:2px solid #faf8fc}
+.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.wa{background:#25d366}.tg{background:#2aabee}
+.conv b{display:block;font-size:14px}.conv small{display:block;font-size:12.5px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.conv em{font-style:normal;font-size:11px;opacity:.5;text-align:right}
+.conv .badge{display:inline-block;margin-top:4px;min-width:20px;padding:1px 6px;border-radius:99px;background:var(--a);color:#fff;font-size:11px;font-weight:800;text-align:center}
+.pane{display:flex;flex-direction:column;background:var(--chat-bg);min-width:0}
+.pane .app-head{padding:14px 18px}
+.ai-tag{margin-left:auto;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:#16a34a1f;color:#15803d;white-space:nowrap}
+.ai-tag.hm{background:#f59e0b24;color:#b45309}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rules .card h3{font:800 18px/1.3 var(--font);letter-spacing:0;margin:0 0 8px}
+.rules ul{margin:0;padding-left:18px;font-size:14.5px;opacity:.85;display:grid;gap:5px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:16px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11px;opacity:.85}
+.bars i{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--a),var(--a2));height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.bars.in i{height:var(--h)}
+@media (max-width:900px){.inbox{grid-template-columns:1fr;height:auto}.list{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.list h4{display:none}
+  .conv{grid-template-columns:44px auto;min-width:200px}.conv em{display:none}.pane{height:540px}.rules{grid-template-columns:1fr}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ИИ-администратор для салона: Instagram, WhatsApp, Telegram — Pavel Andreev">
+<meta property="og:description" content="ИИ отвечает клиентам за секунды в Instagram, WhatsApp и Telegram, записывает и передаёт сложные вопросы человеку.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="bubbles" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">✨ ИИ-администратор</span><span class="chip">Пример 14</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · салон красоты «Лаванда»</span>
+    <h1 class="split">Отвечает клиентам за 5 секунд. Даже в 3 часа ночи</h1>
+    <p class="lead reveal">Клиенты пишут в Instagram, WhatsApp и Telegram — и уходят к конкурентам, если ответа нет час. ИИ-администратор отвечает сразу, знает цены и свободное время, записывает сам, а сложное и конфликтное передаёт живому человеку.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><span data-count="5">5</span> с</b><span>среднее время ответа</span></div>
+      <div class="kpi"><b><span data-count="82">82</span>%</b><span>вопросов закрывает сам</span></div>
+      <div class="kpi"><b>+<span data-count="31">31</span></b><span>запись в месяц после 21:00</span></div>
+      <div class="kpi"><b>3</b><span>мессенджера в одном окне</span></div>
+    </div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=70" alt="Маникюр в салоне" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Живое демо</span><h2 class="split">Три клиента, три мессенджера — одно окно</h2></div><p>Выберите переписку слева: ИИ отвечает сам, а в третьей — передаёт разговор администратору.</p></div>
+  <div class="inbox reveal">
+    <div class="list" id="list"><h4>Входящие <span class="pill ok">ИИ на смене</span></h4></div>
+    <div class="pane">
+      <div class="app-head"><span class="av" id="hav">💬</span><div><b id="hname">—</b><small id="hsub"></small></div><span class="ai-tag" id="tag">🤖 отвечает ИИ</span></div>
+      <div class="chat" id="chat"></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Почему ему можно доверять</span><h2 class="split">Знает своё место</h2></div><p>ИИ работает только по правилам салона — их пишем вместе на старте.</p></div>
+  <div class="rules" data-stagger>
+    <div class="card"><div class="ico">📚</div><h3>Что он знает</h3><ul><li>Прайс и длительность услуг</li><li>Расписание мастеров и свободные окна</li><li>Адрес, парковку, правила отмены</li><li>Акции этого месяца</li></ul></div>
+    <div class="card"><div class="ico">✅</div><h3>Что делает сам</h3><ul><li>Отвечает на вопросы о ценах и услугах</li><li>Записывает, переносит, отменяет</li><li>Напоминает о визите за сутки</li><li>Просит отзыв после визита</li></ul></div>
+    <div class="card"><div class="ico">🙋‍♀️</div><h3>Что отдаёт человеку</h3><ul><li>Жалобы и недовольство</li><li>Нестандартные просьбы и скидки</li><li>Вопросы о здоровье и аллергиях</li><li>Любой вопрос, где не уверен</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="card reveal left">
+    <span class="eyebrow">Отчёт за месяц</span><h3>Когда пишут клиенты</h3>
+    <p class="muted" style="margin:0;font-size:14px">Сообщения по часам. Фиолетовым — время, когда администратора нет.</p>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="card reveal right">
+    <span class="eyebrow">Что вы получаете</span><h3>Под ключ</h3>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:9px">
+      <li>✅ Подключение Instagram, WhatsApp и Telegram</li><li>✅ База знаний салона: цены, мастера, правила</li>
+      <li>✅ Запись в ваш календарь или CRM</li><li>✅ Передача человеку с полной историей переписки</li>
+      <li>✅ Отчёт раз в месяц: сколько обращений и записей</li><li>✅ Поддержка и дообучение: $30–100 в месяц</li>
+    </ul>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Перестаньте терять ночные заявки</h2><p>ИИ-администратор — от $200 и от 10 дней, поддержка $30–100 в месяц. Начнём с бесплатного разбора: сколько сообщений вы сейчас пропускаете.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: салон вымышленный, показатели демонстрационные. © Pavel Andreev</footer>
+
+<script src="chat.js"></script>
+<script>
+const c = Chat(document.getElementById('chat'));
+const tag = document.getElementById('tag');
+const human = () => { tag.textContent = '🙋‍♀️ отвечает Мария'; tag.classList.add('hm'); };
+const CONVS = [
+  {k: 'ig', ico: '📸', who: 'Кристина', ch: 'Instagram', at: '23:47', last: 'Сколько стоит окрашивание?', run: async () => {
+    c.note('Instagram Direct · 23:47'); c.me('Добрый вечер! Сколько у вас стоит окрашивание? Волосы до плеч');
+    await c.bot('Добрый вечер, Кристина! 💜 Для волос до плеч:\n• в один тон — 700 лей\n• AirTouch / балаяж — 1 400 лей\nВ цену входят уход и укладка.');
+    await c.bot('Хотите подобрать время? Ближайшие окна у колориста Анны:', 900);
+    const t = await c.buttons(['Завтра 11:00', 'Завтра 16:30', 'Суббота 12:00']);
+    await c.bot(`Записала вас на <b>${c.esc(t.toLowerCase())}</b>, AirTouch или в тон — решите с мастером на месте.\nАдрес: ул. Пушкина 12, есть парковка. Напомню за день 🌸`);
+    c.note('✅ запись добавлена в календарь');
+  }},
+  {k: 'wa', ico: '💬', who: 'Елена', ch: 'WhatsApp', at: '07:12', last: 'Можно перенести запись?', run: async () => {
+    c.note('WhatsApp · 07:12'); c.me('Здравствуйте, я записана на маникюр сегодня в 10, можно перенести? Ребёнок заболел');
+    await c.bot('Здравствуйте, Елена! Конечно, выздоравливайте 🙏\nНашла вашу запись: маникюр с покрытием, сегодня 10:00, мастер Ольга.');
+    await c.bot('Свободно у Ольги:', 700);
+    const t = await c.buttons(['Завтра 10:00', 'Четверг 14:00', 'Сама напишу позже']);
+    if (t.startsWith('Сама')) await c.bot('Хорошо, запись отменила без штрафа. Пишите, когда будет удобно — подберу время 💜');
+    else { await c.bot(`Готово! Перенесла на <b>${c.esc(t.toLowerCase())}</b>. Старое время освободилось для других клиентов.`); c.note('🔁 запись перенесена'); }
+  }},
+  {k: 'tg', ico: '✈️', who: 'Ирина', ch: 'Telegram', at: '12:05', last: 'Мне не понравилась стрижка', run: async () => {
+    c.note('Telegram · 12:05'); c.me('Вчера постриглась у вас, результат совсем не тот, что я просила. Очень расстроена');
+    await c.bot('Ирина, мне очень жаль, что так вышло — это неприятно, понимаю вас. Такие вопросы решает старший администратор, сейчас передам разговор ей вместе с вашей запиской.');
+    c.note('🙋‍♀️ ИИ передал разговор: администратор Мария'); human();
+    await c.bot('Ирина, здравствуйте, это Мария. Посмотрела вашу запись. Предлагаю бесплатную коррекцию у топ-стилиста в удобное время. Когда вам удобно?', 1800, 'human');
+    await c.buttons(['Завтра после 17:00', 'В выходные']);
+    await c.bot('Записала, и ещё дарю уход в подарок. Спасибо, что написали нам напрямую 💜', 1400, 'human');
+  }}
+];
+const list = document.getElementById('list');
+CONVS.forEach((v, i) => list.insertAdjacentHTML('beforeend', `<button class="conv" data-i="${i}" type="button"><span class="av">${v.ico}<s class="${v.k}">${v.k === 'ig' ? '◎' : v.k === 'wa' ? '✆' : '➤'}</s></span><span><b>${v.who}</b><small>${v.last}</small></span><em>${v.at}<br><span class="badge">1</span></em></button>`));
+const open = i => {
+  const v = CONVS[i]; document.querySelectorAll('.conv').forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) b.querySelector('.badge')?.remove(); });
+  document.getElementById('hname').textContent = v.who; document.getElementById('hsub').textContent = v.ch; document.getElementById('hav').textContent = v.ico;
+  tag.textContent = '🤖 отвечает ИИ'; tag.classList.remove('hm'); c.clear(); c.run(v.run);
+};
+list.onclick = e => { const b = e.target.closest('.conv'); if (b) open(+b.dataset.i); };
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); open(0); } }, {threshold: .3}).observe(document.getElementById('chat'));
+// сообщения по часам
+const H = [2,1,1,0,0,1,3,6,9,12,14,13,15,14,12,13,15,17,19,22,24,21,16,8], bars = document.getElementById('bars'), max = Math.max(...H);
+bars.innerHTML = H.map((v, h) => `<div title="${h}:00 — ${v} сообщ."><i style="--h:${v / max * 100}%;${h >= 21 || h < 9 ? '' : 'background:#e7dff5'}"></i>${h % 3 ? '' : h}</div>`).join('');
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { bars.classList.add('in'); o.disconnect(); } }, {threshold: .3}).observe(bars);
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

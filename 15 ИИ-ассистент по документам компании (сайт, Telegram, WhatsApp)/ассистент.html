@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-ассистент по документам компании — Pavel Andreev</title>
+<meta name="description" content="Сотрудник спрашивает — ИИ отвечает по внутренним регламентам компании и показывает, из какого пункта ответ.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#0284c7;--a2:#4f46e5;--c1:#cbe8ff;--c2:#dcd8ff;--c3:#d4f5ec;--chat-bg:#f3f6fb;--bub-out:#0284c7;--head-bg:#fff}
+.bub.me{color:#fff}
+.ws{display:grid;grid-template-columns:420px 1fr;gap:20px;align-items:stretch}
+.widget{height:620px;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat-bg);box-shadow:0 40px 90px -40px #0006;border:1px solid var(--line)}
+.widget .app-head{padding:16px 18px}
+.chips2{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;background:#fff;border-top:1px solid var(--line)}
+.chips2 button{border:1px solid #0284c733;background:#0284c70d;color:#075985;border-radius:99px;padding:7px 12px;font:700 12.5px var(--font);cursor:pointer}
+.chips2 button:hover{background:#0284c71f}
+.doc{border-radius:28px;background:var(--card-solid);box-shadow:0 30px 70px -40px #0005;border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;height:620px}
+.doc .lib{display:flex;gap:8px;padding:14px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.doc .lib button{flex:none;border:0;background:#0000000a;border-radius:12px;padding:8px 12px;font:700 13px var(--font);cursor:pointer;color:inherit}
+.doc .lib button.on{background:var(--a);color:#fff}
+.page{flex:1;overflow:auto;padding:26px 30px;font-family:Georgia,"Times New Roman",serif;font-size:15.5px;line-height:1.65;scroll-behavior:smooth}
+.page h3{font-family:var(--font);font-size:19px;letter-spacing:0}
+.page p{margin:0 0 12px;border-radius:8px;padding:4px 8px;transition:background .5s}
+.page p b{font-family:var(--font);font-size:13px;color:var(--a);margin-right:6px}
+.page p.hit{background:#fde68a;box-shadow:0 0 0 3px #fde68a}
+.chan{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.chan span{display:flex;gap:8px;align-items:center;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px}
+@media (max-width:1000px){.ws{grid-template-columns:1fr}.doc{height:480px}.widget{height:580px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="ИИ-ассистент по документам компании — Pavel Andreev">
+<meta property="og:description" content="Сотрудник спрашивает — ИИ отвечает по внутренним регламентам компании и показывает, из какого пункта ответ.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&h=630&q=70">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">📚 ИИ по документам</span><span class="chip">Пример 15</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · логистическая компания «Транс-Юг»</span>
+    <h1 class="split">Сотрудник спрашивает — ИИ отвечает по вашим регламентам</h1>
+    <p class="lead reveal">47 документов, которые никто не читает: отпуска, командировки, охрана труда, работа с клиентами. Теперь сотрудник пишет вопрос в чат — и через секунду получает ответ с точной ссылкой на пункт документа. HR-отдел перестал отвечать на одно и то же.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b data-count="47">47</b><span>документов в базе</span></div>
+      <div class="kpi"><b><span data-count="3">3</span> с</b><span>на ответ вместо 15 минут поиска</span></div>
+      <div class="kpi"><b>−<span data-count="60">60</span>%</b><span>типовых вопросов в HR</span></div>
+      <div class="kpi"><b>100%</b><span>ответов со ссылкой на пункт</span></div>
+    </div>
+    <div class="chan reveal"><span>🌐 Сайт / портал</span><span>✈️ Telegram</span><span>💬 WhatsApp</span></div>
+  </div>
+  <div class="ph reveal zoom tilt" data-tilt="6"><img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=70" alt="Склад логистической компании" fetchpriority="high"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Живое демо</span><h2 class="split">Задайте вопрос — и проверьте источник</h2></div><p>Нажмите вопрос внизу чата. Нажмите «📄 источник» в ответе — справа откроется документ с подсвеченным пунктом.</p></div>
+  <div class="ws">
+    <div class="widget reveal left">
+      <div class="app-head"><span class="av">ТЮ</span><div><b>Помощник «Транс-Юг»</b><small>отвечает по документам компании</small></div></div>
+      <div class="chat" id="chat"></div>
+      <div class="chips2" id="qs"></div>
+    </div>
+    <div class="doc reveal right"><div class="lib" id="lib"></div><div class="page" id="page"></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Почему ему можно верить</span><h2 class="split">Не выдумывает — цитирует</h2></div></div>
+  <div class="c3" data-stagger>
+    <div class="card"><div class="ico">🔎</div><h3 style="font:800 18px var(--font);letter-spacing:0">Ищет в ваших документах</h3><p class="muted" style="margin:0">Ответ собирается только из загруженных регламентов, а не из интернета.</p></div>
+    <div class="card"><div class="ico">📄</div><h3 style="font:800 18px var(--font);letter-spacing:0">Показывает источник</h3><p class="muted" style="margin:0">У каждого ответа — документ и пункт. Можно проверить за секунду.</p></div>
+    <div class="card"><div class="ico">🚫</div><h3 style="font:800 18px var(--font);letter-spacing:0">Честно говорит «не знаю»</h3><p class="muted" style="margin:0">Если ответа в документах нет — так и пишет и даёт контакт HR.</p></div>
+    <div class="card"><div class="ico">🔐</div><h3 style="font:800 18px var(--font);letter-spacing:0">Доступ по ролям</h3><p class="muted" style="margin:0">Водитель не увидит документы бухгалтерии, руководитель видит всё.</p></div>
+    <div class="card"><div class="ico">🔄</div><h3 style="font:800 18px var(--font);letter-spacing:0">Обновляется без программиста</h3><p class="muted" style="margin:0">Положили новый регламент в папку — через минуту бот его знает.</p></div>
+    <div class="card"><div class="ico">📝</div><h3 style="font:800 18px var(--font);letter-spacing:0">Готовит заявления</h3><p class="muted" style="margin:0">Черновик заявления на отпуск или командировку — по шаблону компании.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как делаю</span><h2 class="split">От папки с документами до бота — 10 дней</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Собираю документы</h3><p>Регламенты, положения, шаблоны — Word, PDF, сканы. Убираю устаревшее.</p></div></div>
+    <div class="step card"><div><h3>Строю базу знаний</h3><p>Документы режутся на пункты и индексируются для точного поиска.</p></div></div>
+    <div class="step card"><div><h3>Подключаю каналы</h3><p>Виджет на портале, Telegram и WhatsApp — один мозг, три входа.</p></div></div>
+    <div class="step card"><div><h3>Проверяю на 100 вопросах</h3><p>Реальные вопросы сотрудников; правлю, пока ответы не станут точными.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Ваши документы могут отвечать сами</h2><p>ИИ-ассистент по документам — от $200 и от 10 дней. Цена зависит от количества документов и каналов.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: компания вымышленная, документы — образцы. © Pavel Andreev</footer>
+
+<script src="chat.js"></script>
+<script>
+const DOCS = {
+  otp: {t: 'Положение об отпусках', ps: [['1.1', 'Ежегодный оплачиваемый отпуск составляет 28 календарных дней.'], ['2.3', 'Отпуск может быть разделён на части; одна из частей — не менее 14 календарных дней.'],
+    ['3.2', 'Заявление на отпуск подаётся через портал или помощника не позднее чем за 14 дней до его начала и согласуется руководителем.'], ['3.4', 'Отпускные выплачиваются не позднее чем за 3 рабочих дня до начала отпуска.'], ['4.1', 'График отпусков на год утверждается до 15 декабря предыдущего года.']]},
+  kom: {t: 'Регламент командировок', ps: [['1.2', 'Командировка оформляется приказом на основании служебной записки руководителя подразделения.'], ['2.1', 'Суточные по Молдове — 150 лей в день, за рубежом — 35 евро в день.'],
+    ['2.4', 'Проживание компенсируется по чекам, но не более 1 200 лей в сутки по Молдове.'], ['3.1', 'Авансовый отчёт с чеками сдаётся в бухгалтерию в течение 3 рабочих дней после возвращения.']]},
+  dtp: {t: 'Инструкция водителя', ps: [['5.1', 'При ДТП: остановиться, включить аварийную сигнализацию, выставить знак аварийной остановки.'], ['5.2', 'Сообщить диспетчеру по номеру 1234 (круглосуточно) и сфотографировать место, оба автомобиля и документы.'],
+    ['5.3', 'Не подписывать документы о виновности без согласования с юристом компании.'], ['6.1', 'Перегруз сверх нормы на ось запрещён: водитель обязан отказаться от погрузки и сообщить диспетчеру.']]},
+  kli: {t: 'Стандарт работы с клиентами', ps: [['1.1', 'На обращение клиента отвечаем в течение 15 минут в рабочее время.'], ['2.2', 'Претензия по повреждению груза принимается письменно в течение 3 дней после доставки.'], ['2.5', 'Компенсация согласуется с руководителем отдела качества.']]}
+};
+const QA = [
+  {q: 'Сколько дней отпуска мне положено?', a: 'Вам положено <b>28 календарных дней</b> оплачиваемого отпуска в год. Можно делить на части, но одна часть — не меньше 14 дней.', src: [['otp', '1.1'], ['otp', '2.3']]},
+  {q: 'Как оформить отпуск?', a: 'Подайте заявление через портал или прямо здесь <b>минимум за 14 дней</b> до начала — его согласует руководитель. Отпускные придут за 3 рабочих дня до отпуска.\nСоставить черновик заявления?', src: [['otp', '3.2'], ['otp', '3.4']], follow: true},
+  {q: 'Какие суточные в командировке?', a: 'По Молдове — <b>150 лей в день</b>, за рубежом — <b>35 евро в день</b>. Жильё компенсируется по чекам, до 1 200 лей в сутки по Молдове. Отчёт с чеками — в течение 3 рабочих дней после возвращения.', src: [['kom', '2.1'], ['kom', '2.4'], ['kom', '3.1']]},
+  {q: 'Что делать при ДТП?', a: '1. Остановитесь, включите аварийку, выставьте знак.\n2. Позвоните диспетчеру: <b>1234</b>, круглосуточно.\n3. Сфотографируйте место, обе машины и документы.\n4. <b>Не подписывайте</b> признание вины без юриста компании.', src: [['dtp', '5.1'], ['dtp', '5.2'], ['dtp', '5.3']]},
+  {q: 'Какой пароль от Wi-Fi в офисе?', a: 'В документах компании этого нет, поэтому не буду угадывать 🙂 Спросите, пожалуйста, у системного администратора: <b>it@trans-yug.md</b>.', src: []}
+];
+const lib = document.getElementById('lib'), page = document.getElementById('page');
+lib.innerHTML = Object.entries(DOCS).map(([k, d]) => `<button data-k="${k}" type="button">📄 ${d.t}</button>`).join('');
+const show = (k, marks = []) => {
+  lib.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  page.innerHTML = `<h3>${DOCS[k].t}</h3>` + DOCS[k].ps.map(([n, t]) => `<p data-n="${n}" class="${marks.includes(n) ? 'hit' : ''}"><b>п. ${n}</b>${t}</p>`).join('');
+  page.querySelector('.hit')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+};
+lib.onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); };
+show('otp');
+const c = Chat(document.getElementById('chat')), qs = document.getElementById('qs');
+let busy = false;
+const ask = async item => {
+  if (busy) return; busy = true; c.me(item.q);
+  const src = item.src.length ? item.src.map(([k, n]) => `<span class="src" data-k="${k}" data-n="${item.src.filter(s => s[0] === k).map(s => s[1]).join(',')}">📄 ${DOCS[k].t}, п. ${n}</span>`).filter((v, i, a) => a.indexOf(v) === i).join('') : '';
+  try {
+    await c.bot(item.a + src, 1300);
+    if (item.src.length) show(item.src[0][0], item.src.filter(s => s[0] === item.src[0][0]).map(s => s[1]));
+    if (item.follow) { const r = await c.buttons(['Да, составь', 'Нет, спасибо']);
+      if (r.startsWith('Да')) await c.bot('<div class="cardx"><b>Заявление на отпуск</b><br>Прошу предоставить ежегодный оплачиваемый отпуск с __.__ по __.__ (__ дней).<br>Иванов И. И., отдел перевозок</div>Укажите даты и отправьте — уйдёт руководителю на согласование.'); }
+  } finally { busy = false; }
+};
+qs.innerHTML = QA.map((x, i) => `<button type="button" data-i="${i}">${x.q}</button>`).join('');
+qs.onclick = e => { const b = e.target.closest('button'); if (b) c.run(() => ask(QA[+b.dataset.i])); };
+document.getElementById('chat').addEventListener('click', e => { const s = e.target.closest('.src'); if (s) show(s.dataset.k, s.dataset.n.split(',')); });
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); c.run(async () => { await c.bot('Здравствуйте! Я помощник «Транс-Юг». Отвечаю по документам компании и всегда показываю, откуда ответ 📄\nВыберите вопрос внизу.'); }); } }, {threshold: .3}).observe(document.getElementById('chat'));
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>

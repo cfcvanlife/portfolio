@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кейс: сервер, домен, SSL, почта и бэкапы для кофейни — Pavel Andreev</title>
+<meta name="description" content="Администрирование: VPS, домен, SSL, почта на домене и ежедневные бэкапы. Сайт работает 99,98% времени.">
+<meta name="theme-color" content="#0b0d17">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#22d3ee;--a2:#a78bfa;--c1:#1d4ed8;--c2:#7e22ce;--c3:#0e7490}
+.btn{color:#0b0d17}
+.panel{display:grid;gap:10px}
+.st{display:flex;align-items:center;gap:12px;padding:13px 16px;border-radius:16px;background:#ffffff08;border:1px solid var(--line);font-size:14.5px}
+.st b{margin-left:auto;font-weight:800;white-space:nowrap}
+.led{width:10px;height:10px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 #22c55e99;animation:led 2s infinite;flex:none}
+@keyframes led{70%{box-shadow:0 0 0 9px #22c55e00}100%{box-shadow:0 0 0 0 #22c55e00}}
+.spark{height:90px;margin-top:6px}
+.spark svg{width:100%;height:100%}
+.res3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+.res3 .ring{margin:0 auto 10px;width:110px}.res3 .ring b{font-size:24px}
+.res3 small{opacity:.65}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:10px}
+.cal i{aspect-ratio:1;border-radius:7px;background:#22c55e;opacity:.85;position:relative;cursor:default;transition:transform .2s}
+.cal i:hover{transform:scale(1.25);opacity:1}
+.cal i.today{box-shadow:0 0 0 2px var(--a)}
+.arch{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:start;position:relative;padding:8px 0}
+.arch::before{content:"";position:absolute;left:10%;right:10%;top:40px;height:2px;background:linear-gradient(90deg,var(--a),var(--a2));opacity:.5}
+.arch .node{text-align:center;font-size:13.5px;font-weight:700;position:relative;z-index:1;padding:0 6px}
+.arch .node i{display:grid;place-items:center;width:80px;height:80px;margin:0 auto 10px;border-radius:24px;background:var(--card-solid);border:1px solid var(--line);font-size:32px;font-style:normal;box-shadow:0 18px 40px -20px #000}
+.arch .node small{display:block;opacity:.6;font-weight:600}
+.arch .pk{position:absolute;top:35px;left:10%;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a);animation:pk 4s linear infinite}
+.arch .pk+.pk{animation-delay:-2s;background:var(--a2);box-shadow:0 0 14px var(--a2)}
+@keyframes pk{0%{left:10%;opacity:0}8%{opacity:1}92%{opacity:1}100%{left:89%;opacity:0}}
+.dl{display:inline-flex;gap:8px;align-items:center;margin-top:14px;font-weight:800;color:var(--a);text-decoration:none}
+@media (max-width:900px){.res3{grid-template-columns:repeat(3,1fr);gap:8px}.res3 .ring{width:84px}.res3 .ring::before{inset:8px}.res3 .ring b{font-size:17px}
+  .arch{grid-template-columns:1fr;gap:14px}.arch::before,.arch .pk{display:none}.arch .node{display:grid;grid-template-columns:64px 1fr;text-align:left;align-items:center;gap:12px}.arch .node i{width:64px;height:64px;margin:0;font-size:26px}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="Кейс: сервер, домен, SSL, почта и бэкапы для кофейни — Pavel Andreev">
+<meta property="og:description" content="Администрирование: VPS, домен, SSL, почта на домене и ежедневные бэкапы. Сайт работает 99,98% времени.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body class="dark">
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div><canvas class="bg-fx" data-fx="network" aria-hidden="true"></canvas>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>П</i>Pavel Andreev</a><div class="chips"><span class="chip">🖥 Администрирование</span><span class="chip">Пример 12</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Кейс · кофейня «Зерно и Пар»</span>
+    <h1 class="split">Сервер работает сам. Я за ним слежу</h1>
+    <p class="lead reveal">Перенёс сайт кофейни на свой сервер: домен, HTTPS, почта вида info@zerno-i-par.md и ежедневные резервные копии. Владелец больше не думает о хостинге — ему приходит отчёт раз в месяц.</p>
+    <div class="kpis" data-stagger>
+      <div class="kpi"><b><span data-count="99.98">99,98</span>%</b><span>времени сайт доступен</span></div>
+      <div class="kpi"><b>03:00</b><span>бэкап каждую ночь</span></div>
+      <div class="kpi"><b><span data-count="180">180</span> мс</b><span>ответ сайта</span></div>
+      <div class="kpi"><b><span data-count="30">30</span> дней</b><span>хранятся копии</span></div>
+    </div>
+  </div>
+  <div class="card reveal zoom">
+    <div class="row" style="margin-bottom:12px"><b>Мониторинг</b><span class="pill ok">● всё работает</span></div>
+    <div class="panel">
+      <div class="st"><span class="led"></span>Сайт zerno-i-par.md<b>онлайн</b></div>
+      <div class="st"><span class="led"></span>SSL-сертификат<b id="ssl">—</b></div>
+      <div class="st"><span class="led"></span>Почта на домене<b>3 ящика</b></div>
+      <div class="st"><span class="led"></span>Последний бэкап<b id="bk">сегодня, 03:00</b></div>
+    </div>
+    <div class="row" style="margin-top:14px;font-size:13px"><span class="muted">Время ответа, мс — обновляется каждую секунду</span><b id="ms">180</b></div>
+    <div class="spark" id="spark"></div>
+  </div>
+</div></header>
+
+<section style="padding-top:10px"><div class="wrap c2">
+  <div class="card reveal left">
+    <span class="eyebrow">Ресурсы сервера</span><h3>Запас — с большим запасом</h3>
+    <div class="res3" style="margin-top:18px">
+      <div><div class="ring" data-p="12" style="--c:#22d3ee"><b>12%</b></div><b>Процессор</b><br><small>2 ядра</small></div>
+      <div><div class="ring" data-p="46" style="--c:#a78bfa"><b>46%</b></div><b>Память</b><br><small>2 ГБ</small></div>
+      <div><div class="ring" data-p="38" style="--c:#34d399"><b>38%</b></div><b>Диск</b><br><small>40 ГБ SSD</small></div>
+    </div>
+  </div>
+  <div class="card reveal right">
+    <span class="eyebrow">Резервные копии</span><h3>14 ночей подряд — без пропусков</h3>
+    <p class="muted" style="margin:0;font-size:14px">Сайт, база, настройки и почта. Копия лежит на сервере и во втором, удалённом хранилище.</p>
+    <div class="cal" id="cal"></div>
+    <div class="row" style="margin-top:14px;font-size:14px"><span>Восстановление сайта из копии</span><b>~10 минут</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Как устроено</span><h2 class="split">Путь гостя до сайта — и обратно в бэкап</h2></div></div>
+  <div class="card reveal"><div class="arch">
+    <div class="node"><i>👤</i><div>Гость<small>открывает сайт</small></div></div>
+    <div class="node"><i>🌐</i><div>Домен и DNS<small>zerno-i-par.md</small></div></div>
+    <div class="node"><i>🔒</i><div>Nginx + HTTPS<small>Let's Encrypt, сам продлевается</small></div></div>
+    <div class="node"><i>🖥</i><div>VPS Ubuntu<small>сайт, база, почта</small></div></div>
+    <div class="node"><i>💾</i><div>Бэкап<small>каждую ночь → удалённое хранилище</small></div></div>
+    <span class="pk"></span><span class="pk"></span>
+  </div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap c2">
+  <div class="term reveal left"><div class="dots"><i></i><i></i><i></i></div><pre id="log"></pre></div>
+  <div class="card reveal right">
+    <span class="eyebrow">Скрипт бэкапа</span><h3>Работает каждую ночь сам</h3>
+    <ul class="check" style="list-style:none;padding:0;margin:0;display:grid;gap:10px">
+      <li>✅ Архивирует сайт, настройки Nginx, домашние папки и почту</li>
+      <li>✅ Удаляет копии старше 30 дней — диск не переполняется</li>
+      <li>✅ Отправляет архив на второй сервер (rsync)</li>
+      <li>✅ При ошибке — сообщение администратору</li>
+    </ul>
+    <a class="dl" href="backup.sh" download>⬇ Посмотреть backup.sh</a>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Что сделал</span><h2 class="split">По шагам</h2></div></div>
+  <div class="steps" data-stagger>
+    <div class="step card"><div><h3>Сервер</h3><p>VPS на Ubuntu 22.04, Nginx, защита от подбора паролей, автообновления безопасности.</p></div></div>
+    <div class="step card"><div><h3>Домен и HTTPS</h3><p>DNS-записи, бесплатный сертификат Let's Encrypt с автопродлением.</p></div></div>
+    <div class="step card"><div><h3>Почта на домене</h3><p>info@, booking@, owner@ — с защитой от попадания в спам (SPF, DKIM).</p></div></div>
+    <div class="step card"><div><h3>Бэкапы и мониторинг</h3><p>Ночной бэкап, копия на втором сервере, оповещение, если сайт упал.</p></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Переезд, домен, почта, бэкапы?</h2><p>Администрирование — от $20 и от 2 дней. Настрою один раз и буду присматривать по подписке.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Демо-проект: кофейня вымышленная, показатели демонстрационные. © Pavel Andreev</footer>
+
+<script>
+const $ = id => document.getElementById(id), day = 864e5, now = new Date();
+const fmt = d => d.toLocaleDateString('ru-RU', {day: 'numeric', month: 'long'});
+$('ssl').textContent = 'до ' + fmt(new Date(+now + 63 * day));
+// календарь бэкапов: 14 ночей
+$('cal').innerHTML = Array.from({length: 14}, (_, i) => { const d = new Date(+now - (13 - i) * day), gb = (1.18 + i * 0.004).toFixed(2).replace('.', ',');
+  return `<i class="${i === 13 ? 'today' : ''}" title="${fmt(d)}, 03:00 — ${gb} ГБ ✓"></i>`; }).join('');
+// время ответа: живой график
+const sp = $('spark'), N = 40, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pts = Array.from({length: N}, () => 170 + Math.random() * 25);
+const render = () => {
+  const W = 300, H = 90, max = 260, min = 120, X = i => i * W / (N - 1), Y = v => H - (v - min) / (max - min) * H;
+  const d = pts.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+  sp.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#sg)"/><path d="${d}" fill="none" stroke="#22d3ee" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>`;
+  $('ms').textContent = Math.round(pts[N - 1]);
+};
+render();
+if (!calm) setInterval(() => { if (document.hidden) return; const last = pts[N - 1]; pts.shift(); pts.push(Math.max(140, Math.min(240, last + (Math.random() - .5) * 22 + (180 - last) * .15))); render(); }, 1000);
+// лог бэкапа
+const date = now.toISOString().slice(0, 10).replace(/-/g, '');
+const LOG = [['m','# cron: 0 3 * * * /opt/backup.sh'],['b','$ /opt/backup.sh'],['','Архивирую: /var/www/html /etc/nginx /home /var/mail'],
+  ['g',`Бэкап успешно создан: /backups/backup_${date}_030001.tar.gz`],['','Размер: 1,24 ГБ · сжатие 61%'],['','Удалено копий старше 30 дней: 1'],
+  ['g','Бэкап успешно отправлен на storage-2'],['y','Готово за 2 мин 14 с ✓']];
+const log = $('log'); log.innerHTML = LOG.map(([c, t]) => `<div class="${c}" style="opacity:0;transition:opacity .4s">${t}</div>`).join('');
+new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
+  [...log.children].forEach((l, i) => setTimeout(() => l.style.opacity = 1, calm ? 0 : i * 450)); }).observe(log);
+</script>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>
