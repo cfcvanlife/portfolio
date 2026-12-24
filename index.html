@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pavel Andreev — 21 услуга и 64 примера: сайты, боты, видео, тексты</title>
-<meta name="description" content="Один исполнитель вместо пяти фрилансеров: сайт, бот, ролики, тексты и таблицы. 64 живых примера с ценами и сроками. Образец — бесплатно, до предоплаты.">
-<meta property="og:type" content="website"><meta property="og:title" content="Pavel Andreev — 64 примера работ">
+<title>Pavel Andreev — 26 услуг и 69 примеров: сайты, боты, видео, тексты</title>
+<meta name="description" content="Один исполнитель вместо пяти фрилансеров: сайт, бот, ролики, тексты и таблицы. 69 живых примеров с ценами и сроками. Образец — бесплатно, до предоплаты.">
+<meta property="og:type" content="website"><meta property="og:title" content="Pavel Andreev — 69 примеров работ">
 <meta property="og:description" content="Сайт, бот, ролики, тексты и таблицы — один исполнитель. Первый результат до оплаты.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +78,7 @@ footer{color:var(--mut);font-size:13.5px;padding:10px 0 40px}
   <div class="top"><a class="brand" href="#"><i>P</i>Pavel Andreev</a><a class="btn ghost" id="tg1" target="_blank" rel="noopener">✈️ Telegram</a></div>
   <header class="hero">
     <div>
-      <span class="eb">21 услуга · 64 живых примера</span>
+      <span class="eb">26 услуг · 69 живых примеров</span>
       <h1>Один исполнитель вместо <em>пяти фрилансеров</em></h1>
       <p class="lead">Сайт, бот, ролики, тексты и таблицы — для малого бизнеса и ИП. Каждый пример ниже можно открыть и потрогать: там же цены, сроки и что входит. Образец показываю бесплатно, до предоплаты.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="tg2" target="_blank" rel="noopener">Обсудить задачу</a><a class="btn ghost" href="#works">Смотреть работы ↓</a></div>
@@ -86,10 +86,10 @@ footer{color:var(--mut);font-size:13.5px;padding:10px 0 40px}
     <div class="ph"><img src="_общее/фото.jpg" alt="Pavel Andreev"><span>Удалённо из <b>Кишинёва</b></span></div>
   </header>
   <div class="kp">
-    <div><b>21</b><span>услуга — у каждой живые примеры</span></div>
+    <div><b>26</b><span>услуг — у каждой живые примеры</span></div>
     <div><b>6</b><span>направлений в одних руках</span></div>
-    <div><b>бесплатно</b><span>показываю образец до предоплаты</span></div>
-    <div><b>от $5</b><span>за небольшую задачу</span></div>
+    <div><b>0 лей</b><span>стоит образец до предоплаты</span></div>
+    <div><b>от 100 лей</b><span>за небольшую задачу</span></div>
   </div>
 
   <section id="works">
@@ -127,13 +127,13 @@ const draw = () => {
   g.innerHTML = L.map((x, i) => `<div class="c" style="animation-delay:${Math.min(i, 10) * 40}ms"><a class="im" href="${pg(x.m[0]).url}" aria-label="${esc(x.name)}"><span class="cnt">${x.m.length} ${word(x.m.length)}</span>${x.img ? `<img src="https://images.unsplash.com/${x.img}?auto=format&fit=crop&w=700&q=60" alt="" loading="lazy">` : x.thumb ? `<img src="${x.thumb}" alt="" loading="lazy">` : pg(x.m[0]).emo}</a>
     <div class="tx"><h3>${esc(x.name)}</h3><p>${esc(x.desc)}</p>
     <div class="ex">${x.m.map(n => `<a href="${pg(n).url}"><b>№${n}</b><span>${esc(pg(n).ex)}</span></a>`).join('')}</div>
-    <div class="pr"><span>от $${x.lo}${x.unit}</span><span>от ${x.days} дн.</span></div></div></div>`).join('');
+    <div class="pr"><span>от ${(Math.ceil(x.lo * PA.mdl / 10) * 10).toLocaleString('ru')} лей${x.unit}</span><span>от ${x.days} дн.</span></div></div></div>`).join('');
   document.getElementById('e').style.display = L.length ? 'none' : 'block';
 };
 f.onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; [...f.children].forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
 document.getElementById('q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
 draw();
-console.assert(P.length === 64 && G.length === 21 && G.reduce((a, x) => a + x.m.length, 0) === 64, '21 услуга, 64 примера');
+console.assert(P.length === 69 && G.length === 26 && G.reduce((a, x) => a + x.m.length, 0) === 69, '26 услуг, 69 примеров');
 </script>
 </body>
 </html>

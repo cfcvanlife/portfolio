@@ -1,4 +1,4 @@
-# Парсер — заготовка
+﻿# Парсер — заготовка
 
 1. В `config.json`: адреса страниц, `item` — CSS-селектор карточки, `fields` — поле: селектор (`a@href` — атрибут).
 2. `pip install -r requirements.txt`, `python parser.py` → `результат.csv` (открывается в Excel).

@@ -1,4 +1,4 @@
-"""Заготовка Telegram-бота: меню, запись на услугу, заявки владельцу. Только requests, long polling — без открытых портов.
+﻿"""Заготовка Telegram-бота: меню, запись на услугу, заявки владельцу. Только requests, long polling — без открытых портов.
 Настройка: .env рядом (см. .env.example). Запуск: python bot.py"""
 import csv
 import json

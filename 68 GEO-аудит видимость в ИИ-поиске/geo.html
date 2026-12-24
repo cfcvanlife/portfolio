@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEO-аудит: видимость в ChatGPT и ИИ-поиске Google — Pavel Andreev</title>
+<meta name="description" content="Проверяю, найдут ли вас ChatGPT, Perplexity и ИИ-ответы Google: роботы ИИ, llms.txt, разметка schema.org, FAQ. От $50.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="case.css">
+<style>
+:root{--a:#2563eb;--a2:#1e3a8a;--c1:#dbeafe;--c2:#eff6ff;--c3:#f8fbff}
+.shot{width:100%;border-radius:18px;display:block;box-shadow:0 20px 40px -24px rgba(20,10,5,.45)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.lbl{font:800 12px var(--font);text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin:0 0 10px}
+.ok{list-style:none;padding:0;margin:0;display:grid;gap:10px}.ok li{padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.04)}
+.ok li b{margin-right:8px}.yes b{color:#15803d}.no b{color:#b91c1c}
+pre.code{white-space:pre-wrap;font:13px/1.55 ui-monospace,Consolas,monospace;background:#0f172a;color:#e2e8f0;padding:18px;border-radius:14px;margin:0;max-height:360px;overflow:auto}
+.tbl{width:100%;border-collapse:collapse}.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.08);text-align:left;vertical-align:top}
+.tbl th{font:800 12px var(--font);text-transform:uppercase;letter-spacing:.06em;opacity:.6}
+.dl{display:inline-block;margin:6px 10px 0 0;font-weight:700}
+@media(max-width:620px){.ba{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!--pa--><meta property="og:type" content="website">
+<meta property="og:title" content="GEO-аудит: видимость в ChatGPT и ИИ-поиске Google — Pavel Andreev">
+<meta property="og:description" content="Проверяю, найдут ли вас ChatGPT, Perplexity и ИИ-ответы Google: роботы ИИ, llms.txt, разметка schema.org, FAQ. От $50.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f1b2d'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='36' text-anchor='middle' fill='%235eead4'%3E%D0%9F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="bg-live" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div class="wrap"><div class="topbar"><a class="brand" href="#"><i>P</i>Pavel Andreev</a><div class="chips"><span class="chip">🤖 ИИ-поиск</span><span class="chip">Пример 68 · демо-проект</span></div></div></div>
+
+<header class="hero"><div class="wrap g">
+  <div>
+    <span class="eyebrow">Стоматология «Белая улыбка» · демо-проект</span>
+    <h1 class="split">Чтобы ChatGPT советовал вас, а не конкурента</h1>
+    <p class="lead reveal">Всё больше людей спрашивают «где сделать имплант в Кишинёве» у ChatGPT, а не в Google. Проверяю, видят ли ИИ-поиски ваш сайт, и даю готовое: план, FAQ для сайта и файл llms.txt.</p>
+    <div class="kpis" data-stagger><div class="kpi"><b>5</b><span>проверок сайта</span></div><div class="kpi"><b>10</b><span>вопросов клиентов к ИИ</span></div><div class="kpi"><b>llms.txt</b><span>готовый файл</span></div><div class="kpi"><b>2 дня</b><span>срок</span></div></div>
+  </div>
+  <div class="reveal zoom"><img class="shot" src="%D0%BE%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0.png" alt="GEO-аудит: проверки"></div>
+</div></header>
+
+<section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">Проверки</span><h2>Что видят ИИ-поиски</h2><p class=muted>Аудит черновика сайта до публикации — поэтому https пока нет.</p></div><div class="card reveal"><ul class="ok"><li class="yes"><b>✓</b>Роботы ИИ пускаются на сайт</li><li class="no"><b>✗</b>Есть llms.txt (визитка сайта для ИИ)</li><li class="no"><b>✗</b>Разметка schema.org (JSON-LD) — на 0 из 4 страниц</li><li class="yes"><b>✓</b>У страниц есть описание (description)</li><li class="no"><b>✗</b>Сайт на https</li></ul></div></div></section><section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">План</span><h2>Что сделать — по важности</h2></div><div class="card reveal"><ol style="margin:0;padding-left:22px;display:grid;gap:10px"><li>Добавить разметку schema.org (JSON‑LD) на все страницы сайта.</li><li>Перейти на HTTPS, чтобы обеспечить безопасность и повысить доверие поисковых систем.</li><li>Создать файл llms.txt (визитку сайта) для более быстрого понимания ИИ‑роботами.</li><li>Оптимизировать мета‑теги (title, description) с учётом ключевых запросов, таких как «импланты», «лечение без боли», «стоматология в Кишинёве».</li><li>Разработать структурированные FAQ и внутренние ссылки, чтобы облегчить навигацию и ответить на типичные вопросы клиентов.</li></ol></div></div></section><section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">Вопросы</span><h2>Что пациенты спрашивают у ИИ</h2></div><div class="card reveal"><ul style="margin:0;padding-left:22px;columns:2;column-gap:36px"><li style='margin:0 0 8px'>Сколько стоит имплантация зубов в стоматологии «Белая улыбка»?</li><li style='margin:0 0 8px'>Можно ли пройти лечение без боли?</li><li style='margin:0 0 8px'>Работаете ли вы по субботам?</li><li style='margin:0 0 8px'>Как быстро записаться на приём онлайн?</li><li style='margin:0 0 8px'>Какие услуги доступны для детей?</li><li style='margin:0 0 8px'>Сколько стоит отбеливание зубов?</li><li style='margin:0 0 8px'>Есть ли у вас ортодонт для выравнивания зубов?</li><li style='margin:0 0 8px'>Как вызвать стоматолога в экстренной ситуации?</li><li style='margin:0 0 8px'>Какими способами можно оплатить услуги?</li><li style='margin:0 0 8px'>Где находится клиника и есть ли парковка рядом?</li></ul></div></div></section><section style="padding-top:0"><div class="wrap"><div class="head reveal"><span class="eyebrow">Готово к вставке</span><h2>FAQ и llms.txt</h2></div><div class="ba"><div class="card reveal"><p style='margin:0 0 4px;font-weight:800'>Как записаться онлайн в стоматологию «Белая улыбка»?</p><p class='muted' style='margin:0 0 14px'>Записаться онлайн можно за 1 минуту через сайт, используя форму записи или кнопку «Записаться сейчас».</p><p style='margin:0 0 4px;font-weight:800'>Какие услуги предлагает стоматология «Белая улыбка»?</p><p class='muted' style='margin:0 0 14px'>Клиника предоставляет лечение, гигиену, отбеливание, имплантацию и детскую стоматологию в Кишинёве.</p><p style='margin:0 0 4px;font-weight:800'>Где находится стоматология «Белая улыбка»?</p><p class='muted' style='margin:0 0 14px'>Адрес: ул. Пушкина, 24, Кишинёв. На сайте указаны часы работы, телефон и карта проезда.</p><p style='margin:0 0 4px;font-weight:800'>Работаете ли вы по субботам?</p><p class='muted' style='margin:0 0 14px'>Информация о режиме работы указана в разделе контактов; уточните в онлайн‑записи или по телефону.</p><p style='margin:0 0 4px;font-weight:800'>Сколько стоит имплантация зубов?</p><p class='muted' style='margin:0 0 14px'>Цены на имплантацию и другие услуги указаны в разделе «Услуги и цены» на сайте, где также есть калькулятор стоимости.</p><p class="lbl" style="margin-top:8px">черновик — факты сверяем с клиентом</p></div><div class="card reveal"><p class="lbl">llms.txt — визитка сайта для ИИ</p><pre class="code"># Главная — стоматология «Белая улыбка»
+
+&gt; Стоматология «Белая улыбка» расположена в Кишинёве, ул. Пушкина 24. Клиника предлагает лечение без боли, профессиональную чистку, отбеливание, имплантацию и детскую стоматологию.
+
+## Страницы
+- [Главная — стоматология «Белая улыбка»](../01 Сайт под ключ/index.html): Стоматология «Белая улыбка» в Кишинёве: лечение без боли, чистка, отбеливание, имплантация. Запись онлайн за 1 минуту.
+- [Услуги и цены — стоматология «Белая улыбка»](../01 Сайт под ключ/uslugi.html): Цены стоматологии «Белая улыбка» в Кишинёве: лечение, гигиена, отбеливание, имплантация, детская стоматология. Калькулятор стоимости.
+- [Врачи — стоматология «Белая улыбка»](../01 Сайт под ключ/vrachi.html): Врачи стоматологии «Белая улыбка» в Кишинёве: терапевты, хирурги-имплантологи, ортодонт, детский стоматолог.
+- [Контакты — стоматология «Белая улыбка»](../01 Сайт под ключ/kontakty.html): Стоматология «Белая улыбка»: ул. Пушкина 24, Кишинёв. Запись онлайн, телефон, часы работы, карта.
+</pre><a class="dl" href="llms.txt" download>Скачать llms.txt</a><a class="dl" href="GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82.md" download>Весь отчёт (.md)</a></div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Как работаем</span><h2>От заявки до результата</h2></div>
+  <div class="steps" data-stagger><div class="step card"><div><h3>Адрес сайта</h3><p>И пара фраз: город и что спрашивают клиенты.</p></div></div><div class="step card"><div><h3>Аудит</h3><p>Проверяю сайт так, как его читают ИИ-роботы.</p></div></div><div class="step card"><div><h3>Отчёт</h3><p>План по важности, FAQ и llms.txt — готовые к вставке.</p></div></div><div class="step card"><div><h3>Внедрение</h3><p>По желанию ставлю всё на сайт сам.</p></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="cta reveal zoom"><div><h2>Проверить ваш сайт?</h2><p>GEO-аудит: видимость в ChatGPT и ИИ-поиске Google — от $50 до $150, срок 2 дня.</p></div>
+    <a class="btn" href="https://t.me/cfcpavel" target="_blank" rel="noopener">Написать в Telegram</a></div>
+</div></section>
+<footer class="f">Стоматология «Белая улыбка» вымышленная — это сайт из примера №01. Отчёт собрал офис Pavel Andreev × Darlin. © Pavel Andreev</footer>
+<script src="kit.js"></script>
+<!--pa--><script src="../_общее/data.js"></script><script src="../_общее/pa.js" defer></script>
+</body>
+</html>
