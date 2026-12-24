@@ -9,10 +9,11 @@
   const tg = `https://t.me/${D.tg}`, home = '../index.html', foto = '../_общее/фото.jpg';
   const nice = v => v < 100 ? Math.round(v / 5) * 5 : v < 500 ? Math.round(v / 10) * 10 : Math.round(v / 50) * 50;
   const mid = nice((p.lo + p.hi) / 2), lei = v => `${(Math.ceil(v * D.mdl / 10) * 10).toLocaleString('ru')} лей`, $ = v => lei(v) + p.unit;
-  // Цена услуги в тексте страницы («От $50 и от 4 дней») — тоже в леях; цены вымышленных магазинов в примерах не трогаем
-  for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) {
-    const n = w.currentNode, t = n.data.replace(/(от )\$(\d+)(?=[^$]{0,12} и от \d)/gi, (_, a, v) => a + lei(+v));
-    if (t !== n.data) n.data = t;
+  // Наши цены в тексте страницы («от $50», «$30–100») — тоже в леях; №19 — экран вымышленного фрилансера, его не трогаем
+  const n10 = v => (Math.ceil(v * D.mdl / 10) * 10).toLocaleString('ru');
+  if (p.n !== '19') for (const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); w.nextNode();) {
+    const n = w.currentNode; if (!n.data.includes('$') || n.parentElement.closest('script,style')) continue;
+    n.data = n.data.replace(/\$\s?(\d+)(?:(\s?[–-]\s?)(\d+))?/g, (_, a, d, b) => n10(+a) + (b ? d + n10(+b) : '') + ' лей');
   }
   const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const short = s => esc(s.split(' + ')[0]).replace(/\//g, '/<wbr>');
