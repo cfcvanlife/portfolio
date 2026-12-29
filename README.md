@@ -1,6 +1,6 @@
 # Portfolio — Pavel Andreev × Darlin
 
-69 demo projects for 26 services: websites, Telegram bots, AI assistants, automation, data, video and texts.
+65 demo projects for 24 services: websites, Telegram bots, AI assistants, automation, data, video and texts.
 The businesses in the examples are fictional; the work is real.
 
 **Live:** https://cfcvanlife.github.io/portfolio/

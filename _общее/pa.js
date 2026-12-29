@@ -1,4 +1,4 @@
-/* Общий блок автора для всех 69 примеров: цены, гарантии, вопросы, обо мне, навигация между работами.
+/* Общий блок автора для всех 65 примеров: цены, гарантии, вопросы, обо мне, навигация между работами.
    Данные — data.js (window.PA). Стили со своим префиксом pa-, чтобы не зависеть от страницы. */
 (() => {
   const D = window.PA; if (!D) return;
@@ -100,7 +100,7 @@
   const me = `
     <div class="pa-me"><img src="${foto}" alt="Pavel Andreev" loading="lazy" onerror="this.style.display='none'">
       <div><h3>Pavel Andreev</h3><p>Один исполнитель вместо пяти фрилансеров: сайт, бот, ролики, тексты и таблицы.</p><p style="font-size:13.5px;margin-top:6px;color:#9fb0c3">Удалённо из Кишинёва · русский, украинский, английский, румынский</p></div>
-      <div class="pa-btns"><a class="pa-btn" href="${tg}" target="_blank" rel="noopener">✈️ Написать в Telegram</a><a class="pa-btn ghost" href="${home}">Все 69 работ</a></div></div>`;
+      <div class="pa-btns"><a class="pa-btn" href="${tg}" target="_blank" rel="noopener">✈️ Написать в Telegram</a><a class="pa-btn ghost" href="${home}">Все 65 работ</a></div></div>`;
   const alt = `<div><span class="pa-tag">Пример №${p.n}</span><h2 style="font-size:28px">${esc(p.ex)}</h2><p>${p.n === '19' ? 'Это мой собственный рабочий проект.' : 'Это демо-проект: бизнес вымышленный, а работа — настоящая.'} Так же сделаю для вас.</p></div>`;
   const g = D.groups && D.groups[p.g];
   const grp = !g || g.m.length < 2 ? '' : `<div class="pa-grp"><span class="pa-tag">Входит в услугу · ${g.m.length} ${g.m.length === 1 ? 'пример' : g.m.length < 5 ? 'примера' : 'примеров'}</span><h3>${esc(g.name)}</h3><p>${esc(g.desc)}. Заказать можно одно или всё вместе — посчитаю общую цену.</p>
